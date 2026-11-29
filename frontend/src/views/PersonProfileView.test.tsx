@@ -61,6 +61,7 @@ describe('PersonProfileView (UT-12)', () => {
     expect(screen.getByRole('link', { name: 'Top Actors' })).toHaveAttribute('href', '/watchlist/c-actors');
     expect(screen.getByRole('link', { name: 'Watched' })).toHaveAttribute('href', '/watchlist/p-watched');
     expect(screen.getByRole('button', { name: /manage lists/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /explore collaborations/i })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(/some credits could not be loaded/i);
   });
 

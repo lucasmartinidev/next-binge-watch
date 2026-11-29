@@ -1,3 +1,7 @@
+import type { MessageKey } from './messageKey';
+
+export type { MessageKey };
+
 export type ErrorCode =
   | 'VALIDATION_ERROR'
   | 'UNAUTHORIZED'
@@ -8,60 +12,6 @@ export type ErrorCode =
   | 'UPSTREAM_UNAVAILABLE'
   | 'UPSTREAM_TIMEOUT'
   | 'INTERNAL_ERROR';
-
-export type MessageKey =
-  | 'search.queryRequired'
-  | 'search.queryTooLong'
-  | 'search.invalidType'
-  | 'common.invalidId'
-  | 'series.notFound'
-  | 'person.notFound'
-  | 'watchlist.notFound'
-  | 'watchlist.invalidStatus'
-  | 'watchlist.invalidEpisodeId'
-  | 'watchlist.invalidSeasonNumber'
-  | 'watchlist.invalidWatchedFlag'
-  | 'watchlist.episodeNotFound'
-  | 'watchlist.seasonNotFound'
-  | 'lists.notFound'
-  | 'lists.invalidEntityType'
-  | 'lists.invalidName'
-  | 'lists.nameTaken'
-  | 'lists.descriptionTooLong'
-  | 'lists.invalidIcon'
-  | 'lists.invalidColor'
-  | 'lists.invalidTags'
-  | 'lists.tooManyTags'
-  | 'lists.tagTooLong'
-  | 'lists.primaryProtected'
-  | 'lists.entityTypeImmutable'
-  | 'lists.crossTypeNotAllowed'
-  | 'lists.invalidListIds'
-  | 'lists.itemNotFound'
-  | 'preferences.invalidLocale'
-  | 'recommendations.invalidExcludeIds'
-  | 'auth.unauthorized'
-  | 'auth.invalidCredentials'
-  | 'auth.accountDeactivated'
-  | 'auth.identifierRequired'
-  | 'auth.invalidPasswordHash'
-  | 'auth.invalidCurrentPassword'
-  | 'auth.passwordUnchanged'
-  | 'auth.forbidden'
-  | 'auth.devModeDisabled'
-  | 'users.notFound'
-  | 'users.invalidUsername'
-  | 'users.invalidEmail'
-  | 'users.invalidRole'
-  | 'users.usernameTaken'
-  | 'users.emailTaken'
-  | 'users.cannotModifySelf'
-  | 'users.lastAdminProtected'
-  | 'users.invalidUpdate'
-  | 'upstream.rateLimited'
-  | 'upstream.unavailable'
-  | 'upstream.timeout'
-  | 'internal.error';
 
 export type ApiErrorResponse = {
   error: {

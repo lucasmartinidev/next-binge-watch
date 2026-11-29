@@ -40,6 +40,7 @@ describe('Auth guards, Header/AccountMenu, and I18nContext sync (UT-14)', () => 
     );
     await waitFor(() => expect(screen.getByText('Login Page')).toBeInTheDocument());
     expect(screen.getByRole('link', { name: 'Sign In' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Collaborations|Colaborações/i })).not.toBeInTheDocument();
   });
 
   it('denies USER role on AdminRoute and hides Users nav link while syncing user preferences', async () => {
@@ -81,6 +82,7 @@ describe('Auth guards, Header/AccountMenu, and I18nContext sync (UT-14)', () => 
       </AuthProvider>,
     );
     await waitFor(() => expect(screen.getByRole('link', { name: /Users|Usuários/i })).toBeInTheDocument());
+    expect(screen.getByRole('link', { name: /Collaborations|Colaborações/i })).toHaveAttribute('href', '/collaborations');
     await user.click(screen.getByRole('button', { name: /Sign Out|Sair/i }));
     await waitFor(() => expect(screen.getByRole('link', { name: /Sign In|Entrar/i })).toBeInTheDocument());
   });

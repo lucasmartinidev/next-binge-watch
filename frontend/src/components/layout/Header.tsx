@@ -28,6 +28,7 @@ export function Header() {
         <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-2">
           <NavLink to="/" end className={navLinkClass}>{t('navHome')}</NavLink>
           {isAuthenticated ? <NavLink to="/watchlist" className={navLinkClass}>{t('navWatchlist')}</NavLink> : null}
+          {isAuthenticated ? <NavLink to="/collaborations" className={navLinkClass}>{t('navCollaborations')}</NavLink> : null}
           <AccountMenu />
           <LanguageSwitcher />
         </nav>
