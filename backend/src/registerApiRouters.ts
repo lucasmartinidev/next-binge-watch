@@ -11,6 +11,7 @@ import { WatchedEpisodeRepository } from './data/watchedEpisodeRepository';
 import { WatchlistRepository } from './data/watchlistRepository';
 import { attachOptionalAuth } from './routes/authMiddleware';
 import { createAuthRouter } from './routes/authRoutes';
+import { createCollaborationRouter } from './routes/collaborationRoutes';
 import { createHealthRouter } from './routes/healthRoutes';
 import { createListRouter } from './routes/listRoutes';
 import { createPersonRouter } from './routes/personRoutes';
@@ -21,6 +22,7 @@ import { createSeriesRouter } from './routes/seriesRoutes';
 import { createUserRouter } from './routes/userRoutes';
 import { createWatchlistRouter } from './routes/watchlistRoutes';
 import { AuthService } from './services/authService';
+import { CollaborationService } from './services/collaborationService';
 import { EpisodeTrackingService } from './services/episodeTrackingService';
 import { ListMembershipService } from './services/listMembershipService';
 import { PasswordService } from './services/passwordService';
@@ -62,5 +64,6 @@ export function registerApiRouters(app: Express, deps: AppDependencies): void {
   app.use('/api', createWatchlistRouter(watchlistService, new EpisodeTrackingService(tvmazeClient, watchlistRepo, watchedEpisodeRepo)));
   app.use('/api', createListRouter(userListService, membershipService));
   app.use('/api', createRecommendationRouter(new RecommendationService(tvmazeClient, watchlistRepo, watchedEpisodeRepo).withMembershipService(membershipService)));
+  app.use('/api', createCollaborationRouter(new CollaborationService(tvmazeClient, membershipService)));
   app.use('/api', createPreferencesRouter(new PreferencesService(new PreferencesRepository(deps.db))));
 }

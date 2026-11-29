@@ -1,4 +1,5 @@
 import { AUTH_EN_DICTIONARY } from './authEn';
+import { COLLABORATIONS_EN_DICTIONARY } from './collaborationsEn';
 import { LIST_EN_DICTIONARY } from './listEn';
 
 export const EN_DICTIONARY = {
@@ -72,6 +73,7 @@ export const EN_DICTIONARY = {
   genericError: 'Something went wrong. Please try again.',
   ...LIST_EN_DICTIONARY,
   ...AUTH_EN_DICTIONARY,
+  ...COLLABORATIONS_EN_DICTIONARY,
 };
 
 export type TranslationDictionary = typeof EN_DICTIONARY;

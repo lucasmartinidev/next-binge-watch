@@ -7,6 +7,7 @@ import { I18nProvider } from './i18n/I18nContext';
 import { GenreThemeProvider } from './styles/GenreThemeContext';
 import { AdminUsersView } from './views/AdminUsersView';
 import { ChangePasswordView } from './views/ChangePasswordView';
+import { CollaborationsView } from './views/CollaborationsView';
 import { HomeView } from './views/HomeView';
 import { ListDetailView } from './views/ListDetailView';
 import { LoginView } from './views/LoginView';
@@ -26,6 +27,7 @@ export function AppRoutes() {
       <Route path="/admin/users" element={<AdminRoute><AdminUsersView /></AdminRoute>} />
       <Route path="/watchlist" element={<ProtectedRoute><WatchlistView /></ProtectedRoute>} />
       <Route path="/watchlist/:listId" element={<ProtectedRoute><ListDetailView /></ProtectedRoute>} />
+      <Route path="/collaborations" element={<ProtectedRoute><CollaborationsView /></ProtectedRoute>} />
       <Route path="*" element={<NotFoundView />} />
     </Routes>
   );
