@@ -25,9 +25,9 @@ No runtime code skill in `.agents/skills/` applies to this E2E verification task
 
 ## Subtasks
 
-- [ ] 4.1 Review `e2e/people-collaborations.spec.ts` and update any assertions referencing the previous 5-person maximum (`5`) to `8`.
-- [ ] 4.2 Create `e2e/collaborations-person-selection.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04` with deterministic mocked TVmaze/API fixtures where needed and real PostgreSQL-backed auth and custom people lists.
-- [ ] 4.3 Run full validation across all applications: `backend/` (`npm run db:up`, `npm test`, `npm run build`), `frontend/` (`npm test`, `npm run lint`, `npm run typecheck`, `npm run build`), and `e2e/` (`npx playwright test`), confirming 0 failures and `>= 80%` coverage.
+- [x] 4.1 Review `e2e/people-collaborations.spec.ts` and update any assertions referencing the previous 5-person maximum (`5`) to `8`.
+- [x] 4.2 Create `e2e/collaborations-person-selection.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04` with deterministic mocked TVmaze/API fixtures where needed and real PostgreSQL-backed auth and custom people lists.
+- [x] 4.3 Run full validation across all applications: `backend/` (`npm run db:up`, `npm test`, `npm run build`), `frontend/` (`npm test`, `npm run lint`, `npm run typecheck`, `npm run build`), and `e2e/` (`npx playwright test`), confirming 0 failures and `>= 80%` coverage.
 
 ## Implementation details
 
@@ -58,10 +58,10 @@ Not applicable (covered in Tasks 1.0, 2.0, and 3.0).
 
 ### E2E tests (if applicable)
 
-- [ ] E2E-01 - Series Profile Cast & Crew selection (with deduplication) handoff to Collaborations (no auto-search)
-- [ ] E2E-02 - Custom People List (`custom_list_people`) selection handoff (1 person & multi-person) and Cancel
-- [ ] E2E-03 - 8-person cap enforcement, deep-link reload hydration, and unauthenticated redirect preservation
-- [ ] E2E-04 - Bilingual (`en` / `pt-BR`), keyboard navigation, and mobile (`375px`) responsiveness
+- [x] E2E-01 - Series Profile Cast & Crew selection (with deduplication) handoff to Collaborations (no auto-search)
+- [x] E2E-02 - Custom People List (`custom_list_people`) selection handoff (1 person & multi-person) and Cancel
+- [x] E2E-03 - 8-person cap enforcement, deep-link reload hydration, and unauthenticated redirect preservation
+- [x] E2E-04 - Bilingual (`en` / `pt-BR`), keyboard navigation, and mobile (`375px`) responsiveness
 
 ## Relevant files
 
