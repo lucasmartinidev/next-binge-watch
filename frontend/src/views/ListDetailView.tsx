@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { CollaborationSelectionBar } from '@/components/collaborations/CollaborationSelectionBar';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
@@ -8,6 +9,8 @@ import { ListDetailHeader } from '@/components/lists/ListDetailHeader';
 import { ListFormModal } from '@/components/lists/ListFormModal';
 import { PersonListCard } from '@/components/lists/PersonListCard';
 import { WatchlistCard } from '@/components/watchlist/WatchlistCard';
+import { buildCollaborationsHandoffTarget, toCollaborationPersonSummary } from '@/hooks/collaborationNavigation';
+import { useCollaborationSelection, type CollaborationSelectionState } from '@/hooks/useCollaborationSelection';
 import { usePageGenreTheme } from '@/hooks/useGenreTheme';
 import { useI18n } from '@/hooks/useI18n';
 import { useListDetail } from '@/hooks/useListDetail';
@@ -16,16 +19,36 @@ import { updateWatchStatus } from '@/services/watchlistService';
 import type { UserListSummary } from '@/types/list';
 import type { WatchStatus } from '@/types/watchlist';
 
-function DetailItemsList(props: { list: UserListSummary; seriesItems: ReturnType<typeof useListDetail>['seriesItems']; personItems: ReturnType<typeof useListDetail>['personItems']; onChangeStatus: (id: number, s: WatchStatus) => void; onRemove: (id: number) => void }) {
+type DetailItemsProps = {
+  list: UserListSummary;
+  seriesItems: ReturnType<typeof useListDetail>['seriesItems'];
+  personItems: ReturnType<typeof useListDetail>['personItems'];
+  selection?: CollaborationSelectionState;
+  onChangeStatus: (id: number, s: WatchStatus) => void;
+  onRemove: (id: number) => void;
+};
+
+function DetailItemsList({ list, seriesItems, personItems, selection, onChangeStatus, onRemove }: DetailItemsProps) {
   const { t } = useI18n();
-  const isEmpty = props.list.entityType === 'series' ? props.seriesItems.length === 0 : props.personItems.length === 0;
-  if (isEmpty) {
-    return <EmptyState title={t('listDetailEmptyTitle')} description={t('listDetailEmptyBody')} />;
+  const isEmpty = list.entityType === 'series' ? seriesItems.length === 0 : personItems.length === 0;
+  if (isEmpty) return <EmptyState title={t('listDetailEmptyTitle')} description={t('listDetailEmptyBody')} />;
+  if (list.entityType === 'series') {
+    return <ul className="space-y-3.5">{seriesItems.map((item) => <li key={item.seriesId}><WatchlistCard item={item} onChangeStatus={onChangeStatus} onRemove={onRemove} /></li>)}</ul>;
   }
-  return props.list.entityType === 'series' ? (
-    <ul className="space-y-3.5">{props.seriesItems.map((item) => <li key={item.seriesId}><WatchlistCard item={item} onChangeStatus={props.onChangeStatus} onRemove={props.onRemove} /></li>)}</ul>
-  ) : (
-    <ul className="space-y-3.5">{props.personItems.map((item) => <li key={item.personId}><PersonListCard item={item} onRemove={props.onRemove} /></li>)}</ul>
+  return (
+    <ul className="space-y-3.5">
+      {personItems.map((item) => (
+        <li key={item.personId}>
+          <PersonListCard
+            item={item}
+            onRemove={onRemove}
+            isSelecting={selection?.isSelecting ?? false}
+            isSelected={selection?.isSelected(item.personId) ?? false}
+            onToggleSelect={() => selection?.togglePerson(toCollaborationPersonSummary({ id: item.personId, name: item.name, imageUrl: item.imageUrl, country: item.country, tvmazeUrl: item.tvmazeUrl }))}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -36,22 +59,19 @@ export function ListDetailView() {
   const detail = useListDetail(listId);
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const isPersonList = detail.list?.entityType === 'person';
+  const selection = useCollaborationSelection(isPersonList ? detail.personItems.length : 0);
   usePageGenreTheme('default');
-  if (detail.loading) {
-    return <LoadingState />;
-  }
-  if (detail.error || !detail.list) {
-    return <ErrorState message={detail.error ?? t('genericError')} onRetry={detail.retry} />;
-  }
+  if (detail.loading) return <LoadingState />;
+  if (detail.error || !detail.list) return <ErrorState message={detail.error ?? t('genericError')} onRetry={detail.retry} />;
   const activeList = detail.list;
-  const handleStatus = async (seriesId: number, status: WatchStatus) => {
-    await updateWatchStatus({ seriesId, status, locale });
-    detail.retry();
-  };
+  const handleStatus = async (seriesId: number, status: WatchStatus) => { await updateWatchStatus({ seriesId, status, locale }); detail.retry(); };
+  const handleExplore = () => { const target = buildCollaborationsHandoffTarget(selection.selectedPeople); navigate(target.url, { state: target.state }); };
   return (
     <div className="space-y-6">
       <ListDetailHeader list={activeList} onEdit={() => setEditOpen(true)} onDelete={() => setDeleteOpen(true)} />
-      <DetailItemsList list={activeList} seriesItems={detail.seriesItems} personItems={detail.personItems} onChangeStatus={(id, s) => void handleStatus(id, s)} onRemove={(id) => void detail.removeItem(id)} />
+      {isPersonList ? <CollaborationSelectionBar selection={selection} onExplore={handleExplore} /> : null}
+      <DetailItemsList list={activeList} seriesItems={detail.seriesItems} personItems={detail.personItems} selection={isPersonList ? selection : undefined} onChangeStatus={(id, s) => void handleStatus(id, s)} onRemove={(id) => void detail.removeItem(id)} />
       <ListFormModal isOpen={editOpen} mode={activeList.isSystem ? 'customize-primary' : 'edit'} initialList={activeList} onClose={() => setEditOpen(false)} onSubmit={async (payload) => { await detail.updateMeta(payload); }} />
       <ConfirmDialog isOpen={deleteOpen} title={t('listDeleteConfirmTitle').replace('{name}', activeList.name)} description={t('listDeleteConfirmBody')} onCancel={() => setDeleteOpen(false)} onConfirm={() => { void deleteList(activeList.id, locale).then(() => navigate('/watchlist')); }} />
     </div>

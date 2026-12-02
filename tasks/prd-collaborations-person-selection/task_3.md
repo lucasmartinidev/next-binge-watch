@@ -27,10 +27,10 @@ Wire `useCollaborationSelection` and `CollaborationSelectionBar` into both `Seri
 
 ## Subtasks
 
-- [ ] 3.1 Update `frontend/src/components/series/PersonCreditCard.tsx`, `CastGrid.tsx`, and `CrewGrid.tsx` to accept optional selection props and switch cleanly between normal `<Link>` navigation and accessible `<button aria-pressed>` toggle cards with visible selected indicator.
-- [ ] 3.2 Update `frontend/src/views/SeriesProfileView.tsx` to instantiate `useCollaborationSelection(countDistinctSeriesPeople(profile.cast, profile.crew))`, render `CollaborationSelectionBar` directly above `CastGrid` and `CrewGrid` only when `isAuthenticated` is true, share unified selection props with both grids, and navigate via `buildCollaborationsHandoffTarget`.
-- [ ] 3.3 Update `frontend/src/components/lists/PersonListCard.tsx` and `frontend/src/views/ListDetailView.tsx` so `entityType === 'person'` lists render the identical `CollaborationSelectionBar` directly below `ListDetailHeader`, toggle cards with matching visual/ARIA affordances while hiding per-card Remove buttons in selection mode, and navigate via `buildCollaborationsHandoffTarget` (while leaving `entityType === 'series'` lists unchanged).
-- [ ] 3.4 Expand `frontend/src/views/SeriesProfileView.test.tsx` and `frontend/src/views/ListDetailView.test.tsx` to cover `IT-02`, `IT-03`, and `IT-04`; run `cd frontend && npm test && npm run lint && npm run typecheck && npm run build`.
+- [x] 3.1 Update `frontend/src/components/series/PersonCreditCard.tsx`, `CastGrid.tsx`, and `CrewGrid.tsx` to accept optional selection props and switch cleanly between normal `<Link>` navigation and accessible `<button aria-pressed>` toggle cards with visible selected indicator.
+- [x] 3.2 Update `frontend/src/views/SeriesProfileView.tsx` to instantiate `useCollaborationSelection(countDistinctSeriesPeople(profile.cast, profile.crew))`, render `CollaborationSelectionBar` directly above `CastGrid` and `CrewGrid` only when `isAuthenticated` is true, share unified selection props with both grids, and navigate via `buildCollaborationsHandoffTarget`.
+- [x] 3.3 Update `frontend/src/components/lists/PersonListCard.tsx` and `frontend/src/views/ListDetailView.tsx` so `entityType === 'person'` lists render the identical `CollaborationSelectionBar` directly below `ListDetailHeader`, toggle cards with matching visual/ARIA affordances while hiding per-card Remove buttons in selection mode, and navigate via `buildCollaborationsHandoffTarget` (while leaving `entityType === 'series'` lists unchanged).
+- [x] 3.4 Expand `frontend/src/views/SeriesProfileView.test.tsx` and `frontend/src/views/ListDetailView.test.tsx` to cover `IT-02`, `IT-03`, and `IT-04`; run `cd frontend && npm test && npm run lint && npm run typecheck && npm run build`.
 
 ## Implementation details
 
@@ -55,9 +55,9 @@ Not applicable (selection hook & bar unit tests are in Task 2.0).
 
 ### Integration tests (if applicable)
 
-- [ ] IT-02 - `SeriesProfileView` hides selection controls for visitors and disables start button when 0 people
-- [ ] IT-03 - `SeriesProfileView` unifies Cast & Crew selection with deduplication and navigates to `/collaborations`
-- [ ] IT-04 - `ListDetailView` (`custom_list_people`) provides identical selection mode and suppresses Remove button
+- [x] IT-02 - `SeriesProfileView` hides selection controls for visitors and disables start button when 0 people
+- [x] IT-03 - `SeriesProfileView` unifies Cast & Crew selection with deduplication and navigates to `/collaborations`
+- [x] IT-04 - `ListDetailView` (`custom_list_people`) provides identical selection mode and suppresses Remove button
 
 ### E2E tests (if applicable)
 
