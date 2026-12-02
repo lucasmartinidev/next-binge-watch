@@ -34,7 +34,7 @@ export const EN_MESSAGES: Record<MessageKey, string> = {
   'collaborations.invalidLimit': 'Suggestion limit must be an integer between 1 and 10.',
   'collaborations.invalidPersonIds': 'Person IDs must be an array of positive integers.',
   'collaborations.minPeopleRequired': 'Select at least 2 people to search collaborations.',
-  'collaborations.maxPeopleExceeded': 'You can select at most 5 people per collaboration search.',
+  'collaborations.maxPeopleExceeded': 'You can select at most 8 people per collaboration search.',
   'collaborations.duplicatePeople': 'Selected people must be distinct.',
   'auth.unauthorized': 'Authentication is required.',
   'auth.invalidCredentials': 'Invalid username/email or password.',

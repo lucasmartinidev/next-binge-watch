@@ -35,6 +35,10 @@ function makeMockFetch(options: { failPerson2Cast?: boolean; failAllCredits?: bo
     if (url.endsWith('/people/1')) return jsonRes({ id: 1, name: 'Bryan Cranston', country: { name: 'United States' }, url: 'https://tvmaze.com/p/1' });
     if (url.endsWith('/people/2')) return jsonRes({ id: 2, name: 'Aaron Paul', country: { name: 'United States' }, url: 'https://tvmaze.com/p/2' });
     if (url.endsWith('/people/3')) return jsonRes({ id: 3, name: 'Vince Gilligan', country: { name: 'United States' }, url: 'https://tvmaze.com/p/3' });
+    if (/\/people\/[4-8]$/.test(url)) {
+      const id = Number(url.split('/').pop());
+      return jsonRes({ id, name: `Person ${id}`, country: { name: 'United States' }, url: `https://tvmaze.com/p/${id}` });
+    }
     if (url.endsWith('/people/999')) return jsonRes({}, 404);
     if (options.failAllCredits && (url.includes('/castcredits') || url.includes('/crewcredits'))) return jsonRes({}, 500);
     if (options.failPerson2Cast && url.includes('/people/2/castcredits')) return jsonRes({}, 500);
@@ -84,9 +88,17 @@ describe('Collaborations HTTP integration (IT-01 to IT-05)', () => {
     expect((await request(app).post('/api/collaborations/search').send({ personIds: [1, 2] })).status).toBe(401);
     const admin = await signInAsAdmin(app);
     expect((await request(app).post('/api/collaborations/search?lang=pt-BR').set('Cookie', admin.cookie).send({ personIds: [1] })).status).toBe(400);
-    expect((await request(app).post('/api/collaborations/search').set('Cookie', admin.cookie).send({ personIds: [1, 2, 3, 4, 5, 6] })).status).toBe(400);
+    const overLimitEn = await request(app).post('/api/collaborations/search?lang=en').set('Cookie', admin.cookie).send({ personIds: [1, 2, 3, 4, 5, 6, 7, 8, 9] });
+    expect(overLimitEn.status).toBe(400);
+    expect(overLimitEn.body.error.message).toContain('8');
+    const overLimitPt = await request(app).post('/api/collaborations/search?lang=pt-BR').set('Cookie', admin.cookie).send({ personIds: [1, 2, 3, 4, 5, 6, 7, 8, 9] });
+    expect(overLimitPt.status).toBe(400);
+    expect(overLimitPt.body.error.message).toContain('8');
     expect((await request(app).post('/api/collaborations/search').set('Cookie', admin.cookie).send({ personIds: [1, 1] })).status).toBe(400);
     expect((await request(app).post('/api/collaborations/search').set('Cookie', admin.cookie).send({ personIds: [1, 999] })).status).toBe(404);
+    const eightPeopleRes = await request(app).post('/api/collaborations/search?lang=en').set('Cookie', admin.cookie).send({ personIds: [1, 2, 3, 4, 5, 6, 7, 8] });
+    expect(eightPeopleRes.status).toBe(200);
+    expect(eightPeopleRes.body.selectedPeople).toHaveLength(8);
 
     const viewerTwo = await createUserAndSignIn(app, admin.cookie, 'viewer-two', 'viewer2@example.com');
     const customSeriesList = (await request(app).post('/api/lists').set('Cookie', admin.cookie).send({ name: 'Peak TV', entityType: 'series', icon: 'flame', color: 'cyan' })).body;
