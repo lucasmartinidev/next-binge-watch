@@ -27,11 +27,11 @@ Update the frontend Collaborations Explorer to enforce `MAX_COLLABORATION_PEOPLE
 
 ## Subtasks
 
-- [ ] 2.1 Update `frontend/src/i18n/collaborationsEn.ts` and `frontend/src/i18n/collaborationsPtBR.ts` to replace 5-person copy with 8-person copy and add all localized selection-mode, ARIA, and multi-person hydration keys.
-- [ ] 2.2 Create `frontend/src/hooks/collaborationNavigation.ts` (`parseInitialPersonIds`, `buildCollaborationsHandoffTarget`, `countDistinctSeriesPeople`, `toCollaborationPersonSummary`) and unit tests (`collaborationNavigation.test.ts`).
-- [ ] 2.3 Update `frontend/src/hooks/collaborationHookHelpers.ts` (`MAX_COLLABORATION_PEOPLE = 8`, `useInitialPeopleHydration` via `Promise.allSettled`), `frontend/src/hooks/useCollaborations.ts`, and `frontend/src/views/CollaborationsView.tsx` to support multi-person `?personIds=` + `preselectedPeople` (preserving legacy `?personId=` + `preselectedPerson`) without auto-searching.
-- [ ] 2.4 Create `frontend/src/hooks/useCollaborationSelection.ts` and `frontend/src/components/collaborations/CollaborationSelectionBar.tsx` (idle/disabled button + sticky active toolbar with `X / 8`, Cancel, Explore Collaborations enabled at `>= 1`, 8-person limit notice, and polite `aria-live` announcements).
-- [ ] 2.5 Add `useCollaborationSelection.test.tsx` and `CollaborationSelectionBar.test.tsx`, and update `useCollaborations.test.tsx`, `CollaborationsView.test.tsx`, and `PersonSearchCombobox.test.tsx` to cover `UT-04`–`UT-08` and `IT-05`; run `cd frontend && npm test && npm run lint && npm run typecheck && npm run build`.
+- [x] 2.1 Update `frontend/src/i18n/collaborationsEn.ts` and `frontend/src/i18n/collaborationsPtBR.ts` to replace 5-person copy with 8-person copy and add all localized selection-mode, ARIA, and multi-person hydration keys.
+- [x] 2.2 Create `frontend/src/hooks/collaborationNavigation.ts` (`parseInitialPersonIds`, `buildCollaborationsHandoffTarget`, `countDistinctSeriesPeople`, `toCollaborationPersonSummary`) and unit tests (`collaborationNavigation.test.ts`).
+- [x] 2.3 Update `frontend/src/hooks/collaborationHookHelpers.ts` (`MAX_COLLABORATION_PEOPLE = 8`, `useInitialPeopleHydration` via `Promise.allSettled`), `frontend/src/hooks/useCollaborations.ts`, and `frontend/src/views/CollaborationsView.tsx` to support multi-person `?personIds=` + `preselectedPeople` (preserving legacy `?personId=` + `preselectedPerson`) without auto-searching.
+- [x] 2.4 Create `frontend/src/hooks/useCollaborationSelection.ts` and `frontend/src/components/collaborations/CollaborationSelectionBar.tsx` (idle/disabled button + sticky active toolbar with `X / 8`, Cancel, Explore Collaborations enabled at `>= 1`, 8-person limit notice, and polite `aria-live` announcements).
+- [x] 2.5 Add `useCollaborationSelection.test.tsx` and `CollaborationSelectionBar.test.tsx`, and update `useCollaborations.test.tsx`, `CollaborationsView.test.tsx`, and `PersonSearchCombobox.test.tsx` to cover `UT-04`–`UT-08` and `IT-05`; run `cd frontend && npm test && npm run lint && npm run typecheck && npm run build`.
 
 ## Implementation details
 
@@ -51,15 +51,15 @@ Follow [techspec.md](techspec.md) sections **System architecture → Frontend**,
 
 ### Unit tests (if applicable)
 
-- [ ] UT-04 - `parseInitialPersonIds` and `buildCollaborationsHandoffTarget` normalize, deduplicate, and cap at 8
-- [ ] UT-05 - `countDistinctSeriesPeople` deduplicates people across Cast and Crew (including `crew: null`)
-- [ ] UT-06 - `useCollaborationSelection` lifecycle: disabled at 0, enables Explore at `>= 1`, caps at 8, cancels
-- [ ] UT-07 - `CollaborationSelectionBar` renders idle/disabled/active states, counter `X / 8`, limit notice, ARIA
-- [ ] UT-08 - `useCollaborations` pre-populates exclusively from `initialPersonIds`/`initialPeople` without auto-search
+- [x] UT-04 - `parseInitialPersonIds` and `buildCollaborationsHandoffTarget` normalize, deduplicate, and cap at 8
+- [x] UT-05 - `countDistinctSeriesPeople` deduplicates people across Cast and Crew (including `crew: null`)
+- [x] UT-06 - `useCollaborationSelection` lifecycle: disabled at 0, enables Explore at `>= 1`, caps at 8, cancels
+- [x] UT-07 - `CollaborationSelectionBar` renders idle/disabled/active states, counter `X / 8`, limit notice, ARIA
+- [x] UT-08 - `useCollaborations` pre-populates exclusively from `initialPersonIds`/`initialPeople` without auto-search
 
 ### Integration tests (if applicable)
 
-- [ ] IT-05 - `CollaborationsView` + `ProtectedRoute` handles 1-person vs multi-person handoff, reload hydration, and login redirect
+- [x] IT-05 - `CollaborationsView` + `ProtectedRoute` handles 1-person vs multi-person handoff, reload hydration, and login redirect
 
 ### E2E tests (if applicable)
 
