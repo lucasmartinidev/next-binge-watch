@@ -1,5 +1,5 @@
 import { CheckSquare, Compass, X } from 'lucide-react';
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 import { NeonButton } from '@/components/ds/NeonButton';
 import type { CollaborationSelectionState } from '@/hooks/useCollaborationSelection';
 import { useI18n } from '@/hooks/useI18n';
@@ -8,6 +8,16 @@ export type CollaborationSelectionBarProps = {
   selection: CollaborationSelectionState;
   onExplore: () => void;
 };
+
+function useEscapeCancel(onCancel: () => void) {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !document.querySelector('[role="dialog"]')) onCancel();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onCancel]);
+}
 
 function IdleSelectionTrigger({ canStart, onStart }: { canStart: boolean; onStart: () => void }) {
   const { t } = useI18n();
@@ -25,10 +35,11 @@ function IdleSelectionTrigger({ canStart, onStart }: { canStart: boolean; onStar
 
 function ActiveSelectionToolbar({ selection, onExplore }: CollaborationSelectionBarProps) {
   const { t } = useI18n();
+  useEscapeCancel(selection.cancelSelection);
   const counterText = t('collaborationsSelectCounter').replace('{count}', String(selection.selectedCount));
   const statusText = selection.limitAttempted ? t('collaborationsSelectMaxWarning') : t('collaborationsSelectModeHint');
   return (
-    <div role="region" aria-label={t('collaborationsSelectStart')} className="sticky top-16 z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ds-accent/50 bg-slate-950/95 p-3.5 shadow-neon backdrop-blur-md">
+    <div role="region" aria-label={t('collaborationsSelectStart')} className="sticky top-[calc(var(--app-header-height,4.5rem)+0.5rem)] z-10 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ds-accent/50 bg-slate-950/95 p-2.5 shadow-neon backdrop-blur-md sm:gap-3 sm:p-3.5">
       <div className="flex flex-wrap items-center gap-2.5">
         <span className="rounded-full border border-ds-accent/50 bg-ds-accent/15 px-3 py-1 text-xs font-bold text-ds-accent">{counterText}</span>
         <p role={selection.limitAttempted ? 'alert' : undefined} className={selection.limitAttempted ? 'text-xs font-medium text-amber-300' : 'text-xs text-ds-muted'}>{statusText}</p>

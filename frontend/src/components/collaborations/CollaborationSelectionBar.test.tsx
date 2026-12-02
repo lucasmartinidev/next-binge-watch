@@ -63,6 +63,13 @@ describe('CollaborationSelectionBar (UT-07)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(cancelSelection).toHaveBeenCalledTimes(1);
+
+    const toolbar = screen.getByRole('region', { name: 'Select for Collaborations' });
+    expect(toolbar.className).toContain('top-[calc(var(--app-header-height,4.5rem)+0.5rem)]');
+    expect(toolbar.className).toContain('z-10');
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(cancelSelection).toHaveBeenCalledTimes(2);
   });
 
   it('localizes selection toolbar copy in pt-BR', () => {

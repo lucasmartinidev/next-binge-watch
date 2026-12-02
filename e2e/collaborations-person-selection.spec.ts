@@ -236,7 +236,7 @@ test.describe('Collaborations Multi-Person Selection & 8-Person Limit', () => {
   });
 
   test('E2E-04: bilingual pt-BR localization, keyboard toggle navigation, and mobile 375px responsiveness', async ({ page }) => {
-    await stubSeriesProfile(page, 4);
+    await stubSeriesProfile(page, 24);
     await loginViaUi(page);
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/series/99901');
@@ -254,9 +254,20 @@ test.describe('Collaborations Multi-Person Selection & 8-Person Limit', () => {
     await expect(firstCard).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByText('1 / 8 selecionadas').first()).toBeVisible();
 
+    await page.evaluate(() => window.scrollTo(0, 900));
+    const mobileOverlap = await page.evaluate(() => {
+      const header = document.querySelector('header')?.getBoundingClientRect();
+      const toolbar = document.querySelector('div[role="region"]')?.getBoundingClientRect();
+      return Boolean(header && toolbar && toolbar.top < header.bottom);
+    });
+    expect(mobileOverlap).toBe(false);
+
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(hasHorizontalOverflow).toBe(false);
+
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Selecionar para Colaborações' })).toBeVisible();
   });
 });
