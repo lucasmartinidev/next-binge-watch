@@ -58,11 +58,19 @@ function ActiveSelectionToolbar({ selection, onExplore }: CollaborationSelection
   );
 }
 
+function formatLiveAnnouncement(selection: CollaborationSelectionState, t: ReturnType<typeof useI18n>['t']): string {
+  if (!selection.isSelecting) {
+    return selection.wasCancelled ? t('collaborationsSelectCancelledAnnouncement') : '';
+  }
+  const counterText = t('collaborationsSelectCounter').replace('{count}', String(selection.selectedCount));
+  if (selection.limitAttempted) return `${counterText} ${t('collaborationsSelectMaxWarning')}`;
+  if (selection.selectedCount === 0) return `${t('collaborationsSelectActiveAnnouncement')} ${counterText}`;
+  return counterText;
+}
+
 export function CollaborationSelectionBar({ selection, onExplore }: CollaborationSelectionBarProps) {
   const { t } = useI18n();
-  const liveMessage = selection.isSelecting
-    ? `${t('collaborationsSelectCounter').replace('{count}', String(selection.selectedCount))}${selection.limitAttempted ? ` ${t('collaborationsSelectMaxWarning')}` : ''}`
-    : '';
+  const liveMessage = formatLiveAnnouncement(selection, t);
   return (
     <>
       {selection.isSelecting ? <ActiveSelectionToolbar selection={selection} onExplore={onExplore} /> : <IdleSelectionTrigger canStart={selection.canStart} onStart={selection.startSelection} />}

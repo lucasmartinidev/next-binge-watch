@@ -31,6 +31,13 @@ export function filterSeriesItems(items: CollaborationSeriesItem[], filter: Coll
   return items;
 }
 
+function getMissingInitialIds(idsKey: string, initialPeople: CollaborationPersonSummary[]): number[] {
+  const validIds = idsKey ? idsKey.split(',').map(Number).filter((id) => Number.isSafeInteger(id) && id > 0) : [];
+  if (validIds.length === 0) return [];
+  const providedById = new Map(deduplicatePeople(initialPeople).map((person) => [person.id, person]));
+  return validIds.filter((id) => !providedById.has(id)).slice(0, MAX_COLLABORATION_PEOPLE);
+}
+
 export function useInitialPeopleHydration(input: {
   initialPersonIds: number[];
   initialPeople: CollaborationPersonSummary[];
@@ -42,10 +49,7 @@ export function useInitialPeopleHydration(input: {
   const [hydrating, setHydrating] = useState(false);
   const [hydrationError, setHydrationError] = useState<string | null>(null);
   useEffect(() => {
-    const validIds = idsKey ? idsKey.split(',').map(Number).filter((id) => Number.isSafeInteger(id) && id > 0) : [];
-    if (validIds.length === 0) return;
-    const providedById = new Map(deduplicatePeople(initialPeople).map((person) => [person.id, person]));
-    const missingIds = validIds.filter((id) => !providedById.has(id)).slice(0, MAX_COLLABORATION_PEOPLE);
+    const missingIds = getMissingInitialIds(idsKey, initialPeople);
     if (missingIds.length === 0) return;
     const controller = new AbortController();
     setHydrating(true);

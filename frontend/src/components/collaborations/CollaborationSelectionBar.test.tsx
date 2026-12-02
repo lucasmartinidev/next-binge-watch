@@ -70,6 +70,13 @@ describe('CollaborationSelectionBar (UT-07)', () => {
 
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(cancelSelection).toHaveBeenCalledTimes(2);
+
+    rerender(
+      <I18nProvider>
+        <CollaborationSelectionBar selection={makeState({ isSelecting: false, wasCancelled: true })} onExplore={onExplore} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText('Selection mode cancelled.')).toBeInTheDocument();
   });
 
   it('localizes selection toolbar copy in pt-BR', () => {

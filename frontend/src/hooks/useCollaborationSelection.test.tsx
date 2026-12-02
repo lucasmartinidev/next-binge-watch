@@ -50,5 +50,22 @@ describe('useCollaborationSelection (UT-06)', () => {
     expect(result.current.isSelecting).toBe(false);
     expect(result.current.selectedCount).toBe(0);
     expect(result.current.canExplore).toBe(false);
+    expect(result.current.wasCancelled).toBe(true);
+  });
+
+  it('discards draft selection when scopeKey changes across routes', () => {
+    const { result, rerender } = renderHook(
+      ({ count, scope }: { count: number; scope: string }) => useCollaborationSelection(count, scope),
+      { initialProps: { count: 5, scope: 'series-169' } },
+    );
+    act(() => result.current.startSelection());
+    act(() => result.current.togglePerson(makePerson(1)));
+    expect(result.current.isSelecting).toBe(true);
+    expect(result.current.selectedCount).toBe(1);
+
+    rerender({ count: 5, scope: 'series-82' });
+    expect(result.current.isSelecting).toBe(false);
+    expect(result.current.selectedCount).toBe(0);
+    expect(result.current.wasCancelled).toBe(false);
   });
 });

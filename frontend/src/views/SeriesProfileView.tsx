@@ -28,7 +28,7 @@ export function SeriesProfileView() {
   const [manageOpen, setManageOpen] = useState(false);
   const [untrackOpen, setUntrackOpen] = useState(false);
   const { lists } = useLists({ enabled: Boolean(profile) && isAuthenticated });
-  const selection = useCollaborationSelection(profile ? countDistinctSeriesPeople(profile.cast, profile.crew) : 0);
+  const selection = useCollaborationSelection(profile ? countDistinctSeriesPeople(profile.cast, profile.crew) : 0, id ?? '');
   usePageGenreTheme(resolveGenreTheme(profile?.genres ?? []));
   if (loading) return <LoadingState />;
   if (error || !profile) return <ErrorState message={error ?? t('genericError')} onRetry={retry} />;

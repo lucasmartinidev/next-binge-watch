@@ -9,6 +9,7 @@ export type CollaborationSelectionState = {
   maxPeople: number;
   isAtLimit: boolean;
   limitAttempted: boolean;
+  wasCancelled?: boolean;
   canStart: boolean;
   canExplore: boolean;
   isSelected: (personId: number) => boolean;
@@ -17,40 +18,47 @@ export type CollaborationSelectionState = {
   togglePerson: (person: CollaborationPersonSummary) => void;
 };
 
-export function useCollaborationSelection(availableCount: number): CollaborationSelectionState {
-  const [isSelecting, setIsSelecting] = useState(false);
-  const [selectedPeople, setSelectedPeople] = useState<CollaborationPersonSummary[]>([]);
-  const [limitAttempted, setLimitAttempted] = useState(false);
-  const selectedIds = useMemo(() => new Set(selectedPeople.map((person) => person.id)), [selectedPeople]);
+type DraftSelection = {
+  scopeKey: string;
+  isSelecting: boolean;
+  selectedPeople: CollaborationPersonSummary[];
+  limitAttempted: boolean;
+  wasCancelled: boolean;
+};
+
+function createIdleDraft(scopeKey: string, wasCancelled = false): DraftSelection {
+  return { scopeKey, isSelecting: false, selectedPeople: [], limitAttempted: false, wasCancelled };
+}
+
+function toggleDraftPerson(draft: DraftSelection, person: CollaborationPersonSummary): DraftSelection {
+  if (draft.selectedPeople.some((item) => item.id === person.id)) {
+    return { ...draft, selectedPeople: draft.selectedPeople.filter((item) => item.id !== person.id), limitAttempted: false };
+  }
+  if (draft.selectedPeople.length >= MAX_COLLABORATION_PEOPLE) {
+    return { ...draft, limitAttempted: true };
+  }
+  return { ...draft, selectedPeople: [...draft.selectedPeople, person], limitAttempted: false };
+}
+
+export function useCollaborationSelection(availableCount: number, scopeKey = ''): CollaborationSelectionState {
+  const [draft, setDraft] = useState<DraftSelection>(() => createIdleDraft(scopeKey));
+  const active = draft.scopeKey === scopeKey ? draft : createIdleDraft(scopeKey);
+  const selectedIds = useMemo(() => new Set(active.selectedPeople.map((person) => person.id)), [active.selectedPeople]);
   const isSelected = useCallback((personId: number) => selectedIds.has(personId), [selectedIds]);
   const startSelection = useCallback(() => {
     if (availableCount <= 0) return;
-    setIsSelecting(true);
-    setSelectedPeople([]);
-    setLimitAttempted(false);
-  }, [availableCount]);
-  const cancelSelection = useCallback(() => {
-    setIsSelecting(false);
-    setSelectedPeople([]);
-    setLimitAttempted(false);
-  }, []);
+    setDraft({ scopeKey, isSelecting: true, selectedPeople: [], limitAttempted: false, wasCancelled: false });
+  }, [availableCount, scopeKey]);
+  const cancelSelection = useCallback(() => setDraft(createIdleDraft(scopeKey, true)), [scopeKey]);
   const togglePerson = useCallback((person: CollaborationPersonSummary) => {
-    if (selectedIds.has(person.id)) {
-      setSelectedPeople((prev) => prev.filter((item) => item.id !== person.id));
-      setLimitAttempted(false);
-      return;
-    }
-    if (selectedPeople.length >= MAX_COLLABORATION_PEOPLE) {
-      setLimitAttempted(true);
-      return;
-    }
-    setSelectedPeople((prev) => (prev.length >= MAX_COLLABORATION_PEOPLE || prev.some((item) => item.id === person.id) ? prev : [...prev, person]));
-    setLimitAttempted(false);
-  }, [selectedIds, selectedPeople.length]);
+    setDraft((prev) => toggleDraftPerson(prev.scopeKey === scopeKey ? prev : createIdleDraft(scopeKey), person));
+  }, [scopeKey]);
+  const selectedCount = active.selectedPeople.length;
   return {
-    isSelecting, selectedPeople, selectedCount: selectedPeople.length, maxPeople: MAX_COLLABORATION_PEOPLE,
-    isAtLimit: selectedPeople.length >= MAX_COLLABORATION_PEOPLE, limitAttempted,
-    canStart: availableCount > 0, canExplore: selectedPeople.length >= 1 && selectedPeople.length <= MAX_COLLABORATION_PEOPLE,
+    isSelecting: active.isSelecting, selectedPeople: active.selectedPeople, selectedCount,
+    maxPeople: MAX_COLLABORATION_PEOPLE, isAtLimit: selectedCount >= MAX_COLLABORATION_PEOPLE,
+    limitAttempted: active.limitAttempted, wasCancelled: active.wasCancelled,
+    canStart: availableCount > 0, canExplore: selectedCount >= 1 && selectedCount <= MAX_COLLABORATION_PEOPLE,
     isSelected, startSelection, cancelSelection, togglePerson,
   };
 }

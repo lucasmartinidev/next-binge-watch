@@ -60,7 +60,7 @@ export function ListDetailView() {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const isPersonList = detail.list?.entityType === 'person';
-  const selection = useCollaborationSelection(isPersonList ? detail.personItems.length : 0);
+  const selection = useCollaborationSelection(isPersonList ? detail.personItems.length : 0, listId);
   usePageGenreTheme('default');
   if (detail.loading) return <LoadingState />;
   if (detail.error || !detail.list) return <ErrorState message={detail.error ?? t('genericError')} onRetry={detail.retry} />;
