@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthContext } from '@/hooks/authContextValue';
 import { I18nProvider } from '@/i18n/I18nContext';
@@ -178,5 +178,85 @@ describe('SeriesProfileView (UT-12)', () => {
     expect(removeSpy).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: /confirmar/i }));
     expect(removeSpy).toHaveBeenCalledWith(169, 'pt-BR');
+  });
+
+  it('IT-02: hides selection controls for visitors and disables start trigger when 0 people exist', async () => {
+    vi.spyOn(seriesService, 'getSeriesProfile').mockResolvedValue({ ...sampleProfile, cast: [], crew: [] });
+    const visitorAuth = { ...MOCK_AUTH, user: null, isAuthenticated: false };
+    const { unmount } = render(
+      <AuthContext.Provider value={visitorAuth}>
+        <I18nProvider>
+          <MemoryRouter initialEntries={['/series/169']}>
+            <Routes><Route path="/series/:id" element={<SeriesProfileView />} /></Routes>
+          </MemoryRouter>
+        </I18nProvider>
+      </AuthContext.Provider>,
+    );
+    expect(await screen.findByRole('heading', { name: 'Breaking Bad: A Química do Mal' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Selecionar para Colaborações' })).not.toBeInTheDocument();
+    unmount();
+
+    render(
+      <AuthContext.Provider value={MOCK_AUTH}>
+        <I18nProvider>
+          <MemoryRouter initialEntries={['/series/169']}>
+            <Routes><Route path="/series/:id" element={<SeriesProfileView />} /></Routes>
+          </MemoryRouter>
+        </I18nProvider>
+      </AuthContext.Provider>,
+    );
+    const startBtn = await screen.findByRole('button', { name: 'Selecionar para Colaborações' });
+    expect(startBtn).toBeDisabled();
+  });
+
+  it('IT-03: unifies Cast & Crew selection with deduplication, enforces 8-person cap, and navigates to /collaborations', async () => {
+    const user = userEvent.setup();
+    const cast = Array.from({ length: 8 }, (_, idx) => ({
+      personId: idx + 1, name: `Actor ${idx + 1}`, imageUrl: null, characterName: `Role ${idx + 1}`,
+    }));
+    const crew = [
+      { personId: 1, name: 'Actor 1', imageUrl: null, role: 'Producer' },
+      { personId: 9, name: 'Director 9', imageUrl: null, role: 'Director' },
+    ];
+    vi.spyOn(seriesService, 'getSeriesProfile').mockResolvedValue({ ...sampleProfile, cast, crew });
+    function LocationProbe() {
+      const loc = useLocation();
+      const state = loc.state as { preselectedPeople?: { id: number }[] } | null;
+      return <p data-testid="collab-handoff">{`${loc.pathname}${loc.search}|${(state?.preselectedPeople ?? []).map((p) => p.id).join(',')}`}</p>;
+    }
+    render(
+      <AuthContext.Provider value={MOCK_AUTH}>
+        <I18nProvider>
+          <MemoryRouter initialEntries={['/series/169']}>
+            <Routes>
+              <Route path="/series/:id" element={<SeriesProfileView />} />
+              <Route path="/collaborations" element={<LocationProbe />} />
+            </Routes>
+          </MemoryRouter>
+        </I18nProvider>
+      </AuthContext.Provider>,
+    );
+    await user.click(await screen.findByRole('button', { name: 'Selecionar para Colaborações' }));
+    const exploreBtn = screen.getByRole('button', { name: 'Explorar Colaborações' });
+    expect(exploreBtn).toBeDisabled();
+
+    const actor1Cards = screen.getAllByRole('button', { name: 'Selecionar Actor 1 para colaborações' });
+    expect(actor1Cards).toHaveLength(2);
+    await user.click(actor1Cards[0]);
+    expect(actor1Cards[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(actor1Cards[1]).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByText('1 / 8 selecionadas')[0]).toBeInTheDocument();
+    expect(exploreBtn).toBeEnabled();
+
+    for (let id = 2; id <= 8; id += 1) {
+      await user.click(screen.getByRole('button', { name: `Selecionar Actor ${id} para colaborações` }));
+    }
+    expect(screen.getAllByText('8 / 8 selecionadas')[0]).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Selecionar Director 9 para colaborações' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Limite máximo de 8 pessoas atingido.');
+    expect(screen.getAllByText('8 / 8 selecionadas')[0]).toBeInTheDocument();
+
+    await user.click(exploreBtn);
+    expect(await screen.findByTestId('collab-handoff')).toHaveTextContent('/collaborations?personIds=1,2,3,4,5,6,7,8|1,2,3,4,5,6,7,8');
   });
 });

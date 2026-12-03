@@ -68,19 +68,19 @@ describe('PersonSearchCombobox & SelectedPeopleTray (UT-10)', () => {
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: 2, name: 'Aaron Paul' }));
   });
 
-  it('renders 5-person limit notice and gates Search button below 2 people in SelectedPeopleTray', () => {
+  it('renders 8-person limit notice and gates Search button below 2 people in SelectedPeopleTray', () => {
     const onRemove = vi.fn();
     const onClearAll = vi.fn();
     const onSearch = vi.fn();
     const { rerender } = render(
       <I18nProvider>
-        <PersonSearchCombobox selectedIds={[1, 2, 3, 4, 5]} isAtLimit={true} onSelectPerson={vi.fn()} />
+        <PersonSearchCombobox selectedIds={[1, 2, 3, 4, 5, 6, 7, 8]} isAtLimit={true} onSelectPerson={vi.fn()} />
         <SelectedPeopleTray selectedPeople={[makePerson(1)]} canSearch={false} loading={false} onRemove={onRemove} onClearAll={onClearAll} onSearch={onSearch} />
       </I18nProvider>,
     );
     expect(screen.getByRole('combobox')).toBeDisabled();
-    expect(screen.getByText('Maximum of 5 people reached. Remove someone to add another.')).toBeInTheDocument();
-    expect(screen.getByText('1 / 5 selected')).toBeInTheDocument();
+    expect(screen.getByText('Maximum of 8 people reached. Remove someone to add another.')).toBeInTheDocument();
+    expect(screen.getByText('1 / 8 selected')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Search Collaborations' })).toBeDisabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Remove Person 1' }));

@@ -33,7 +33,7 @@ describe('useCollaborations & usePersonSuggestions (UT-08, UT-09)', () => {
     vi.useRealTimers();
   });
 
-  it('UT-08: enforces 2-5 bounds, prevents duplicates, and guards search below 2 people', async () => {
+  it('UT-08: enforces 2-8 bounds, prevents duplicates, and guards search below 2 people', async () => {
     const searchSpy = vi.spyOn(collaborationService, 'searchCollaborations');
     const { result } = renderHook(() => useCollaborations(), { wrapper });
     act(() => result.current.addPerson(makePerson(1)));
@@ -42,31 +42,28 @@ describe('useCollaborations & usePersonSuggestions (UT-08, UT-09)', () => {
     expect(searchSpy).not.toHaveBeenCalled();
 
     act(() => {
-      result.current.addPerson(makePerson(1));
-      result.current.addPerson(makePerson(2));
-      result.current.addPerson(makePerson(3));
-      result.current.addPerson(makePerson(4));
-      result.current.addPerson(makePerson(5));
-      result.current.addPerson(makePerson(6));
+      for (let id = 1; id <= 9; id += 1) result.current.addPerson(makePerson(id));
     });
-    expect(result.current.selectedPeople.map((p) => p.id)).toEqual([1, 2, 3, 4, 5]);
+    expect(result.current.selectedPeople.map((p) => p.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(result.current.isAtLimit).toBe(true);
     expect(result.current.canSearch).toBe(true);
 
     act(() => result.current.removePerson(3));
     expect(result.current.isAtLimit).toBe(false);
-    expect(result.current.selectedPeople).toHaveLength(4);
+    expect(result.current.selectedPeople).toHaveLength(7);
   });
 
-  it('UT-08: hydrates pre-selected person from initialPersonId via getPersonProfile', async () => {
-    vi.spyOn(personService, 'getPersonProfile').mockResolvedValue({
-      id: 42, name: 'Vince Gilligan', imageUrl: null, country: 'United States', birthday: null, deathday: null,
-      gender: null, tvmazeUrl: 'https://tvmaze.com/people/42', lists: [], castCredits: [], crewCredits: [], partialData: false,
-    });
-    const { result } = renderHook(() => useCollaborations({ initialPersonId: 42 }), { wrapper });
-    await waitFor(() => expect(result.current.selectedPeople).toHaveLength(1));
-    expect(result.current.selectedPeople[0].name).toBe('Vince Gilligan');
-    expect(result.current.canSearch).toBe(false);
+  it('UT-08: hydrates pre-selected people from initialPersonIds without auto-running search', async () => {
+    const searchSpy = vi.spyOn(collaborationService, 'searchCollaborations');
+    vi.spyOn(personService, 'getPersonProfile').mockImplementation(async ({ id }) => ({
+      id, name: `Person ${id}`, imageUrl: null, country: 'United States', birthday: null, deathday: null,
+      gender: null, tvmazeUrl: `https://tvmaze.com/people/${id}`, lists: [], castCredits: [], crewCredits: [], partialData: false,
+    }));
+    const { result } = renderHook(() => useCollaborations({ initialPersonIds: [42, 43] }), { wrapper });
+    await waitFor(() => expect(result.current.selectedPeople).toHaveLength(2));
+    expect(result.current.selectedPeople.map((p) => p.name)).toEqual(['Person 42', 'Person 43']);
+    expect(result.current.canSearch).toBe(true);
+    expect(searchSpy).not.toHaveBeenCalled();
   });
 
   it('UT-09: filters results (all / not_in_lists / in_lists) and updates series badges in place', async () => {

@@ -36,15 +36,15 @@ describe('collaborationValidation (UT-01, UT-02)', () => {
     expectValidationKey(() => parseSuggestLimit('abc'), 'collaborations.invalidLimit');
   });
 
-  it('UT-01: accepts 2 to 5 distinct positive integer personIds', () => {
+  it('UT-01: accepts 2 to 8 distinct positive integer personIds', () => {
     expect(validateCollaborationPersonIds([10, 20])).toEqual([10, 20]);
-    expect(validateCollaborationPersonIds([1, 2, 3, 4, 5])).toEqual([1, 2, 3, 4, 5]);
+    expect(validateCollaborationPersonIds([1, 2, 3, 4, 5, 6, 7, 8])).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
-  it('UT-01: rejects non-array, < 2, > 5, non-integer, and duplicate personIds', () => {
+  it('UT-01: rejects non-array, < 2, > 8, non-integer, and duplicate personIds', () => {
     expectValidationKey(() => validateCollaborationPersonIds('1,2'), 'collaborations.invalidPersonIds');
     expectValidationKey(() => validateCollaborationPersonIds([1]), 'collaborations.minPeopleRequired');
-    expectValidationKey(() => validateCollaborationPersonIds([1, 2, 3, 4, 5, 6]), 'collaborations.maxPeopleExceeded');
+    expectValidationKey(() => validateCollaborationPersonIds([1, 2, 3, 4, 5, 6, 7, 8, 9]), 'collaborations.maxPeopleExceeded');
     expectValidationKey(() => validateCollaborationPersonIds([1, 0]), 'collaborations.invalidPersonIds');
     expectValidationKey(() => validateCollaborationPersonIds([1, 2.5]), 'collaborations.invalidPersonIds');
     expectValidationKey(() => validateCollaborationPersonIds([1, '2']), 'collaborations.invalidPersonIds');

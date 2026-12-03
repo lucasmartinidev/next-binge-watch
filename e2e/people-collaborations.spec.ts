@@ -56,12 +56,12 @@ test.describe('People Collaborations Explorer', () => {
     await page.locator('form').getByRole('button', { name: /^Sign In$/i }).click();
 
     await expect(page).toHaveURL(new RegExp(`/collaborations\\?personId=${bryanId}`));
-    await expect(page.getByText('1 / 5 selected')).toBeVisible();
+    await expect(page.getByText('1 / 8 selected')).toBeVisible();
     await expect(page.getByText('Bryan Cranston')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Search Collaborations' })).toBeDisabled();
   });
 
-  test('E2E-02: nav empty launch, custom_list_people tags in suggestions, 2-5 bounds, and full/partial cast+crew results', async ({ page, request }) => {
+  test('E2E-02: nav empty launch, custom_list_people tags in suggestions, 2-8 bounds, and full/partial cast+crew results', async ({ page, request }) => {
     const bryanId = await resolvePersonId(request, 'Bryan Cranston');
     const listRes = await request.post(`${BACKEND_URL}/api/lists`, {
       data: { name: 'Legends', entityType: 'person', icon: 'star', color: 'amber' },
@@ -72,7 +72,7 @@ test.describe('People Collaborations Explorer', () => {
     await loginViaUi(page);
     await page.getByRole('link', { name: /^Collaborations$/i }).click();
     await expect(page).toHaveURL(/\/collaborations$/);
-    await expect(page.getByText('0 / 5 selected')).toBeVisible();
+    await expect(page.getByText('0 / 8 selected')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Search Collaborations' })).toBeDisabled();
 
     const input = page.getByRole('combobox');
@@ -90,13 +90,19 @@ test.describe('People Collaborations Explorer', () => {
     await selectSuggestion(page, 'Vince Gilligan', /Vince Gilligan/i);
     await selectSuggestion(page, 'Bob Odenkirk', /Bob Odenkirk/i);
     await selectSuggestion(page, 'Anna Gunn', /Anna Gunn/i);
-    await expect(page.getByText('5 / 5 selected')).toBeVisible();
-    await expect(page.getByText(/Maximum of 5 people reached/i)).toBeVisible();
+    await selectSuggestion(page, 'Dean Norris', /Dean Norris/i);
+    await selectSuggestion(page, 'Betsy Brandt', /Betsy Brandt/i);
+    await selectSuggestion(page, 'Giancarlo Esposito', /Giancarlo Esposito/i);
+    await expect(page.getByText('8 / 8 selected')).toBeVisible();
+    await expect(page.getByText(/Maximum of 8 people reached/i)).toBeVisible();
     await expect(page.getByRole('combobox')).toBeDisabled();
 
     await page.getByRole('button', { name: /Remove Bob Odenkirk/i }).click();
     await page.getByRole('button', { name: /Remove Anna Gunn/i }).click();
-    await expect(page.getByText('3 / 5 selected')).toBeVisible();
+    await page.getByRole('button', { name: /Remove Dean Norris/i }).click();
+    await page.getByRole('button', { name: /Remove Betsy Brandt/i }).click();
+    await page.getByRole('button', { name: /Remove Giancarlo Esposito/i }).click();
+    await expect(page.getByText('3 / 8 selected')).toBeVisible();
 
     await page.getByRole('button', { name: 'Search Collaborations' }).click();
     await expect(page.getByRole('heading', { name: /Full matches/i })).toBeVisible({ timeout: 20_000 });
@@ -160,7 +166,7 @@ test.describe('People Collaborations Explorer', () => {
     await expect(page.getByRole('option', { name: /Bryan Cranston/i }).first()).toBeVisible({ timeout: 15_000 });
     await input.press('ArrowDown');
     await input.press('Enter');
-    await expect(page.getByText('1 / 5 selecionadas')).toBeVisible();
+    await expect(page.getByText('1 / 8 selecionadas')).toBeVisible();
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

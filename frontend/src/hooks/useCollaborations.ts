@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { searchCollaborations } from '@/services/collaborationService';
 import type {
   CollaborationListFilter,
@@ -12,8 +12,9 @@ import {
   filterSeriesItems,
   MAX_COLLABORATION_PEOPLE,
   MIN_COLLABORATION_PEOPLE,
-  useInitialPersonHydration,
+  useInitialPeopleHydration,
 } from './collaborationHookHelpers';
+import { deduplicatePeople } from './collaborationNavigation';
 import { useI18n } from './useI18n';
 
 export { MAX_COLLABORATION_PEOPLE, MIN_COLLABORATION_PEOPLE };
@@ -24,6 +25,13 @@ type SearchState = {
   hasSearched: boolean;
   loading: boolean;
   error: string | null;
+};
+
+type UseCollaborationsOptions = {
+  initialPersonId?: number | null;
+  initialPerson?: CollaborationPersonSummary | null;
+  initialPersonIds?: number[];
+  initialPeople?: CollaborationPersonSummary[];
 };
 
 const INITIAL_SEARCH: SearchState = { items: [], partialData: false, hasSearched: false, loading: false, error: null };
@@ -52,14 +60,18 @@ function useCollaborationSearchState(selectedPeople: CollaborationPersonSummary[
   return { searchState, resetSearch, runSearch, updateSeriesBadges };
 }
 
-export function useCollaborations(options: { initialPersonId?: number | null; initialPerson?: CollaborationPersonSummary | null } = {}) {
-  const [selectedPeople, setSelectedPeople] = useState<CollaborationPersonSummary[]>(() =>
-    options.initialPerson ? [options.initialPerson] : [],
+export function useCollaborations(options: UseCollaborationsOptions = {}) {
+  const initialPeople = useMemo(
+    () => deduplicatePeople(options.initialPeople ?? (options.initialPerson ? [options.initialPerson] : [])),
+    [options.initialPeople, options.initialPerson],
   );
+  const initialPersonIds = useMemo(
+    () => options.initialPersonIds ?? (options.initialPersonId ? [options.initialPersonId] : []),
+    [options.initialPersonIds, options.initialPersonId],
+  );
+  const [selectedPeople, setSelectedPeople] = useState<CollaborationPersonSummary[]>(initialPeople);
   const [listFilter, setListFilter] = useState<CollaborationListFilter>('all');
-  const { hydrating, hydrationError } = useInitialPersonHydration({
-    initialPersonId: options.initialPersonId ?? null, initialPerson: options.initialPerson ?? null, setSelectedPeople,
-  });
+  const { hydrating, hydrationError } = useInitialPeopleHydration({ initialPersonIds, initialPeople, setSelectedPeople });
   const { searchState, resetSearch, runSearch, updateSeriesBadges } = useCollaborationSearchState(selectedPeople);
   const addPerson = useCallback((person: CollaborationPersonSummary) => setSelectedPeople((prev) => appendUniquePerson(prev, person)), []);
   const removePerson = useCallback((personId: number) => setSelectedPeople((prev) => prev.filter((p) => p.id !== personId)), []);

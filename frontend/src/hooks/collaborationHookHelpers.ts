@@ -7,10 +7,14 @@ import type {
 } from '@/types/collaboration';
 import type { PersonProfile } from '@/types/person';
 import { isAbortError, toErrorMessage } from './asyncErrors';
+import {
+  deduplicatePeople,
+  MAX_COLLABORATION_PEOPLE,
+  MIN_COLLABORATION_PEOPLE,
+} from './collaborationNavigation';
 import { useI18n } from './useI18n';
 
-export const MIN_COLLABORATION_PEOPLE = 2;
-export const MAX_COLLABORATION_PEOPLE = 5;
+export { MAX_COLLABORATION_PEOPLE, MIN_COLLABORATION_PEOPLE };
 
 export function profileToSummary(profile: PersonProfile): CollaborationPersonSummary {
   return { id: profile.id, name: profile.name, imageUrl: profile.imageUrl, country: profile.country, tvmazeUrl: profile.tvmazeUrl };
@@ -27,30 +31,38 @@ export function filterSeriesItems(items: CollaborationSeriesItem[], filter: Coll
   return items;
 }
 
-export function useInitialPersonHydration(input: {
-  initialPersonId: number | null;
-  initialPerson: CollaborationPersonSummary | null;
+function getMissingInitialIds(idsKey: string, initialPeople: CollaborationPersonSummary[]): number[] {
+  const validIds = idsKey ? idsKey.split(',').map(Number).filter((id) => Number.isSafeInteger(id) && id > 0) : [];
+  if (validIds.length === 0) return [];
+  const providedById = new Map(deduplicatePeople(initialPeople).map((person) => [person.id, person]));
+  return validIds.filter((id) => !providedById.has(id)).slice(0, MAX_COLLABORATION_PEOPLE);
+}
+
+export function useInitialPeopleHydration(input: {
+  initialPersonIds: number[];
+  initialPeople: CollaborationPersonSummary[];
   setSelectedPeople: Dispatch<SetStateAction<CollaborationPersonSummary[]>>;
 }) {
   const { locale, t } = useI18n();
-  const { initialPersonId, initialPerson, setSelectedPeople } = input;
+  const { initialPersonIds, initialPeople, setSelectedPeople } = input;
+  const idsKey = initialPersonIds.join(',');
   const [hydrating, setHydrating] = useState(false);
   const [hydrationError, setHydrationError] = useState<string | null>(null);
   useEffect(() => {
-    if (!initialPersonId || !Number.isSafeInteger(initialPersonId) || initialPersonId <= 0) return;
-    if (initialPerson && initialPerson.id === initialPersonId) {
-      setSelectedPeople((prev) => appendUniquePerson(prev, initialPerson));
-      return;
-    }
+    const missingIds = getMissingInitialIds(idsKey, initialPeople);
+    if (missingIds.length === 0) return;
     const controller = new AbortController();
     setHydrating(true);
     setHydrationError(null);
-    getPersonProfile({ id: initialPersonId, locale, signal: controller.signal })
-      .then((profile) => { setSelectedPeople((prev) => appendUniquePerson(prev, profileToSummary(profile))); setHydrating(false); })
-      .catch((err: unknown) => {
-        if (!isAbortError(err)) { setHydrationError(toErrorMessage(err, t('collaborationsHydrationError'))); setHydrating(false); }
-      });
+    Promise.allSettled(missingIds.map((id) => getPersonProfile({ id, locale, signal: controller.signal }))).then((results) => {
+      if (controller.signal.aborted) return;
+      const loaded = results.filter((r): r is PromiseFulfilledResult<PersonProfile> => r.status === 'fulfilled').map((r) => profileToSummary(r.value));
+      const rejected = results.find((r): r is PromiseRejectedResult => r.status === 'rejected' && !isAbortError(r.reason));
+      if (loaded.length > 0) setSelectedPeople((prev) => deduplicatePeople([...prev, ...loaded]));
+      if (rejected) setHydrationError(toErrorMessage(rejected.reason, t('collaborationsHydrationError')));
+      setHydrating(false);
+    });
     return () => controller.abort();
-  }, [initialPersonId, initialPerson, locale, t, setSelectedPeople]);
+  }, [idsKey, initialPeople, locale, t, setSelectedPeople]);
   return { hydrating, hydrationError };
 }

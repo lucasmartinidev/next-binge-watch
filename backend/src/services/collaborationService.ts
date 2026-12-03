@@ -13,9 +13,14 @@ import { AppError } from '../types/error';
 import type { ListBadgeSummary } from '../types/list';
 import type { TvmazeCastCredit, TvmazeCrewCredit, TvmazePerson } from '../types/tvmaze';
 import { aggregateCollaborations } from './collaborationAggregator';
+import { COLLABORATION_UPSTREAM_CONCURRENCY, mapWithConcurrency } from './collaborationConcurrency';
 import type { ListMembershipService } from './listMembershipService';
 
 type SafeCreditResult<T> = { items: T[]; error: unknown | null };
+type CreditTask = { personId: number; creditType: 'cast' | 'crew' };
+type CreditTaskResult =
+  | { personId: number; creditType: 'cast'; result: SafeCreditResult<TvmazeCastCredit> }
+  | { personId: number; creditType: 'crew'; result: SafeCreditResult<TvmazeCrewCredit> };
 
 function toPersonSummary(person: TvmazePerson): CollaborationPersonSummary {
   return {
@@ -66,7 +71,7 @@ export class CollaborationService {
   }
 
   private async loadSelectedPeople(personIds: number[]): Promise<CollaborationPersonSummary[]> {
-    const people = await Promise.all(personIds.map((id) => this.tvmaze.getPerson(id)));
+    const people = await mapWithConcurrency(personIds, COLLABORATION_UPSTREAM_CONCURRENCY, (id) => this.tvmaze.getPerson(id));
     return people.map((person) => {
       if (!person) throw new AppError('NOT_FOUND', 'person.notFound');
       return toPersonSummary(person);
@@ -74,21 +79,22 @@ export class CollaborationService {
   }
 
   private async loadAllCredits(personIds: number[]): Promise<{ creditsByPersonId: Map<number, PersonCreditsBundle>; failedPersonIds: number[] }> {
-    const entries = await Promise.all(personIds.map(async (personId) => {
-      const [cast, crew]: [SafeCreditResult<TvmazeCastCredit>, SafeCreditResult<TvmazeCrewCredit>] = await Promise.all([
-        safeLoadCredit(() => this.tvmaze.getPersonCastCredits(personId), personId, 'cast'),
-        safeLoadCredit(() => this.tvmaze.getPersonCrewCredits(personId), personId, 'crew'),
-      ]);
-      return { personId, cast, crew };
-    }));
-    const errors = entries.flatMap((e) => [e.cast.error, e.crew.error]).filter((err): err is unknown => err !== null);
-    if (errors.length === personIds.length * 2) throw errors[0];
-    const creditsByPersonId = new Map<number, PersonCreditsBundle>();
-    const failedPersonIds: number[] = [];
-    for (const entry of entries) {
-      creditsByPersonId.set(entry.personId, { castCredits: entry.cast.items, crewCredits: entry.crew.items });
-      if (entry.cast.error !== null || entry.crew.error !== null) failedPersonIds.push(entry.personId);
+    const tasks: CreditTask[] = personIds.flatMap((personId) => [{ personId, creditType: 'cast' }, { personId, creditType: 'crew' }]);
+    const results = await mapWithConcurrency(tasks, COLLABORATION_UPSTREAM_CONCURRENCY, async (task): Promise<CreditTaskResult> =>
+      task.creditType === 'cast'
+        ? { personId: task.personId, creditType: 'cast', result: await safeLoadCredit(() => this.tvmaze.getPersonCastCredits(task.personId), task.personId, 'cast') }
+        : { personId: task.personId, creditType: 'crew', result: await safeLoadCredit(() => this.tvmaze.getPersonCrewCredits(task.personId), task.personId, 'crew') },
+    );
+    const errors = results.map((entry) => entry.result.error).filter((err): err is unknown => err !== null);
+    if (errors.length === tasks.length) throw errors[0];
+    const creditsByPersonId = new Map<number, PersonCreditsBundle>(personIds.map((id) => [id, { castCredits: [], crewCredits: [] }]));
+    const failedSet = new Set<number>();
+    for (const entry of results) {
+      const bundle = creditsByPersonId.get(entry.personId)!;
+      if (entry.creditType === 'cast') bundle.castCredits = entry.result.items;
+      else bundle.crewCredits = entry.result.items;
+      if (entry.result.error !== null) failedSet.add(entry.personId);
     }
-    return { creditsByPersonId, failedPersonIds };
+    return { creditsByPersonId, failedPersonIds: personIds.filter((id) => failedSet.has(id)) };
   }
 }

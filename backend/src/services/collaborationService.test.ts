@@ -76,4 +76,37 @@ describe('CollaborationService (UT-06, UT-07)', () => {
       new CollaborationService(failingTvmaze, membershipService).findCollaborations({ personIds: [1, 2], locale: 'en', userId: 'u1' }),
     ).rejects.toMatchObject({ code: 'UPSTREAM_UNAVAILABLE' });
   });
+
+  it('UT-03: supports 8 people with bounded concurrency (<= 4) and partialData degradation', async () => {
+    const show = { id: 169, name: 'Breaking Bad', url: 'https://tvmaze.com/s/169', genres: ['Drama'], rating: { average: 9.3 } };
+    let activeRequests = 0;
+    let peakRequests = 0;
+    const track = async <T>(fn: () => T): Promise<T> => {
+      activeRequests += 1;
+      peakRequests = Math.max(peakRequests, activeRequests);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      activeRequests -= 1;
+      return fn();
+    };
+    const tvmaze = {
+      getPerson: vi.fn().mockImplementation((id: number) => track(() => makePerson(id, `P${id}`))),
+      getPersonCastCredits: vi.fn().mockImplementation((id: number) =>
+        track(() => {
+          if (id === 8) throw new AppError('UPSTREAM_TIMEOUT', 'upstream.timeout');
+          return [{ _embedded: { show, character: { id, name: `Char ${id}` } } }];
+        }),
+      ),
+      getPersonCrewCredits: vi.fn().mockImplementation(() => track(() => [])),
+    } as unknown as TvmazeClient;
+    const membershipService = { getSeriesBadgesMap: vi.fn().mockResolvedValue(new Map()) } as unknown as ListMembershipService;
+    const res = await new CollaborationService(tvmaze, membershipService).findCollaborations({
+      personIds: [1, 2, 3, 4, 5, 6, 7, 8], locale: 'en', userId: 'u1',
+    });
+
+    expect(peakRequests).toBeLessThanOrEqual(4);
+    expect(res.selectedPeople).toHaveLength(8);
+    expect(res.partialData).toBe(true);
+    expect(res.failedPersonIds).toEqual([8]);
+    expect(res.items[0].matchCount).toBe(7);
+  });
 });

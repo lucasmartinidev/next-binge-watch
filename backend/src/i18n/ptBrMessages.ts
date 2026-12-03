@@ -34,7 +34,7 @@ export const PT_BR_MESSAGES: Record<MessageKey, string> = {
   'collaborations.invalidLimit': 'O limite de sugestões deve ser um inteiro entre 1 e 10.',
   'collaborations.invalidPersonIds': 'Os IDs das pessoas devem ser uma lista de inteiros positivos.',
   'collaborations.minPeopleRequired': 'Selecione pelo menos 2 pessoas para buscar colaborações.',
-  'collaborations.maxPeopleExceeded': 'Você pode selecionar no máximo 5 pessoas por busca de colaborações.',
+  'collaborations.maxPeopleExceeded': 'Você pode selecionar no máximo 8 pessoas por busca de colaborações.',
   'collaborations.duplicatePeople': 'As pessoas selecionadas devem ser distintas.',
   'auth.unauthorized': 'Autenticação necessária.',
   'auth.invalidCredentials': 'Usuário/e-mail ou senha inválidos.',

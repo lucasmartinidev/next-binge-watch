@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '@/i18n/I18nContext';
 import * as collaborationService from '@/services/collaborationService';
 import * as listService from '@/services/listService';
+import * as personService from '@/services/personService';
 import { CollaborationsView } from './CollaborationsView';
 
 vi.mock('@/services/preferencesService', () => ({
@@ -155,5 +156,42 @@ describe('CollaborationsView (UT-11)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Search Collaborations' }));
     expect(await screen.findByText('No collaborations found')).toBeInTheDocument();
+  });
+
+  it('IT-05: handles 1-person and multi-person handoff without auto-search and hydrates deep-link URLs on reload', async () => {
+    const searchSpy = vi.spyOn(collaborationService, 'searchCollaborations');
+    const profileSpy = vi.spyOn(personService, 'getPersonProfile').mockImplementation(async ({ id }) => ({
+      id, name: `Hydrated ${id}`, imageUrl: null, country: 'US', birthday: null, deathday: null,
+      gender: null, tvmazeUrl: `https://tvmaze.com/p/${id}`, lists: [], castCredits: [], crewCredits: [], partialData: false,
+    }));
+    const { unmount } = render(
+      <I18nProvider>
+        <MemoryRouter initialEntries={[{
+          pathname: '/collaborations',
+          search: '?personIds=11',
+          state: { preselectedPeople: [{ id: 11, name: 'Solo Person', imageUrl: null, country: null, tvmazeUrl: '' }] },
+        }]}>
+          <Routes><Route path="/collaborations" element={<CollaborationsView />} /></Routes>
+        </MemoryRouter>
+      </I18nProvider>,
+    );
+    expect(screen.getByText('Solo Person')).toBeInTheDocument();
+    expect(screen.getByText('1 / 8 selected')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Search Collaborations' })).toBeDisabled();
+    expect(searchSpy).not.toHaveBeenCalled();
+    expect(profileSpy).not.toHaveBeenCalled();
+    unmount();
+
+    render(
+      <I18nProvider>
+        <MemoryRouter initialEntries={['/collaborations?personIds=1,2,2,3,4,5,6,7,8,9']}>
+          <Routes><Route path="/collaborations" element={<CollaborationsView />} /></Routes>
+        </MemoryRouter>
+      </I18nProvider>,
+    );
+    await waitFor(() => expect(screen.getByText('8 / 8 selected')).toBeInTheDocument());
+    expect(profileSpy).toHaveBeenCalledTimes(8);
+    expect(screen.getByRole('button', { name: 'Search Collaborations' })).toBeEnabled();
+    expect(searchSpy).not.toHaveBeenCalled();
   });
 });

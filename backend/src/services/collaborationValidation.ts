@@ -1,7 +1,7 @@
 import { AppError } from '../types/error';
 
 export const MIN_COLLABORATION_PEOPLE = 2;
-export const MAX_COLLABORATION_PEOPLE = 5;
+export const MAX_COLLABORATION_PEOPLE = 8;
 export const DEFAULT_SUGGEST_LIMIT = 10;
 export const MAX_SUGGEST_LIMIT = 10;
 const MAX_QUERY_LENGTH = 100;
