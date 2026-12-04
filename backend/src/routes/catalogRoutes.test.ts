@@ -94,4 +94,45 @@ describe('Catalog HTTP routes integration (IT-03)', () => {
     expect(res.body.crewCredits).toBeNull();
     expect(res.body.partialData).toBe(true);
   });
+
+  it('GET /api/people/:id returns recency-sorted castCredits and crewCredits with watchlist badges (IT-01)', async () => {
+    const fetchFn = vi.fn(async (input: string | URL) => {
+      const url = String(input);
+      if (url.endsWith('/people/14229')) return makeJsonResponse({ id: 14229, name: 'Bryan Cranston', url: 'https://tvmaze.com/p/14229' });
+      if (url.includes('/castcredits')) {
+        return makeJsonResponse([
+          { _embedded: { show: { id: 10, name: 'Undated Show', premiered: null, url: 'u10' }, character: { id: 1, name: 'A' } } },
+          { _embedded: { show: { id: 20, name: 'Early 2026', premiered: '2026-02-10', url: 'u20' }, character: { id: 2, name: 'B' } } },
+          { _embedded: { show: { id: 169, name: 'Breaking Bad', premiered: '2008-01-20', url: 'u169' }, character: { id: 3, name: 'Walter' } } },
+          { _embedded: { show: { id: 30, name: 'Late 2026', premiered: '2026-09-15', url: 'u30' }, character: { id: 4, name: 'C' } } },
+        ]);
+      }
+      if (url.includes('/crewcredits')) {
+        return makeJsonResponse([
+          { type: 'Producer', _embedded: { show: { id: 40, name: 'Crew 2018', premiered: '2018-04-01', url: 'u40' } } },
+          { type: 'Creator', _embedded: { show: { id: 50, name: 'Crew Undated', premiered: '', url: 'u50' } } },
+          { type: 'Director', _embedded: { show: { id: 169, name: 'Breaking Bad', premiered: '2008-01-20', url: 'u169' } } },
+          { type: 'Writer', _embedded: { show: { id: 60, name: 'Crew 2025', premiered: '2025-07-12', url: 'u60' } } },
+        ]);
+      }
+      return makeJsonResponse({}, 404);
+    }) as unknown as typeof fetch;
+    const app = createApp({ db, fetchFn, auth: { bcryptRounds: 4 } });
+    const { cookie, userId } = await signInAsAdmin(app);
+    await new WatchlistRepository(db).upsert({
+      userId, seriesId: 169, name: 'Breaking Bad', localizedNamePtBr: null, imageUrl: null,
+      status: 'watched', genres: ['Drama'], rating: 9.2, totalEpisodes: 62, tvmazeUrl: 'https://tvmaze.com/s/169',
+    });
+
+    const res = await request(app).get('/api/people/14229?lang=en').set('Cookie', cookie);
+    expect(res.status).toBe(200);
+    expect(res.body.castCredits.map((c: { seriesId: number; premieredYear: string | null }) => [c.seriesId, c.premieredYear])).toEqual([
+      [30, '2026'], [20, '2026'], [169, '2008'], [10, null],
+    ]);
+    expect(res.body.castCredits[2].lists[0]).toMatchObject({ systemKey: 'watched', name: 'Watched' });
+    expect(res.body.crewCredits.map((c: { seriesId: number; premieredYear: string | null }) => [c.seriesId, c.premieredYear])).toEqual([
+      [60, '2025'], [40, '2018'], [169, '2008'], [50, null],
+    ]);
+    expect(res.body.crewCredits[2].lists[0]).toMatchObject({ systemKey: 'watched', name: 'Watched' });
+  });
 });
