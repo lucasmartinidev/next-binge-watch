@@ -31,9 +31,9 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 1.1 Create `backend/src/services/personCreditSort.ts` exporting `CreditSortInput`, `extractPremieredYear`, and `sortPersonCredits` following the sorting and calendar-validation rules in `techspec.md`.
-- [ ] 1.2 Create `backend/src/services/personCreditSort.test.ts` covering `UT-01` through `UT-05` (descending years, same-year full-date tie-breaking, year-only precedence, stable ties, invalid/empty/`null` dates, and non-mutation of input array).
-- [ ] 1.3 Run `npm test` (targeting `personCreditSort.test.ts`) from `backend/` to verify all new unit tests pass.
+- [x] 1.1 Create `backend/src/services/personCreditSort.ts` exporting `CreditSortInput`, `extractPremieredYear`, and `sortPersonCredits` following the sorting and calendar-validation rules in `techspec.md`.
+- [x] 1.2 Create `backend/src/services/personCreditSort.test.ts` covering `UT-01` through `UT-05` (descending years, same-year full-date tie-breaking, year-only precedence, stable ties, invalid/empty/`null` dates, and non-mutation of input array).
+- [x] 1.3 Run `npm test` (targeting `personCreditSort.test.ts`) from `backend/` to verify all new unit tests pass.
 
 ## Implementation details
 
@@ -51,11 +51,11 @@ See `techspec.md` sections **System architecture > Component overview**, **Imple
 
 ### Unit tests
 
-- [ ] UT-01 - `sortPersonCredits` sorts credits by descending `premieredYear`
-- [ ] UT-02 - `sortPersonCredits` breaks same-year ties by full `premiered` date descending
-- [ ] UT-03 - `sortPersonCredits` preserves original order for identical dates
-- [ ] UT-04 - `sortPersonCredits` places `null`, empty, and invalid `premiered` values last
-- [ ] UT-05 - `extractPremieredYear` validates `YYYY-MM-DD` and `YYYY` and rejects invalid text
+- [x] UT-01 - `sortPersonCredits` sorts credits by descending `premieredYear`
+- [x] UT-02 - `sortPersonCredits` breaks same-year ties by full `premiered` date descending
+- [x] UT-03 - `sortPersonCredits` preserves original order for identical dates
+- [x] UT-04 - `sortPersonCredits` places `null`, empty, and invalid `premiered` values last
+- [x] UT-05 - `extractPremieredYear` validates `YYYY-MM-DD` and `YYYY` and rejects invalid text
 
 ### Integration tests
 
