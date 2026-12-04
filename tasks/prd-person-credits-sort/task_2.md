@@ -33,10 +33,10 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 2.1 Update `buildCredit`, `mapCastCredits`, and `mapCrewCredits` in `backend/src/services/personService.ts` to use `extractPremieredYear` and `sortPersonCredits` from `./personCreditSort` before `loadBadges` and `attachSeriesBadges`.
-- [ ] 2.2 Verify `backend/src/services/personService.ts` remains ≤ 100 lines and complies with all code standards.
-- [ ] 2.3 Update `backend/src/services/personService.test.ts` to cover `UT-06`, `UT-07`, and `UT-08` (both credit lists sorted with tie-breaking and undated items last, partial degradation with sorted surviving list, and accurate watchlist `lists` badges on sorted credits).
-- [ ] 2.4 Run `personService.test.ts` via Vitest in `backend/` to confirm all tests pass.
+- [x] 2.1 Update `buildCredit`, `mapCastCredits`, and `mapCrewCredits` in `backend/src/services/personService.ts` to use `extractPremieredYear` and `sortPersonCredits` from `./personCreditSort` before `loadBadges` and `attachSeriesBadges`.
+- [x] 2.2 Verify `backend/src/services/personService.ts` remains ≤ 100 lines and complies with all code standards.
+- [x] 2.3 Update `backend/src/services/personService.test.ts` to cover `UT-06`, `UT-07`, and `UT-08` (both credit lists sorted with tie-breaking and undated items last, partial degradation with sorted surviving list, and accurate watchlist `lists` badges on sorted credits).
+- [x] 2.4 Run `personService.test.ts` via Vitest in `backend/` to confirm all tests pass.
 
 ## Implementation details
 
@@ -56,9 +56,9 @@ See `techspec.md` sections **System architecture > Component overview**, **Imple
 
 ### Unit tests
 
-- [ ] UT-06 - `PersonService.getPersonProfile` sorts both `castCredits` and `crewCredits`
-- [ ] UT-07 - `PersonService.getPersonProfile` preserves partial degradation when one list fails
-- [ ] UT-08 - `PersonService.getPersonProfile` retains accurate `lists` badges after sorting
+- [x] UT-06 - `PersonService.getPersonProfile` sorts both `castCredits` and `crewCredits`
+- [x] UT-07 - `PersonService.getPersonProfile` preserves partial degradation when one list fails
+- [x] UT-08 - `PersonService.getPersonProfile` retains accurate `lists` badges after sorting
 
 ### Integration tests
 
