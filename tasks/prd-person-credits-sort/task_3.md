@@ -30,9 +30,9 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 3.1 Add integration test `IT-01` in `backend/src/routes/catalogRoutes.test.ts` exercising `GET /api/people/:id` (authenticated with a watchlisted series in PostgreSQL and mocked TVmaze `fetchFn` returning out-of-order cast/crew credits with same-year tie-breaker and `null` premiere date).
-- [ ] 3.2 Start PostgreSQL (`npm run db:up` in `backend/`), run `npm test` (confirming all unit/integration tests pass with ≥ 80% coverage) and `npm run build` in `backend/`.
-- [ ] 3.3 Stop PostgreSQL (`npm run db:down` in `backend/`) if started only for verification and verify `git status` is clean of temporary artifacts.
+- [x] 3.1 Add integration test `IT-01` in `backend/src/routes/catalogRoutes.test.ts` exercising `GET /api/people/:id` (authenticated with a watchlisted series in PostgreSQL and mocked TVmaze `fetchFn` returning out-of-order cast/crew credits with same-year tie-breaker and `null` premiere date).
+- [x] 3.2 Start PostgreSQL (`npm run db:up` in `backend/`), run `npm test` (confirming all unit/integration tests pass with ≥ 80% coverage) and `npm run build` in `backend/`.
+- [x] 3.3 Stop PostgreSQL (`npm run db:down` in `backend/`) if started only for verification and verify `git status` is clean of temporary artifacts.
 
 ## Implementation details
 
@@ -54,7 +54,7 @@ Covered in Tasks 1.0 and 2.0.
 
 ### Integration tests
 
-- [ ] IT-01 - `GET /api/people/:id` returns recency-sorted `castCredits` and `crewCredits` with badges
+- [x] IT-01 - `GET /api/people/:id` returns recency-sorted `castCredits` and `crewCredits` with badges
 
 ### E2E tests
 
