@@ -32,6 +32,8 @@ describe('SubscriptionModal & InactivateSubscriptionModal', () => {
     const user = userEvent.setup();
     const onCreate = vi.fn().mockRejectedValueOnce(new Error('Already active')).mockResolvedValueOnce(undefined);
     render(<I18nProvider><SubscriptionModal isOpen subscription={null} activeServices={ACTIVE_SERVICES} onClose={vi.fn()} onCreate={onCreate} onUpdate={vi.fn()} /></I18nProvider>);
+    expect(screen.getByTestId('subscription-end-price-row').className).toContain('sm:grid-cols-2');
+    expect(screen.getByLabelText(/notes/i)).toHaveAttribute('rows', '2');
     await user.click(screen.getByRole('button', { name: /create subscription/i }));
     expect(screen.getByRole('alert')).toHaveTextContent(/select an active streaming service/i);
     await user.selectOptions(screen.getByLabelText(/streaming service/i), 'svc-1');
