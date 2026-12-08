@@ -11,7 +11,7 @@ export async function listSeriesAvailability(
   locale: Locale,
   options?: { country?: string; signal?: AbortSignal },
 ): Promise<SeriesStreamingAvailability[]> {
-  const country = options?.country?.trim();
+  const country = options?.country?.trim().toUpperCase();
   const path = country
     ? `/api/series/${seriesId}/streaming-availability?country=${encodeURIComponent(country)}`
     : `/api/series/${seriesId}/streaming-availability`;

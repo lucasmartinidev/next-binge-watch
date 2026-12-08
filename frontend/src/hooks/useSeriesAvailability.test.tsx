@@ -65,4 +65,19 @@ describe('useSeriesAvailability', () => {
     expect(deleteSpy).toHaveBeenCalledWith(169, 'entry-1', 'en');
     expect(listSpy).toHaveBeenCalledTimes(3);
   });
+
+  it('resets locally mutated entries when navigating to a different seriesId with empty initialEntries', async () => {
+    const empty: SeriesStreamingAvailability[] = [];
+    vi.spyOn(availabilityApi, 'createSeriesAvailability').mockResolvedValue(ENTRY);
+    vi.spyOn(availabilityApi, 'listSeriesAvailability').mockResolvedValue([ENTRY]);
+    const { result, rerender } = renderHook(
+      ({ seriesId, initialEntries }: { seriesId: number; initialEntries: SeriesStreamingAvailability[] }) =>
+        useSeriesAvailability({ seriesId, initialEntries, isAuthenticated: true }),
+      { initialProps: { seriesId: 169, initialEntries: empty }, wrapper },
+    );
+    await act(async () => { await result.current.createEntry({ streamingServiceId: 'svc-1', countryCode: 'BR' }); });
+    expect(result.current.entries).toEqual([ENTRY]);
+    rerender({ seriesId: 82, initialEntries: empty });
+    expect(result.current.entries).toEqual([]);
+  });
 });

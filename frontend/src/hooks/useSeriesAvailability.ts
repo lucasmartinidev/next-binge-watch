@@ -79,19 +79,17 @@ function sameEntryRefs(a: SeriesStreamingAvailability[], b: SeriesStreamingAvail
 export function useSeriesAvailability({ seriesId, initialEntries, isAuthenticated }: UseSeriesAvailabilityOptions) {
   const { locale, t } = useI18n();
   const [entries, setEntries] = useState<SeriesStreamingAvailability[]>(initialEntries);
-  const prevInitialRef = useRef<SeriesStreamingAvailability[]>(initialEntries);
+  const prevRef = useRef({ seriesId, initialEntries });
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    if (sameEntryRefs(prevInitialRef.current, initialEntries)) return;
-    prevInitialRef.current = initialEntries;
+    if (prevRef.current.seriesId === seriesId && sameEntryRefs(prevRef.current.initialEntries, initialEntries)) return;
+    prevRef.current = { seriesId, initialEntries };
     setEntries(initialEntries);
-  }, [initialEntries]);
+    setError(null);
+  }, [seriesId, initialEntries]);
   const syncEntries = useCallback(async () => {
-    try {
-      setEntries(await listSeriesAvailability(seriesId, locale));
-    } catch (err: unknown) {
-      setError(toErrorMessage(err, t('genericError')));
-    }
+    try { setEntries(await listSeriesAvailability(seriesId, locale)); }
+    catch (err: unknown) { setError(toErrorMessage(err, t('genericError'))); }
   }, [locale, seriesId, t]);
   const catalog = useServiceCatalogOptions(isAuthenticated);
   const mutations = useAvailabilityMutations(seriesId, syncEntries, setError);

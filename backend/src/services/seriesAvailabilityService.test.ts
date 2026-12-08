@@ -8,10 +8,8 @@ import { SeriesAvailabilityService } from './seriesAvailabilityService';
 const NETFLIX: StreamingService = { id: '550e8400-e29b-41d4-a716-446655440000', name: 'Netflix', websiteUrl: 'https://netflix.com', logoUrl: null, countries: ['BR'], isActive: true, createdAt: '', updatedAt: '' };
 const OLD_SVC: StreamingService = { id: '660e8400-e29b-41d4-a716-446655440000', name: 'OldTV', websiteUrl: 'https://old.example', logoUrl: null, countries: ['BR'], isActive: false, createdAt: '', updatedAt: '' };
 
-function makeDeps() {
-  const rows: StoredSeriesAvailability[] = [];
-  const svcs = new Map<string, StreamingService>([[NETFLIX.id, NETFLIX], [OLD_SVC.id, OLD_SVC]]);
-  const store: SeriesAvailabilityStore = {
+function createInMemoryStore(rows: StoredSeriesAvailability[], svcs: Map<string, StreamingService>): SeriesAvailabilityStore {
+  return {
     async listBySeries(seriesId, _viewer, country) { return rows.filter((r) => r.seriesId === seriesId && (!country || r.countryCode === country)); },
     async findByIdForSeries(seriesId, id) { return rows.find((r) => r.seriesId === seriesId && r.id === id) ?? null; },
     async create(input: CreateStoredSeriesAvailabilityInput) {
@@ -37,6 +35,12 @@ function makeDeps() {
       return true;
     },
   };
+}
+
+function makeDeps() {
+  const rows: StoredSeriesAvailability[] = [];
+  const svcs = new Map<string, StreamingService>([[NETFLIX.id, NETFLIX], [OLD_SVC.id, OLD_SVC]]);
+  const store = createInMemoryStore(rows, svcs);
   const streamingServiceStore = { async findById(id: string) { return svcs.get(id) ?? null; } } as unknown as StreamingServiceStore;
   const service = new SeriesAvailabilityService({ store, streamingServiceStore, tvmaze: { async getShowWithEmbeds(id: number) { return id === 169 ? ({ id: 169, name: 'Breaking Bad', url: 'https://tvmaze.com/shows/169' } as never) : null; } }, now: () => new Date('2026-12-08T12:00:00Z'), timeZone: 'UTC' });
   return { service, rows };

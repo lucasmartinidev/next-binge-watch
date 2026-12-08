@@ -42,7 +42,7 @@ describe('seriesAvailabilityApi (UT-05)', () => {
     expect(await listSeriesAvailability(169, 'en')).toEqual([SAMPLE_ENTRY]);
     expect(fetchSpy.mock.calls[0]?.[0]).toBe('/api/series/169/streaming-availability?lang=en');
     await listSeriesAvailability(169, 'pt-BR', { country: 'us' });
-    expect(fetchSpy.mock.calls[1]?.[0]).toBe('/api/series/169/streaming-availability?country=us&lang=pt-BR');
+    expect(fetchSpy.mock.calls[1]?.[0]).toBe('/api/series/169/streaming-availability?country=US&lang=pt-BR');
     const created = await createSeriesAvailability(169, { streamingServiceId: SAMPLE_ENTRY.streamingServiceId, countryCode: 'BR' }, 'pt-BR');
     expect(created.id).toBe(SAMPLE_ENTRY.id);
     expect(fetchSpy.mock.calls[2]?.[0]).toBe('/api/series/169/streaming-availability?lang=pt-BR');
