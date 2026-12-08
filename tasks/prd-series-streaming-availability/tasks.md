@@ -2,7 +2,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Create PostgreSQL migration (`series_streaming_availability`) and update test-DB reset
+- [x] 1.0 Create PostgreSQL migration (`series_streaming_availability`) and update test-DB reset
 - [ ] 2.0 Define backend types, bilingual i18n error messages, validation, and availability ordering
 - [ ] 3.0 Implement backend repository, `SeriesAvailabilityService`, `SeriesProfile` hydration, CRUD routes, and integration tests
 - [ ] 4.0 Create frontend types, `seriesAvailabilityApi` client, bilingual dictionaries, utils, and `useSeriesAvailability` hook

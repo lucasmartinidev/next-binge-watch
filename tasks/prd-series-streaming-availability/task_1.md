@@ -28,10 +28,10 @@ No implementation skills in `.agents/skills/` apply to this backend/database-onl
 
 ## Subtasks
 
-- [ ] 1.1 Create reversible migration `backend/migrations/1764800000000_series-streaming-availability.ts` defining `series_streaming_availability`, `ON DELETE RESTRICT` service FK, `ON DELETE SET NULL` creator/updater FKs, `chk_series_availability_date_order`, `idx_series_availability_open_unique`, `idx_series_availability_series_country`, and `idx_series_availability_service_id` (dropping cleanly in `down`).
-- [ ] 1.2 Update `backend/src/data/testDatabase.ts` to include `series_streaming_availability` in `TRUNCATE TABLE ... CASCADE` inside `resetTestDatabase`.
-- [ ] 1.3 Add migration/constraint integration test (`IT-07`) verifying date-order check, open-ended partial unique index, `ON DELETE SET NULL` contributor preservation, and clean `up`/`down` reversibility against `TEST_DATABASE_URL`.
-- [ ] 1.4 Run `npm run migrate:test:up`, `npm test` (targeting the new test), and `npm run build` from `backend/`.
+- [x] 1.1 Create reversible migration `backend/migrations/1764800000000_series-streaming-availability.ts` defining `series_streaming_availability`, `ON DELETE RESTRICT` service FK, `ON DELETE SET NULL` creator/updater FKs, `chk_series_availability_date_order`, `idx_series_availability_open_unique`, `idx_series_availability_series_country`, and `idx_series_availability_service_id` (dropping cleanly in `down`).
+- [x] 1.2 Update `backend/src/data/testDatabase.ts` to include `series_streaming_availability` in `TRUNCATE TABLE ... CASCADE` inside `resetTestDatabase`.
+- [x] 1.3 Add migration/constraint integration test (`IT-07`) verifying date-order check, open-ended partial unique index, `ON DELETE SET NULL` contributor preservation, and clean `up`/`down` reversibility against `TEST_DATABASE_URL`.
+- [x] 1.4 Run `npm run migrate:test:up`, `npm test` (targeting the new test), and `npm run build` from `backend/`.
 
 ## Implementation details
 
@@ -51,7 +51,7 @@ Not applicable to Task 1.0 (covered in Tasks 2.0 and 3.0).
 
 ### Integration tests
 
-- [ ] IT-07 - Migration `up` / `down` reversibility and PostgreSQL check/unique/FK constraints
+- [x] IT-07 - Migration `up` / `down` reversibility and PostgreSQL check/unique/FK constraints
 
 ### E2E tests
 
