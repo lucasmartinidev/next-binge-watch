@@ -29,12 +29,12 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/watchStreamingRowMapper.ts` and `backend/src/data/watchStreamingRepository.ts` implementing `WatchStreamingStore` (`listBySeriesForUser`, `listBySeriesIdsForUser` with `ANY($2::int[])`, `findByIdForUser`, transaction-aware `create(input, dbClient?)`, `update`, `deleteForUser`) with `TO_CHAR` date selects, `EXISTS` active-subscription `is_subscribed` join, and `watching -> want_to_watch -> watched` ordering.
-- [ ] 3.2 Create `backend/src/services/watchStreamingService.ts` and `backend/src/services/watchStreamingService.test.ts` covering `UT-04`, `UT-05`, and `UT-06` with in-memory fakes and an injected clock.
-- [ ] 3.3 Extend `backend/src/services/listSeriesCommit.ts`, `backend/src/services/listMembershipService.ts`, and `backend/src/routes/listRoutes.ts` to accept optional `watchStreaming` in `PUT /api/series/:seriesId/lists` (validating up front, rejecting if `targetStatus === null`, inserting inside the same `runTransaction` block, and returning `watchStreamings` in `UpdateSeriesListsResponse`).
-- [ ] 3.4 Extract `backend/src/services/watchlistHydrator.ts` and update `watchlistService.ts`, `watchlistMapper.ts`, `listDetailLoader.ts`, `seriesService.ts`, and `seriesProfileMapper.ts` to hydrate `watchStreamings` in batch while keeping every modified file `<= 100` lines.
-- [ ] 3.5 Create `backend/src/routes/watchStreamingRoutes.ts` (`GET`, `POST`, `PATCH /:entryId`, `DELETE /:entryId` under `/series/:seriesId/watch-streamings` protected by `requireAuth`) and wire everything in `backend/src/registerApiRouters.ts`.
-- [ ] 3.6 Create `backend/src/routes/watchStreamingRoutes.test.ts` covering `IT-01` through `IT-07` against isolated `TEST_DATABASE_URL`, then run `npm test` and `npm run build` from `backend/`.
+- [x] 3.1 Create `backend/src/data/watchStreamingRowMapper.ts` and `backend/src/data/watchStreamingRepository.ts` implementing `WatchStreamingStore` (`listBySeriesForUser`, `listBySeriesIdsForUser` with `ANY($2::int[])`, `findByIdForUser`, transaction-aware `create(input, dbClient?)`, `update`, `deleteForUser`) with `TO_CHAR` date selects, `EXISTS` active-subscription `is_subscribed` join, and `watching -> want_to_watch -> watched` ordering.
+- [x] 3.2 Create `backend/src/services/watchStreamingService.ts` and `backend/src/services/watchStreamingService.test.ts` covering `UT-04`, `UT-05`, and `UT-06` with in-memory fakes and an injected clock.
+- [x] 3.3 Extend `backend/src/services/listSeriesCommit.ts`, `backend/src/services/listMembershipService.ts`, and `backend/src/routes/listRoutes.ts` to accept optional `watchStreaming` in `PUT /api/series/:seriesId/lists` (validating up front, rejecting if `targetStatus === null`, inserting inside the same `runTransaction` block, and returning `watchStreamings` in `UpdateSeriesListsResponse`).
+- [x] 3.4 Extract `backend/src/services/watchlistHydrator.ts` and update `watchlistService.ts`, `watchlistMapper.ts`, `listDetailLoader.ts`, `seriesService.ts`, and `seriesProfileMapper.ts` to hydrate `watchStreamings` in batch while keeping every modified file `<= 100` lines.
+- [x] 3.5 Create `backend/src/routes/watchStreamingRoutes.ts` (`GET`, `POST`, `PATCH /:entryId`, `DELETE /:entryId` under `/series/:seriesId/watch-streamings` protected by `requireAuth`) and wire everything in `backend/src/registerApiRouters.ts`.
+- [x] 3.6 Create `backend/src/routes/watchStreamingRoutes.test.ts` covering `IT-01` through `IT-07` against isolated `TEST_DATABASE_URL`, then run `npm test` and `npm run build` from `backend/`.
 
 ## Implementation details
 
@@ -55,19 +55,19 @@ See `techspec.md` sections **Implementation design > Primary interfaces**, **Imp
 
 ### Unit tests
 
-- [ ] UT-04 - `WatchStreamingService.create`: verifies tracked series & active service, generates UUID
-- [ ] UT-05 - `WatchStreamingService.update`: validates merged status/date tuple and allows editing admin-deactivated entry
-- [ ] UT-06 - `WatchStreamingService.delete` & `getSeriesWatchStreamingsMap`: removes owned entry & hydrates batch map
+- [x] UT-04 - `WatchStreamingService.create`: verifies tracked series & active service, generates UUID
+- [x] UT-05 - `WatchStreamingService.update`: validates merged status/date tuple and allows editing admin-deactivated entry
+- [x] UT-06 - `WatchStreamingService.delete` & `getSeriesWatchStreamingsMap`: removes owned entry & hydrates batch map
 
 ### Integration tests
 
-- [ ] IT-01 - `PUT /api/series/:id/lists`: saves without streaming, saves atomically with `want_to_watch` streaming, and rolls back on invalid streaming
-- [ ] IT-02 - `POST` / `PATCH` `/api/series/:id/watch-streamings`: enforces `watching` and `watched` date rules (`en` & `pt-BR`)
-- [ ] IT-03 - Multiple entries per series return in `watching -> want_to_watch -> watched` order and hydrate `GET /api/series/:id`
-- [ ] IT-04 - Batch hydration in `GET /api/watchlist` & `GET /api/lists/:listId`, custom-list preservation, and watchlist `ON DELETE CASCADE`
-- [ ] IT-05 - `isSubscribed` reflects Delivery 2 active vs. inactive/unsubscribed platforms accurately
-- [ ] IT-06 - Resilience after `ADMIN` deactivates service + Delivery 1 `DELETE` blocked (`409 streamingServices.inUse`)
-- [ ] IT-07 - Multi-user isolation & unauthenticated access boundaries
+- [x] IT-01 - `PUT /api/series/:id/lists`: saves without streaming, saves atomically with `want_to_watch` streaming, and rolls back on invalid streaming
+- [x] IT-02 - `POST` / `PATCH` `/api/series/:id/watch-streamings`: enforces `watching` and `watched` date rules (`en` & `pt-BR`)
+- [x] IT-03 - Multiple entries per series return in `watching -> want_to_watch -> watched` order and hydrate `GET /api/series/:id`
+- [x] IT-04 - Batch hydration in `GET /api/watchlist` & `GET /api/lists/:listId`, custom-list preservation, and watchlist `ON DELETE CASCADE`
+- [x] IT-05 - `isSubscribed` reflects Delivery 2 active vs. inactive/unsubscribed platforms accurately
+- [x] IT-06 - Resilience after `ADMIN` deactivates service + Delivery 1 `DELETE` blocked (`409 streamingServices.inUse`)
+- [x] IT-07 - Multi-user isolation & unauthenticated access boundaries
 
 ### E2E tests
 

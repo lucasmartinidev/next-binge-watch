@@ -5,10 +5,12 @@ import type { StoredWatchlistRow, WatchlistRepository } from '../data/watchlistR
 import { AppError } from '../types/error';
 import type { Locale } from '../types/locale';
 import type { TvmazeShow } from '../types/tvmaze';
+import type { CreateStoredWatchStreamingInput } from '../types/watchStreaming';
 import type { SeriesTrackingState, WatchStatus } from '../types/watchlist';
 import { resolveLocalizedAka } from './akaResolver';
 import { buildTrackingState } from './seriesMapper';
 import { computeSyncedStatus } from './watchlistMapper';
+import type { WatchStreamingService } from './watchStreamingService';
 
 export type CommitSeriesListsInput = {
   userId: string;
@@ -17,6 +19,7 @@ export type CommitSeriesListsInput = {
   locale: Locale;
   existingRow: StoredWatchlistRow | null;
   targetStatus: WatchStatus | null;
+  watchStreaming?: unknown;
 };
 
 type CommitDeps = {
@@ -24,6 +27,7 @@ type CommitDeps = {
   watchlistRepo: WatchlistRepository;
   watchedEpisodeRepo: WatchedEpisodeRepository;
   tvmaze: TvmazeClient;
+  watchStreamingService?: WatchStreamingService;
 };
 
 function toUpsertPayload(input: {
@@ -37,7 +41,18 @@ function toUpsertPayload(input: {
   };
 }
 
+async function prepareAtomicWatchStreaming(
+  deps: CommitDeps,
+  input: CommitSeriesListsInput,
+): Promise<CreateStoredWatchStreamingInput | null> {
+  if (input.watchStreaming === undefined) return null;
+  if (!input.targetStatus) throw new AppError('VALIDATION_ERROR', 'watchStreamings.seriesNotTracked');
+  if (!deps.watchStreamingService) return null;
+  return deps.watchStreamingService.prepareAtomicCreate({ userId: input.userId, seriesId: input.seriesId, payload: input.watchStreaming });
+}
+
 export async function commitSeriesLists(deps: CommitDeps, input: CommitSeriesListsInput): Promise<SeriesTrackingState> {
+  const preparedStreaming = await prepareAtomicWatchStreaming(deps, input);
   if (!input.targetStatus) {
     await deps.membershipRepo.runTransaction(async (dbClient) => {
       await deps.membershipRepo.replaceSeriesCustomLists({ userId: input.userId, seriesId: input.seriesId, listIds: [], dbClient });
@@ -48,8 +63,7 @@ export async function commitSeriesLists(deps: CommitDeps, input: CommitSeriesLis
   const show = await deps.tvmaze.getShowWithEmbeds(input.seriesId);
   if (!show) throw new AppError('NOT_FOUND', 'series.notFound');
   const episodes = show._embedded?.episodes ?? [];
-  const watchedRows = await deps.watchedEpisodeRepo.listBySeriesId(input.userId, input.seriesId);
-  const watchedIds = new Set(watchedRows.map((row) => row.episodeId));
+  const watchedIds = new Set((await deps.watchedEpisodeRepo.listBySeriesId(input.userId, input.seriesId)).map((row) => row.episodeId));
   const syncedStatus = input.existingRow ? input.targetStatus : computeSyncedStatus(input.targetStatus, watchedIds.size, episodes.length);
   const localizedNamePtBr = input.existingRow?.localizedNamePtBr ?? (input.locale === 'pt-BR'
     ? resolveLocalizedAka(await deps.tvmaze.getShowAkas(input.seriesId).catch(() => []), 'pt-BR')
@@ -57,6 +71,7 @@ export async function commitSeriesLists(deps: CommitDeps, input: CommitSeriesLis
   await deps.membershipRepo.runTransaction(async (dbClient) => {
     await deps.watchlistRepo.upsert(toUpsertPayload({ userId: input.userId, show, status: syncedStatus, localizedNamePtBr, totalEpisodes: episodes.length }), dbClient);
     await deps.membershipRepo.replaceSeriesCustomLists({ userId: input.userId, seriesId: input.seriesId, listIds: input.customListIds, dbClient });
+    if (preparedStreaming && deps.watchStreamingService) await deps.watchStreamingService.createInTransaction(preparedStreaming, dbClient);
   });
   return buildTrackingState(episodes, watchedIds, syncedStatus);
 }

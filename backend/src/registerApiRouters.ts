@@ -10,6 +10,7 @@ import { TvmazeClient } from './data/tvmazeClient';
 import { UserListRepository } from './data/userListRepository';
 import { UserRepository } from './data/userRepository';
 import { WatchedEpisodeRepository } from './data/watchedEpisodeRepository';
+import { WatchStreamingRepository } from './data/watchStreamingRepository';
 import { WatchlistRepository } from './data/watchlistRepository';
 import { attachOptionalAuth } from './routes/authMiddleware';
 import { createAuthRouter } from './routes/authRoutes';
@@ -24,6 +25,7 @@ import { createSeriesRouter } from './routes/seriesRoutes';
 import { createStreamingServiceRouter } from './routes/streamingServiceRoutes';
 import { createSubscriptionRouter } from './routes/subscriptionRoutes';
 import { createUserRouter } from './routes/userRoutes';
+import { createWatchStreamingRouter } from './routes/watchStreamingRoutes';
 import { createWatchlistRouter } from './routes/watchlistRoutes';
 import { AuthService } from './services/authService';
 import { CollaborationService } from './services/collaborationService';
@@ -39,16 +41,20 @@ import { StreamingServiceService } from './services/streamingServiceService';
 import { SubscriptionService } from './services/subscriptionService';
 import { UserListService } from './services/userListService';
 import { UserManagementService } from './services/userManagementService';
+import { WatchStreamingService } from './services/watchStreamingService';
 import { WatchlistService } from './services/watchlistService';
 
 const DEFAULT_TVMAZE_URL = 'https://api.tvmaze.com';
 const DEFAULT_TIMEOUT_MS = 5000;
 const DEFAULT_TTL_DAYS = 7;
 
-function mountStreamingRouters(app: Express, deps: AppDependencies): void {
+function mountStreamingRouters(app: Express, deps: AppDependencies, watchlistRepo: WatchlistRepository): WatchStreamingService {
   const streamingServiceRepo = new StreamingServiceRepository(deps.db);
+  const watchStreamingService = new WatchStreamingService({ store: new WatchStreamingRepository(deps.db), streamingServiceStore: streamingServiceRepo, watchlistRepo });
   app.use('/api', createStreamingServiceRouter(new StreamingServiceService(streamingServiceRepo)));
   app.use('/api', createSubscriptionRouter(new SubscriptionService({ store: new SubscriptionRepository(deps.db), streamingServiceStore: streamingServiceRepo })));
+  app.use('/api', createWatchStreamingRouter(watchStreamingService));
+  return watchStreamingService;
 }
 
 export function registerApiRouters(app: Express, deps: AppDependencies): void {
@@ -58,21 +64,20 @@ export function registerApiRouters(app: Express, deps: AppDependencies): void {
   const sessionRepo = new SessionRepository(deps.db);
   const sessionTtlDays = deps.auth?.sessionTtlDays ?? DEFAULT_TTL_DAYS;
   const authService = new AuthService({ userRepo, sessionRepo, passwordService, sessionTtlDays });
-  const userService = new UserManagementService({ userRepo, sessionRepo, passwordService });
   const watchlistRepo = new WatchlistRepository(deps.db);
   const watchedEpisodeRepo = new WatchedEpisodeRepository(deps.db);
   const userListRepo = new UserListRepository(deps.db);
   const membershipRepo = new ListMembershipRepository(deps.db);
-  const membershipService = new ListMembershipService({ userListRepo, membershipRepo, watchlistRepo, watchedEpisodeRepo, tvmaze: tvmazeClient });
-  const watchlistService = new WatchlistService(tvmazeClient, watchlistRepo, watchedEpisodeRepo).withMembershipService(membershipService);
-  const userListService = new UserListService({ userListRepo, membershipRepo, watchlistService, watchedEpisodeRepo, tvmaze: tvmazeClient, membershipService });
   app.use(createHealthRouter(deps.db));
   app.use('/api', attachOptionalAuth(authService));
+  const watchStreamingService = mountStreamingRouters(app, deps, watchlistRepo);
+  const membershipService = new ListMembershipService({ userListRepo, membershipRepo, watchlistRepo, watchedEpisodeRepo, tvmaze: tvmazeClient }).withWatchStreamingService(watchStreamingService);
+  const watchlistService = new WatchlistService(tvmazeClient, watchlistRepo, watchedEpisodeRepo).withMembershipService(membershipService).withWatchStreamingService(watchStreamingService);
+  const userListService = new UserListService({ userListRepo, membershipRepo, watchlistService, watchedEpisodeRepo, tvmaze: tvmazeClient, membershipService });
   app.use('/api', createAuthRouter({ authService, sessionTtlDays, isProduction: deps.auth?.isProduction ?? false }));
-  app.use('/api', createUserRouter(userService));
-  mountStreamingRouters(app, deps);
+  app.use('/api', createUserRouter(new UserManagementService({ userRepo, sessionRepo, passwordService })));
   app.use('/api', createSearchRouter(new SearchService(tvmazeClient, watchlistRepo, membershipService)));
-  app.use('/api', createSeriesRouter(new SeriesService(tvmazeClient, watchlistRepo, watchedEpisodeRepo).withMembershipService(membershipService)));
+  app.use('/api', createSeriesRouter(new SeriesService(tvmazeClient, watchlistRepo, watchedEpisodeRepo).withMembershipService(membershipService).withWatchStreamingService(watchStreamingService)));
   app.use('/api', createPersonRouter(new PersonService(tvmazeClient, membershipService)));
   app.use('/api', createWatchlistRouter(watchlistService, new EpisodeTrackingService(tvmazeClient, watchlistRepo, watchedEpisodeRepo)));
   app.use('/api', createListRouter(userListService, membershipService));

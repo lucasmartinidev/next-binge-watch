@@ -6,26 +6,27 @@ import type { WatchlistRepository } from '../data/watchlistRepository';
 import { AppError } from '../types/error';
 import type { ListBadgeSummary, ListEntityType } from '../types/list';
 import type { Locale } from '../types/locale';
+import type { SeriesWatchStreaming } from '../types/watchStreaming';
 import type { SeriesTrackingState, WatchStatus } from '../types/watchlist';
 import { toListBadge } from './listResponseMapper';
 import { commitSeriesLists } from './listSeriesCommit';
+import type { WatchStreamingService } from './watchStreamingService';
 
 export type ListMembershipServiceDeps = {
-  userListRepo: UserListRepository;
-  membershipRepo: ListMembershipRepository;
-  watchlistRepo: WatchlistRepository;
-  watchedEpisodeRepo: WatchedEpisodeRepository;
-  tvmaze: TvmazeClient;
+  userListRepo: UserListRepository; membershipRepo: ListMembershipRepository; watchlistRepo: WatchlistRepository;
+  watchedEpisodeRepo: WatchedEpisodeRepository; tvmaze: TvmazeClient; watchStreamingService?: WatchStreamingService;
 };
-
 export type UpdateSeriesListsCommand = {
-  userId: string; seriesId: number; primaryStatus: WatchStatus | null; customListIds: string[]; locale: Locale;
+  userId: string; seriesId: number; primaryStatus: WatchStatus | null; customListIds: string[]; locale: Locale; watchStreaming?: unknown;
 };
-export type UpdateSeriesListsResponse = { seriesId: number; tracking: SeriesTrackingState; lists: ListBadgeSummary[] };
+export type UpdateSeriesListsResponse = { seriesId: number; tracking: SeriesTrackingState; lists: ListBadgeSummary[]; watchStreamings: SeriesWatchStreaming[] };
 export type UpdatePersonListsCommand = { userId: string; personId: number; customListIds: string[] };
 
 export class ListMembershipService {
   constructor(private readonly deps: ListMembershipServiceDeps) {}
+
+  withWatchStreamingService(service: WatchStreamingService): this { this.deps.watchStreamingService = service; return this; }
+  getWatchStreamingService(): WatchStreamingService | undefined { return this.deps.watchStreamingService; }
 
   async getSeriesBadgesMap(userId: string, seriesIds: number[], locale: Locale): Promise<Map<number, ListBadgeSummary[]>> {
     const result = new Map<number, ListBadgeSummary[]>();
@@ -38,8 +39,7 @@ export class ListMembershipService {
     for (const seriesId of seriesIds) {
       const entry = memberships.get(seriesId);
       const primary = entry?.primaryStatus ? systemByKey.get(entry.primaryStatus) : undefined;
-      const ordered = [...(primary ? [primary] : []), ...(entry?.customLists ?? [])];
-      result.set(seriesId, ordered.map((list) => toListBadge(list, locale)));
+      result.set(seriesId, [...(primary ? [primary] : []), ...(entry?.customLists ?? [])].map((list) => toListBadge(list, locale)));
     }
     return result;
   }
@@ -48,9 +48,7 @@ export class ListMembershipService {
     const result = new Map<number, ListBadgeSummary[]>();
     if (personIds.length === 0) return result;
     const memberships = await this.deps.membershipRepo.findPersonMemberships(userId, personIds);
-    for (const personId of personIds) {
-      result.set(personId, (memberships.get(personId) ?? []).map((list) => toListBadge(list, 'en')));
-    }
+    for (const personId of personIds) result.set(personId, (memberships.get(personId) ?? []).map((list) => toListBadge(list, 'en')));
     return result;
   }
 
@@ -62,19 +60,18 @@ export class ListMembershipService {
     ]);
     const targetStatus = this.resolveTargetStatus(input, existingRow?.status ?? null, watchedRows.length);
     const tracking = await commitSeriesLists(this.deps, { ...input, existingRow, targetStatus });
-    const badgesMap = await this.getSeriesBadgesMap(input.userId, [input.seriesId], input.locale);
-    return { seriesId: input.seriesId, tracking, lists: badgesMap.get(input.seriesId) ?? [] };
+    const [badgesMap, streamingsMap] = await Promise.all([
+      this.getSeriesBadgesMap(input.userId, [input.seriesId], input.locale),
+      this.deps.watchStreamingService ? this.deps.watchStreamingService.getSeriesWatchStreamingsMap(input.userId, [input.seriesId]) : Promise.resolve(new Map()),
+    ]);
+    return { seriesId: input.seriesId, tracking, lists: badgesMap.get(input.seriesId) ?? [], watchStreamings: streamingsMap.get(input.seriesId) ?? [] };
   }
 
   async updatePersonLists(input: UpdatePersonListsCommand): Promise<{ personId: number; lists: ListBadgeSummary[] }> {
     await this.validateTargetLists(input.userId, input.customListIds, 'person');
     const person = await this.deps.tvmaze.getPerson(input.personId);
     if (!person) throw new AppError('NOT_FOUND', 'person.notFound');
-    const snapshot = {
-      personId: person.id, name: person.name,
-      imageUrl: person.image?.medium ?? person.image?.original ?? null,
-      country: person.country?.name ?? null, tvmazeUrl: person.url,
-    };
+    const snapshot = { personId: person.id, name: person.name, imageUrl: person.image?.medium ?? person.image?.original ?? null, country: person.country?.name ?? null, tvmazeUrl: person.url };
     await this.deps.membershipRepo.runTransaction((dbClient) =>
       this.deps.membershipRepo.replacePersonCustomLists({ userId: input.userId, person: snapshot, listIds: input.customListIds, dbClient }),
     );

@@ -5,7 +5,7 @@ import type { PersonListItem } from '../types/list';
 import type { Locale } from '../types/locale';
 import type { WatchlistItem } from '../types/watchlist';
 import type { ListMembershipService } from './listMembershipService';
-import { findNextEpisode, mapWatchlistItem } from './watchlistMapper';
+import { hydrateWatchlistRows } from './watchlistHydrator';
 
 type DetailDeps = {
   membershipRepo: ListMembershipRepository;
@@ -22,17 +22,15 @@ export async function loadCustomSeriesItems(
     deps.membershipRepo.listSeriesByCustomListId(input.userId, input.listId),
     deps.watchedEpisodeRepo.listAllCounts(input.userId),
   ]);
-  const badgesMap = await deps.membershipService.getSeriesBadgesMap(input.userId, rows.map((r) => r.seriesId), input.locale);
-  return Promise.all(
-    rows.map(async (row) => {
-      const watchedEpisodes = counts.get(row.seriesId) ?? 0;
-      const show = row.status === 'watching' ? await deps.tvmaze.getShowWithEmbeds(row.seriesId).catch(() => null) : null;
-      const watchedRows = show ? await deps.watchedEpisodeRepo.listBySeriesId(input.userId, row.seriesId) : [];
-      const nextEpisode = show
-        ? findNextEpisode(show._embedded?.episodes ?? [], new Set(watchedRows.map((w) => w.episodeId)))
-        : null;
-      return mapWatchlistItem({ row, watchedEpisodes, locale: input.locale, nextEpisode, lists: badgesMap.get(row.seriesId) });
-    }),
+  return hydrateWatchlistRows(
+    {
+      tvmaze: deps.tvmaze,
+      watchedEpisodeRepo: deps.watchedEpisodeRepo,
+      membershipService: deps.membershipService,
+      watchStreamingService: deps.membershipService.getWatchStreamingService(),
+    },
+    rows,
+    { userId: input.userId, locale: input.locale, counts },
   );
 }
 
