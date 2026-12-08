@@ -1,5 +1,6 @@
 import type { ListBadgeSummary } from '../types/list';
 import type { SeriesProfile } from '../types/series';
+import type { SeriesStreamingAvailability } from '../types/seriesAvailability';
 import type { TvmazeCrewMember, TvmazeShow } from '../types/tvmaze';
 import type { SeriesWatchStreaming } from '../types/watchStreaming';
 import type { WatchStatus } from '../types/watchlist';
@@ -14,6 +15,7 @@ export type SeriesProfileInput = {
   watchedIds: Set<number>;
   lists: ListBadgeSummary[];
   watchStreamings?: SeriesWatchStreaming[];
+  streamingAvailability?: SeriesStreamingAvailability[];
   partialData: boolean;
 };
 
@@ -40,6 +42,7 @@ export function buildSeriesProfile(input: SeriesProfileInput): SeriesProfile {
     tracking: buildTrackingState(episodes, input.watchedIds, input.savedStatus),
     lists: input.lists,
     watchStreamings: input.watchStreamings ?? [],
+    streamingAvailability: input.streamingAvailability ?? [],
     partialData: input.partialData,
   };
 }

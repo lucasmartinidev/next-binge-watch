@@ -30,11 +30,11 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/types/seriesAvailability.ts` and extend `backend/src/types/series.ts` adding `streamingAvailability: SeriesStreamingAvailability[]` to `SeriesProfile`.
-- [ ] 2.2 Update `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts` with all `seriesAvailability.*` keys (`notFound`, `forbidden`, `serviceInactive`, `invalidCountryCode`, `invalidAvailableFrom`, `invalidAvailableTo`, `availableToBeforeFrom`, `invalidUpdate`, `duplicateOpenEntry`).
-- [ ] 2.3 Create `backend/src/services/seriesAvailabilityValidation.ts` and `seriesAvailabilityValidation.test.ts` covering `UT-01` (future/past dates, `availableTo >= availableFrom`, default `"BR"` and ISO-2 validation).
-- [ ] 2.4 Create `backend/src/services/seriesAvailabilityOrdering.ts` and `seriesAvailabilityOrdering.test.ts` covering `UT-02` (`current`/`upcoming`/`past` derivation, `canManage` computation for anonymous/`USER`/creator/`ADMIN`, and subscribed-first deterministic sorting).
-- [ ] 2.5 Run `npm test` (targeting `seriesAvailabilityValidation.test.ts`, `seriesAvailabilityOrdering.test.ts`, and `messages.test.ts`) from `backend/`.
+- [x] 2.1 Create `backend/src/types/seriesAvailability.ts` and extend `backend/src/types/series.ts` adding `streamingAvailability: SeriesStreamingAvailability[]` to `SeriesProfile`.
+- [x] 2.2 Update `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts` with all `seriesAvailability.*` keys (`notFound`, `forbidden`, `serviceInactive`, `invalidCountryCode`, `invalidAvailableFrom`, `invalidAvailableTo`, `availableToBeforeFrom`, `invalidUpdate`, `duplicateOpenEntry`).
+- [x] 2.3 Create `backend/src/services/seriesAvailabilityValidation.ts` and `seriesAvailabilityValidation.test.ts` covering `UT-01` (future/past dates, `availableTo >= availableFrom`, default `"BR"` and ISO-2 validation).
+- [x] 2.4 Create `backend/src/services/seriesAvailabilityOrdering.ts` and `seriesAvailabilityOrdering.test.ts` covering `UT-02` (`current`/`upcoming`/`past` derivation, `canManage` computation for anonymous/`USER`/creator/`ADMIN`, and subscribed-first deterministic sorting).
+- [x] 2.5 Run `npm test` (targeting `seriesAvailabilityValidation.test.ts`, `seriesAvailabilityOrdering.test.ts`, and `messages.test.ts`) from `backend/`.
 
 ## Implementation details
 
@@ -52,8 +52,8 @@ See `techspec.md` sections **Implementation design > Data models (`SeriesStreami
 
 ### Unit tests
 
-- [ ] UT-01 - `seriesAvailabilityValidation`: validates optional past/present/future dates, `availableTo >= availableFrom`, and ISO-2 `countryCode`
-- [ ] UT-02 - `seriesAvailabilityOrdering`: derives `current`/`upcoming`/`past`, computes `canManage`, and sorts subscribed-first
+- [x] UT-01 - `seriesAvailabilityValidation`: validates optional past/present/future dates, `availableTo >= availableFrom`, and ISO-2 `countryCode`
+- [x] UT-02 - `seriesAvailabilityOrdering`: derives `current`/`upcoming`/`past`, computes `canManage`, and sorts subscribed-first
 
 ### Integration tests
 
