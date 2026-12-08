@@ -53,6 +53,7 @@ export function useListMembershipStreaming(options: UseListMembershipStreamingOp
   const [errorKey, setErrorKey] = useState<TranslationKey | null>(null);
   const catalog = useCatalogOnExpand(isOpen && entityType === 'series' && expanded, locale);
   const collapse = useCallback(() => { setExpanded(false); setErrorKey(null); }, []);
+  useEffect(() => { if (isOpen) collapse(); }, [collapse, isOpen]);
   const toggleExpanded = () => {
     if (expanded) { collapse(); return; }
     if (selectedPrimaryStatus === null) onAutoSelectWantToWatch();

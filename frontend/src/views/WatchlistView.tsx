@@ -16,6 +16,7 @@ import type { WatchStatus, WatchlistFilter, WatchlistItem } from '@/types/watchl
 
 function TrackedSeriesSection(props: { filter: WatchlistFilter; setFilter: (f: WatchlistFilter) => void; streamingFilter: WatchStreamingFilter; setStreamingFilter: (f: WatchStreamingFilter) => void; items: WatchlistItem[]; filteredItems: WatchlistItem[]; loading: boolean; error: string | null; retry: () => void; onChangeStatus: (id: number, s: WatchStatus) => void; onRemove: (item: WatchlistItem) => void }) {
   const { t } = useI18n();
+  const isFilteredEmpty = props.streamingFilter !== 'all' && props.items.length > 0 && props.filteredItems.length === 0;
   return (
     <section aria-labelledby="tracked-series-heading" className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -27,7 +28,9 @@ function TrackedSeriesSection(props: { filter: WatchlistFilter; setFilter: (f: W
       </div>
       {props.loading && <LoadingState />}
       {!props.loading && props.error && <ErrorState message={props.error} onRetry={props.retry} />}
-      {!props.loading && !props.error && props.filteredItems.length === 0 && <EmptyState title={t('watchlistEmptyTitle')} description={t('watchlistEmptyBody')} />}
+      {!props.loading && !props.error && props.filteredItems.length === 0 && (
+        <EmptyState title={t(isFilteredEmpty ? 'watchStreamingsFilterEmptyTitle' : 'watchlistEmptyTitle')} description={t(isFilteredEmpty ? 'watchStreamingsFilterEmptyBody' : 'watchlistEmptyBody')} />
+      )}
       {!props.loading && !props.error && props.filteredItems.length > 0 && (
         <ul className="space-y-3.5">{props.filteredItems.map((item) => <li key={item.seriesId}><WatchlistCard item={item} onChangeStatus={props.onChangeStatus} onRemove={() => props.onRemove(item)} /></li>)}</ul>
       )}

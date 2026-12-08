@@ -1,4 +1,6 @@
 import { useId } from 'react';
+import { createPortal } from 'react-dom';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useI18n } from '@/hooks/useI18n';
 
@@ -45,17 +47,17 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
   const titleId = useId();
   const descId = useId();
   const { isOpen, title, description, busy = false, tone = 'danger', onConfirm, onCancel } = props;
+  const dialogRef = useDialogFocus(isOpen);
   useEscapeKey(isOpen && !busy, onCancel);
-  if (!isOpen) {
-    return null;
-  }
-  return (
+  if (!isOpen) return null;
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
-      <div role="alertdialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={descId} className="w-full max-w-md rounded-2xl border border-white/20 bg-slate-950/95 p-6 shadow-2xl backdrop-blur-md">
+      <div ref={dialogRef} tabIndex={-1} role="alertdialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={descId} className="w-full max-w-md rounded-2xl border border-white/20 bg-slate-950/95 p-6 shadow-2xl outline-none backdrop-blur-md">
         <h2 id={titleId} className="text-lg font-bold text-white">{title}</h2>
         <p id={descId} className="mt-2 text-sm text-[var(--ds-muted)]">{description}</p>
         <ConfirmDialogActions busy={busy} tone={tone} cancelLabel={props.cancelLabel ?? t('listCancelAction')} confirmLabel={props.confirmLabel ?? t('listConfirmAction')} onCancel={onCancel} onConfirm={onConfirm} />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

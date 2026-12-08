@@ -37,6 +37,8 @@ export const WATCH_STREAMINGS_PT_BR_DICTIONARY = {
   watchStreamingsFilterAll: 'Todos os serviços',
   watchStreamingsFilterSubscribed: 'Minhas Assinaturas Ativas',
   watchStreamingsFilterUnlinked: 'Sem Streaming Vinculado',
+  watchStreamingsFilterEmptyTitle: 'Nenhuma série corresponde a este filtro de streaming',
+  watchStreamingsFilterEmptyBody: 'Tente outra plataforma de streaming ou volte para Todos os serviços.',
   watchStreamingsErrorServiceRequired: 'Selecione uma plataforma de streaming.',
   watchStreamingsErrorStartedRequired: 'A data de início é obrigatória para este status.',
   watchStreamingsErrorFutureStarted: 'A data de início não pode ser futura.',

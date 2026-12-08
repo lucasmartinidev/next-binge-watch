@@ -85,12 +85,15 @@ describe('ListFormModal', () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);
     renderModal({ isOpen: true, mode: 'create', onSubmit, onClose: vi.fn() });
     await user.type(screen.getByLabelText('Name'), 'Long Desc List');
-    await user.type(screen.getByLabelText('Description'), 'A'.repeat(241));
+    const descriptionField = screen.getByLabelText('Description');
+    await user.click(descriptionField);
+    await user.paste('A'.repeat(241));
     await user.click(screen.getByRole('button', { name: 'Save' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Description must be 240 characters or fewer.');
     expect(onSubmit).not.toHaveBeenCalled();
-    await user.clear(screen.getByLabelText('Description'));
-    await user.type(screen.getByLabelText('Description'), 'B'.repeat(220));
+    await user.clear(descriptionField);
+    await user.click(descriptionField);
+    await user.paste('B'.repeat(220));
     await user.click(screen.getByRole('button', { name: 'Save' }));
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ description: 'B'.repeat(220) }));
   });

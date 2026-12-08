@@ -37,6 +37,8 @@ export const WATCH_STREAMINGS_EN_DICTIONARY = {
   watchStreamingsFilterAll: 'All services',
   watchStreamingsFilterSubscribed: 'My Active Subscriptions',
   watchStreamingsFilterUnlinked: 'No Streaming Linked',
+  watchStreamingsFilterEmptyTitle: 'No series match this streaming filter',
+  watchStreamingsFilterEmptyBody: 'Try another streaming service or switch back to All services.',
   watchStreamingsErrorServiceRequired: 'Select a streaming platform.',
   watchStreamingsErrorStartedRequired: 'Start date is required for this watch status.',
   watchStreamingsErrorFutureStarted: 'Start date cannot be in the future.',
