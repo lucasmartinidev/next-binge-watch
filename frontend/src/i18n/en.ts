@@ -3,6 +3,7 @@ import { COLLABORATIONS_EN_DICTIONARY } from './collaborationsEn';
 import { LIST_EN_DICTIONARY } from './listEn';
 import { STREAMING_SERVICES_EN_DICTIONARY } from './streamingServicesEn';
 import { SUBSCRIPTIONS_EN_DICTIONARY } from './subscriptionsEn';
+import { WATCH_STREAMINGS_EN_DICTIONARY } from './watchStreamingsEn';
 
 export const EN_DICTIONARY = {
   appName: 'NEXT BINGE WATCH',
@@ -78,6 +79,7 @@ export const EN_DICTIONARY = {
   ...COLLABORATIONS_EN_DICTIONARY,
   ...STREAMING_SERVICES_EN_DICTIONARY,
   ...SUBSCRIPTIONS_EN_DICTIONARY,
+  ...WATCH_STREAMINGS_EN_DICTIONARY,
 };
 
 export type TranslationDictionary = typeof EN_DICTIONARY;

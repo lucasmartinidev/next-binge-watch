@@ -29,12 +29,12 @@ Create the frontend data, localization, filtering, and hook foundation for Perso
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/watchStreaming.ts` and extend `frontend/src/types/watchlist.ts`, `frontend/src/types/series.ts`, and `frontend/src/types/list.ts`.
-- [ ] 4.2 Create `frontend/src/services/watchStreamingApi.ts`, update `frontend/src/services/listService.ts` (`updateSeriesLists` forwarding optional `watchStreaming`), and add `frontend/src/services/watchStreamingApi.test.ts` covering `UT-07`.
-- [ ] 4.3 Create `frontend/src/i18n/watchStreamingsEn.ts` and `frontend/src/i18n/watchStreamingsPtBR.ts` and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.4 Create `frontend/src/components/streaming/watchStreamingUtils.ts` (subscription grouping, client-side status-date validation, pure `filterWatchlistByStreaming`) and `watchStreamingUtils.test.ts` covering `UT-08`.
-- [ ] 4.5 Create `frontend/src/hooks/useSeriesWatchStreamings.ts` loading active catalog services (`listActiveStreamingServices`), active subscription IDs (`listSubscriptions('active')`), and series watch streaming entries, exposing `createEntry`, `updateEntry`, and `deleteEntry`.
-- [ ] 4.6 Run `npm test` (targeting `watchStreamingApi.test.ts` and `watchStreamingUtils.test.ts`), `npm run lint`, and `npm run typecheck` from `frontend/`.
+- [x] 4.1 Create `frontend/src/types/watchStreaming.ts` and extend `frontend/src/types/watchlist.ts`, `frontend/src/types/series.ts`, and `frontend/src/types/list.ts`.
+- [x] 4.2 Create `frontend/src/services/watchStreamingApi.ts`, update `frontend/src/services/listService.ts` (`updateSeriesLists` forwarding optional `watchStreaming`), and add `frontend/src/services/watchStreamingApi.test.ts` covering `UT-07`.
+- [x] 4.3 Create `frontend/src/i18n/watchStreamingsEn.ts` and `frontend/src/i18n/watchStreamingsPtBR.ts` and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.4 Create `frontend/src/components/streaming/watchStreamingUtils.ts` (subscription grouping, client-side status-date validation, pure `filterWatchlistByStreaming`) and `watchStreamingUtils.test.ts` covering `UT-08`.
+- [x] 4.5 Create `frontend/src/hooks/useSeriesWatchStreamings.ts` loading active catalog services (`listActiveStreamingServices`), active subscription IDs (`listSubscriptions('active')`), and series watch streaming entries, exposing `createEntry`, `updateEntry`, and `deleteEntry`.
+- [x] 4.6 Run `npm test` (targeting `watchStreamingApi.test.ts` and `watchStreamingUtils.test.ts`), `npm run lint`, and `npm run typecheck` from `frontend/`.
 
 ## Implementation details
 
@@ -55,8 +55,8 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-07 - `watchStreamingApi` & `listService.updateSeriesLists`: sends expected payloads, URLs, and locale
-- [ ] UT-08 - `watchStreamingUtils`: groups active subscriptions first and filters `WatchlistItem[]` cleanly
+- [x] UT-07 - `watchStreamingApi` & `listService.updateSeriesLists`: sends expected payloads, URLs, and locale
+- [x] UT-08 - `watchStreamingUtils`: groups active subscriptions first and filters `WatchlistItem[]` cleanly
 
 ### Integration tests
 

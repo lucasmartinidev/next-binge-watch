@@ -1,4 +1,5 @@
 import type { ListBadgeSummary } from './list';
+import type { SeriesWatchStreaming } from './watchStreaming';
 import type { SeriesTrackingState } from './watchlist';
 
 export type CastMember = {
@@ -52,5 +53,6 @@ export type SeriesProfile = {
   seasons: SeasonGroup[];
   tracking: SeriesTrackingState;
   lists?: ListBadgeSummary[];
+  watchStreamings?: SeriesWatchStreaming[];
   partialData: boolean;
 };

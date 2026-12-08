@@ -1,3 +1,4 @@
+import type { CreateWatchStreamingInput, SeriesWatchStreaming } from './watchStreaming';
 import type { WatchStatus, WatchlistItem } from './watchlist';
 
 export type ListEntityType = 'series' | 'person';
@@ -73,12 +74,14 @@ export type UpdateListPayload = {
 export type UpdateSeriesListsPayload = {
   primaryStatus: WatchStatus | null;
   customListIds: string[];
+  watchStreaming?: CreateWatchStreamingInput;
 };
 
 export type UpdateSeriesListsResponse = {
   seriesId: number;
   tracking: import('./watchlist').SeriesTrackingState;
   lists: ListBadgeSummary[];
+  watchStreamings?: SeriesWatchStreaming[];
 };
 
 export type UpdatePersonListsPayload = {
