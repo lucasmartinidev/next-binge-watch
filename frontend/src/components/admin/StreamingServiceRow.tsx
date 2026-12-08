@@ -3,6 +3,9 @@ import { StreamingServiceLogo } from '@/components/streaming/StreamingServiceLog
 import { useI18n } from '@/hooks/useI18n';
 import type { StreamingService } from '@/types/streamingService';
 
+export const STREAMING_TABLE_COLUMNS =
+  'gap-3 md:grid-cols-[44px_minmax(0,1fr)_minmax(0,1.25fr)_84px_76px_280px] md:items-center';
+
 type StreamingServiceRowProps = {
   service: StreamingService;
   busy: boolean;
@@ -47,7 +50,7 @@ export function StreamingServiceRow(props: StreamingServiceRowProps) {
   const { t } = useI18n();
   const statusCls = service.isActive ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300';
   return (
-    <li className="grid grid-cols-1 gap-3 rounded-card border border-ds-border bg-ds-surface/80 p-4 md:grid-cols-[44px_minmax(0,1fr)_minmax(0,1.2fr)_auto_auto_auto] md:items-center">
+    <li className={`grid grid-cols-1 ${STREAMING_TABLE_COLUMNS} rounded-card border border-ds-border bg-ds-surface/80 p-4`}>
       <StreamingServiceLogo name={service.name} logoUrl={service.logoUrl} size="md" />
       <div className="min-w-0">
         <p className="font-semibold text-ds-text break-words [overflow-wrap:anywhere]">{service.name}</p>

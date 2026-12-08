@@ -14,6 +14,7 @@ const BASE_SERVICES: StreamingService[] = [
   { id: 's-1', name: 'Netflix', websiteUrl: 'https://www.netflix.com', logoUrl: null, countries: ['BR'], isActive: true, createdAt: '', updatedAt: '' },
   { id: 's-2', name: 'OldService', websiteUrl: 'https://old.test', logoUrl: null, countries: ['BR'], isActive: false, createdAt: '', updatedAt: '' },
 ];
+const GRID_TRACKS = 'md:grid-cols-[44px_minmax(0,1fr)_minmax(0,1.25fr)_84px_76px_280px]';
 
 vi.mock('@/services/streamingServiceApi', () => ({
   listActiveStreamingServices: vi.fn(),
@@ -40,13 +41,13 @@ describe('AdminStreamingServicesView (UT-11, UT-12)', () => {
     });
   });
 
-  it('UT-11a: filters by status and name, edits service, and toggles active flag', async () => {
+  it('UT-11a: filters by status and name, aligns desktop columns with rows, edits, and toggles active flag', async () => {
     const user = userEvent.setup();
-    vi.mocked(api.updateStreamingService)
-      .mockResolvedValueOnce({ ...BASE_SERVICES[0], name: 'Netflix BR', isActive: true })
-      .mockResolvedValueOnce({ ...BASE_SERVICES[1], isActive: true });
+    vi.mocked(api.updateStreamingService).mockResolvedValueOnce({ ...BASE_SERVICES[0], name: 'Netflix BR', isActive: true }).mockResolvedValueOnce({ ...BASE_SERVICES[1], isActive: true });
     renderWithRole('ADMIN', <AdminStreamingServicesView />);
-    expect(await screen.findByText('Netflix')).toBeInTheDocument();
+    const netflix = await screen.findByText('Netflix');
+    expect(screen.getByTestId('streaming-table-header').className).toContain(GRID_TRACKS);
+    expect(netflix.closest('li')?.className).toContain(GRID_TRACKS);
     await user.click(screen.getByRole('button', { name: 'Inactive' }));
     await waitFor(() => expect(screen.queryByText('Netflix')).not.toBeInTheDocument());
     await user.click(screen.getByRole('button', { name: 'All' }));

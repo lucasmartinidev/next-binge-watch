@@ -1,6 +1,6 @@
 import { useI18n } from '@/hooks/useI18n';
 import type { StreamingService } from '@/types/streamingService';
-import { StreamingServiceRow } from './StreamingServiceRow';
+import { STREAMING_TABLE_COLUMNS, StreamingServiceRow } from './StreamingServiceRow';
 
 type StreamingServiceTableProps = {
   services: StreamingService[];
@@ -13,7 +13,7 @@ type StreamingServiceTableProps = {
 function TableColumnHeaders() {
   const { t } = useI18n();
   return (
-    <div aria-hidden="true" className="hidden md:grid md:grid-cols-[44px_minmax(0,1fr)_minmax(0,1.2fr)_auto_auto_auto] gap-3 px-4 text-xs font-semibold uppercase tracking-wider text-ds-muted">
+    <div aria-hidden="true" data-testid="streaming-table-header" className={`hidden md:grid ${STREAMING_TABLE_COLUMNS} px-4 text-xs font-semibold uppercase tracking-wider text-ds-muted`}>
       <span>{t('adminStreamingColLogo')}</span>
       <span>{t('adminStreamingColName')}</span>
       <span>{t('adminStreamingColWebsite')}</span>
