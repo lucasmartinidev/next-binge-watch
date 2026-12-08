@@ -30,12 +30,12 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/subscriptionRowMapper.ts` and `backend/src/data/subscriptionRepository.ts` implementing `SubscriptionStore` with `JOIN streaming_services`, `TO_CHAR(start_date, 'YYYY-MM-DD')` / `TO_CHAR(end_date, 'YYYY-MM-DD')`, active-first ordering, and PG `23505` translation to `AppError('CONFLICT', 'subscriptions.alreadyActive')`.
-- [ ] 3.2 Create `backend/src/services/subscriptionService.ts` orchestrating `listForUser`, `create`, `update` (disallowing `endDate` on active and disallowing reactivation on inactive), `inactivate` (requiring valid `endDate`), and `delete`, with injectable `now` clock, `timeZone`, `StreamingServiceStore`, and structured `logger.info` events.
-- [ ] 3.3 Create `backend/src/services/subscriptionService.test.ts` using in-memory fakes and an injected clock covering `UT-05` through `UT-09`.
-- [ ] 3.4 Create `backend/src/routes/subscriptionRoutes.ts` (`router.use('/subscriptions', requireAuth)`) mounting `GET /subscriptions`, `POST /subscriptions`, `PATCH /subscriptions/:subscriptionId`, `PATCH /subscriptions/:subscriptionId/inactivate`, and `DELETE /subscriptions/:subscriptionId`, and register it in `backend/src/registerApiRouters.ts`.
-- [ ] 3.5 Create `backend/src/routes/subscriptionRoutes.test.ts` covering `IT-01` through `IT-07` against isolated `TEST_DATABASE_URL` (including verifying Delivery 1's `DELETE /api/admin/streaming-services/:id` returns `409 streamingServices.inUse` while a subscription references that service).
-- [ ] 3.6 Run `npm test` and `npm run build` from `backend/` confirming all unit/integration tests pass with `>= 80%` coverage and clean TypeScript build.
+- [x] 3.1 Create `backend/src/data/subscriptionRowMapper.ts` and `backend/src/data/subscriptionRepository.ts` implementing `SubscriptionStore` with `JOIN streaming_services`, `TO_CHAR(start_date, 'YYYY-MM-DD')` / `TO_CHAR(end_date, 'YYYY-MM-DD')`, active-first ordering, and PG `23505` translation to `AppError('CONFLICT', 'subscriptions.alreadyActive')`.
+- [x] 3.2 Create `backend/src/services/subscriptionService.ts` orchestrating `listForUser`, `create`, `update` (disallowing `endDate` on active and disallowing reactivation on inactive), `inactivate` (requiring valid `endDate`), and `delete`, with injectable `now` clock, `timeZone`, `StreamingServiceStore`, and structured `logger.info` events.
+- [x] 3.3 Create `backend/src/services/subscriptionService.test.ts` using in-memory fakes and an injected clock covering `UT-05` through `UT-09`.
+- [x] 3.4 Create `backend/src/routes/subscriptionRoutes.ts` (`router.use('/subscriptions', requireAuth)`) mounting `GET /subscriptions`, `POST /subscriptions`, `PATCH /subscriptions/:subscriptionId`, `PATCH /subscriptions/:subscriptionId/inactivate`, and `DELETE /subscriptions/:subscriptionId`, and register it in `backend/src/registerApiRouters.ts`.
+- [x] 3.5 Create `backend/src/routes/subscriptionRoutes.test.ts` covering `IT-01` through `IT-07` against isolated `TEST_DATABASE_URL` (including verifying Delivery 1's `DELETE /api/admin/streaming-services/:id` returns `409 streamingServices.inUse` while a subscription references that service).
+- [x] 3.6 Run `npm test` and `npm run build` from `backend/` confirming all unit/integration tests pass with `>= 80%` coverage and clean TypeScript build.
 
 ## Implementation details
 
@@ -56,21 +56,21 @@ See `techspec.md` sections **Implementation design > Primary interfaces**, **Imp
 
 ### Unit tests
 
-- [ ] UT-05 - `SubscriptionService.create`: creates active (no `endDate`) and pre-ended inactive subscriptions
-- [ ] UT-06 - `SubscriptionService.create`: blocks duplicate active subscription and allows re-subscription after inactive
-- [ ] UT-07 - `SubscriptionService.update`: edits active/inactive fields, blocks reactivation and `endDate` on active
-- [ ] UT-08 - `SubscriptionService.inactivate`: requires valid `endDate` (`>= startDate`, `<= today`) and blocks already inactive
-- [ ] UT-09 - `SubscriptionService.delete`: removes owned record and throws `404` when missing/unowned
+- [x] UT-05 - `SubscriptionService.create`: creates active (no `endDate`) and pre-ended inactive subscriptions
+- [x] UT-06 - `SubscriptionService.create`: blocks duplicate active subscription and allows re-subscription after inactive
+- [x] UT-07 - `SubscriptionService.update`: edits active/inactive fields, blocks reactivation and `endDate` on active
+- [x] UT-08 - `SubscriptionService.inactivate`: requires valid `endDate` (`>= startDate`, `<= today`) and blocks already inactive
+- [x] UT-09 - `SubscriptionService.delete`: removes owned record and throws `404` when missing/unowned
 
 ### Integration tests
 
-- [ ] IT-01 - `POST /api/subscriptions`: creates active & historical inactive rows and rejects invalid/future inputs
-- [ ] IT-02 - `PATCH /api/subscriptions/:id/inactivate`: transitions active -> inactive with mandatory `endDate`
-- [ ] IT-03 - Active uniqueness partial index & re-subscription history preservation
-- [ ] IT-04 - `PATCH /api/subscriptions/:id` & `DELETE /api/subscriptions/:id`: edits and removes owned rows
-- [ ] IT-05 - `GET /api/subscriptions`: filters by `status`, orders active-first, and computes `summary` + `activeServiceIds`
-- [ ] IT-06 - Resilience when `ADMIN` deactivates service + Delivery 1 `DELETE` blocked by `ON DELETE RESTRICT`
-- [ ] IT-07 - Multi-user isolation & unauthenticated access rejection
+- [x] IT-01 - `POST /api/subscriptions`: creates active & historical inactive rows and rejects invalid/future inputs
+- [x] IT-02 - `PATCH /api/subscriptions/:id/inactivate`: transitions active -> inactive with mandatory `endDate`
+- [x] IT-03 - Active uniqueness partial index & re-subscription history preservation
+- [x] IT-04 - `PATCH /api/subscriptions/:id` & `DELETE /api/subscriptions/:id`: edits and removes owned rows
+- [x] IT-05 - `GET /api/subscriptions`: filters by `status`, orders active-first, and computes `summary` + `activeServiceIds`
+- [x] IT-06 - Resilience when `ADMIN` deactivates service + Delivery 1 `DELETE` blocked by `ON DELETE RESTRICT`
+- [x] IT-07 - Multi-user isolation & unauthenticated access rejection
 
 ### E2E tests
 
