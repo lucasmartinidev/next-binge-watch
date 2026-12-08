@@ -28,10 +28,10 @@ No implementation skills in `.agents/skills/` apply to this backend/database-onl
 
 ## Subtasks
 
-- [ ] 1.1 Create reversible migration `backend/migrations/1764700000000_user-series-watch-streamings.ts` defining `user_series_watch_streamings`, composite cascade FK, `ON DELETE RESTRICT` service FK, check constraint `chk_watch_streamings_status_dates`, and indexes `idx_watch_streamings_user_series` and `idx_watch_streamings_service_id` (dropping cleanly in `down`).
-- [ ] 1.2 Update `backend/src/data/testDatabase.ts` to include `user_series_watch_streamings` in `TRUNCATE TABLE ... CASCADE` inside `resetTestDatabase`.
-- [ ] 1.3 Add migration/constraint integration test (`IT-08`) verifying DB check constraints (invalid status/date tuples rejected directly), composite `ON DELETE CASCADE` from `watchlist_items`, and clean `up`/`down` reversibility against `TEST_DATABASE_URL`.
-- [ ] 1.4 Run `npm run migrate:test:up`, `npm test` (targeting the new test), and `npm run build` from `backend/`.
+- [x] 1.1 Create reversible migration `backend/migrations/1764700000000_user-series-watch-streamings.ts` defining `user_series_watch_streamings`, composite cascade FK, `ON DELETE RESTRICT` service FK, check constraint `chk_watch_streamings_status_dates`, and indexes `idx_watch_streamings_user_series` and `idx_watch_streamings_service_id` (dropping cleanly in `down`).
+- [x] 1.2 Update `backend/src/data/testDatabase.ts` to include `user_series_watch_streamings` in `TRUNCATE TABLE ... CASCADE` inside `resetTestDatabase`.
+- [x] 1.3 Add migration/constraint integration test (`IT-08`) verifying DB check constraints (invalid status/date tuples rejected directly), composite `ON DELETE CASCADE` from `watchlist_items`, and clean `up`/`down` reversibility against `TEST_DATABASE_URL`.
+- [x] 1.4 Run `npm run migrate:test:up`, `npm test` (targeting the new test), and `npm run build` from `backend/`.
 
 ## Implementation details
 
@@ -53,7 +53,7 @@ Not applicable to Task 1.0 (covered in Tasks 2.0 and 3.0).
 
 ### Integration tests
 
-- [ ] IT-08 - Migration `up` / `down` reversibility and PostgreSQL check/FK constraints
+- [x] IT-08 - Migration `up` / `down` reversibility and PostgreSQL check/FK constraints
 
 ### E2E tests
 
