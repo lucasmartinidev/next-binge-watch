@@ -1,4 +1,6 @@
 import type { MessageKey } from '../types/error';
+import { PT_BR_SERIES_AVAILABILITY_MESSAGES } from './seriesAvailabilityMessages';
+import { PT_BR_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
 
 export const PT_BR_MESSAGES: Record<MessageKey, string> = {
   'search.queryRequired': 'Informe um termo de busca com pelo menos 1 caractere.',
@@ -54,6 +56,37 @@ export const PT_BR_MESSAGES: Record<MessageKey, string> = {
   'users.cannotModifySelf': 'Você não pode alterar seu próprio papel nem desativar ou excluir sua própria conta.',
   'users.lastAdminProtected': 'Pelo menos um usuário ADMIN ativo deve permanecer no sistema.',
   'users.invalidUpdate': 'Informe um papel ou status ativo válido para atualizar.',
+  'streamingServices.notFound': 'Serviço de streaming não encontrado.',
+  'streamingServices.invalidName': 'O nome do serviço de streaming é obrigatório e deve ter entre 1 e 120 caracteres.',
+  'streamingServices.nameTaken': 'Já existe um serviço de streaming com este nome.',
+  'streamingServices.invalidWebsiteUrl': 'A URL do site deve ser um endereço http:// ou https:// válido com até 2048 caracteres.',
+  'streamingServices.invalidLogoUrl': 'A URL da logo deve ser um endereço http:// ou https:// válido com até 2048 caracteres.',
+  'streamingServices.invalidCountries': 'Os países devem ser uma lista não vazia de códigos ISO de 2 letras válidos.',
+  'streamingServices.invalidStatusFilter': 'Filtro de status de serviço de streaming inválido.',
+  'streamingServices.invalidUpdate': 'Informe pelo menos um campo válido do serviço de streaming para atualizar.',
+  'streamingServices.inUse':
+    'Este serviço de streaming está vinculado a registros existentes e não pode ser excluído. Desative-o em vez disso.',
+  'subscriptions.notFound': 'Assinatura não encontrada.',
+  'subscriptions.serviceInactive':
+    'Apenas serviços de streaming ativos podem ser selecionados para novas assinaturas.',
+  'subscriptions.invalidStartDate': 'A data de início deve ser uma data válida no formato AAAA-MM-DD.',
+  'subscriptions.futureStartDate': 'A data de início não pode estar no futuro.',
+  'subscriptions.invalidEndDate': 'A data de término deve ser uma data válida no formato AAAA-MM-DD.',
+  'subscriptions.futureEndDate': 'A data de término não pode estar no futuro.',
+  'subscriptions.endDateBeforeStart': 'A data de término não pode ser anterior à data de início.',
+  'subscriptions.invalidRenewalPeriod': 'O período de renovação deve ser mensal ou anual.',
+  'subscriptions.invalidPrice': 'O preço deve ser um valor não negativo com até 2 casas decimais.',
+  'subscriptions.invalidCurrency': 'A moeda deve ser um código ISO válido de 3 letras.',
+  'subscriptions.notesTooLong': 'As observações devem ter no máximo 500 caracteres.',
+  'subscriptions.invalidStatusFilter': 'O filtro de status da assinatura deve ser all, active ou inactive.',
+  'subscriptions.invalidUpdate': 'Informe pelo menos um campo válido da assinatura para atualizar.',
+  'subscriptions.cannotReactivate': 'Assinaturas inativas não podem ser reativadas. Crie uma nova assinatura.',
+  'subscriptions.useInactivateEndpoint':
+    'Use a ação de inativar informando uma data de término para encerrar uma assinatura ativa.',
+  'subscriptions.alreadyActive': 'Você já possui uma assinatura ativa para este serviço de streaming.',
+  'subscriptions.alreadyInactive': 'Esta assinatura já está inativa.',
+  ...PT_BR_SERIES_AVAILABILITY_MESSAGES,
+  ...PT_BR_WATCH_STREAMING_MESSAGES,
   'upstream.rateLimited': 'O catálogo está temporariamente sobrecarregado. Tente novamente em alguns segundos.',
   'upstream.unavailable': 'O catálogo está temporariamente indisponível. Tente novamente mais tarde.',
   'upstream.timeout': 'O catálogo demorou para responder. Tente novamente.',

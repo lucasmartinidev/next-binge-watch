@@ -1,4 +1,9 @@
+import type { SeriesAvailabilityMessageKey } from '../i18n/seriesAvailabilityMessages';
+import type { WatchStreamingMessageKey } from '../i18n/watchStreamingMessages';
+
 export type MessageKey =
+  | SeriesAvailabilityMessageKey
+  | WatchStreamingMessageKey
   | 'search.queryRequired'
   | 'search.queryTooLong'
   | 'search.invalidType'
@@ -52,6 +57,32 @@ export type MessageKey =
   | 'users.cannotModifySelf'
   | 'users.lastAdminProtected'
   | 'users.invalidUpdate'
+  | 'streamingServices.notFound'
+  | 'streamingServices.invalidName'
+  | 'streamingServices.nameTaken'
+  | 'streamingServices.invalidWebsiteUrl'
+  | 'streamingServices.invalidLogoUrl'
+  | 'streamingServices.invalidCountries'
+  | 'streamingServices.invalidStatusFilter'
+  | 'streamingServices.invalidUpdate'
+  | 'streamingServices.inUse'
+  | 'subscriptions.notFound'
+  | 'subscriptions.serviceInactive'
+  | 'subscriptions.invalidStartDate'
+  | 'subscriptions.futureStartDate'
+  | 'subscriptions.invalidEndDate'
+  | 'subscriptions.futureEndDate'
+  | 'subscriptions.endDateBeforeStart'
+  | 'subscriptions.invalidRenewalPeriod'
+  | 'subscriptions.invalidPrice'
+  | 'subscriptions.invalidCurrency'
+  | 'subscriptions.notesTooLong'
+  | 'subscriptions.invalidStatusFilter'
+  | 'subscriptions.invalidUpdate'
+  | 'subscriptions.cannotReactivate'
+  | 'subscriptions.useInactivateEndpoint'
+  | 'subscriptions.alreadyActive'
+  | 'subscriptions.alreadyInactive'
   | 'upstream.rateLimited'
   | 'upstream.unavailable'
   | 'upstream.timeout'

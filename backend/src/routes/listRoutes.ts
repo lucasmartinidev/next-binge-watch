@@ -73,7 +73,7 @@ function registerMembershipRoutes(router: Router, userListService: UserListServi
     const customListIds = validateCustomListIds(body.customListIds);
     res.json(
       await membershipService.updateSeriesLists({
-        userId: req.auth!.user.id, seriesId, primaryStatus, customListIds, locale: extractRequestLocale(req),
+        userId: req.auth!.user.id, seriesId, primaryStatus, customListIds, locale: extractRequestLocale(req), watchStreaming: body.watchStreaming,
       }),
     );
   });

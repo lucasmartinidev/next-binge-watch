@@ -34,16 +34,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">68.42% </span>
+                <span class="strong">72.72% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>13/19</span>
+                <span class='fraction'>16/22</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">82.35% </span>
+                <span class="strong">87.5% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>14/17</span>
+                <span class='fraction'>21/24</span>
             </div>
         
             
@@ -55,9 +55,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">85.71% </span>
+                <span class="strong">88.23% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>12/14</span>
+                <span class='fraction'>15/17</span>
             </div>
         
             
@@ -125,7 +125,18 @@
 <a name='L49'></a><a href='#L49'>49</a>
 <a name='L50'></a><a href='#L50'>50</a>
 <a name='L51'></a><a href='#L51'>51</a>
-<a name='L52'></a><a href='#L52'>52</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -139,8 +150,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -150,24 +165,31 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">19x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">25x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -182,26 +204,35 @@ import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
 import { MyListsHubSection } from '@/components/lists/MyListsHubSection';
+import { WatchStreamingFilterSelect } from '@/components/streaming/WatchStreamingFilterSelect';
+import { filterWatchlistByStreaming } from '@/components/streaming/watchStreamingUtils';
 import { WatchlistCard } from '@/components/watchlist/WatchlistCard';
 import { WatchlistFilterTabs } from '@/components/watchlist/WatchlistFilterTabs';
 import { usePageGenreTheme } from '@/hooks/useGenreTheme';
 import { useI18n } from '@/hooks/useI18n';
 import { useWatchlist } from '@/hooks/useWatchlist';
+import type { WatchStreamingFilter } from '@/types/watchStreaming';
 import type { WatchStatus, WatchlistFilter, WatchlistItem } from '@/types/watchlist';
 &nbsp;
-function TrackedSeriesSection(props: { filter: WatchlistFilter; setFilter: (f: WatchlistFilter) =&gt; void; items: WatchlistItem[]; loading: boolean; error: string | null; retry: () =&gt; void; onChangeStatus: (id: number, s: WatchStatus) =&gt; void; onRemove: (item: WatchlistItem) =&gt; void }) {
+function TrackedSeriesSection(props: { filter: WatchlistFilter; setFilter: (f: WatchlistFilter) =&gt; void; streamingFilter: WatchStreamingFilter; setStreamingFilter: (f: WatchStreamingFilter) =&gt; void; items: WatchlistItem[]; filteredItems: WatchlistItem[]; loading: boolean; error: string | null; retry: () =&gt; void; onChangeStatus: (id: number, s: WatchStatus) =&gt; void; onRemove: (item: WatchlistItem) =&gt; void }) {
   const { t } = useI18n();
+  const isFilteredEmpty = props.streamingFilter !== 'all' &amp;&amp; props.items.length &gt; 0 &amp;&amp; props.filteredItems.length === 0;
   return (
     &lt;section aria-labelledby="tracked-series-heading" className="space-y-4"&gt;
       &lt;div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"&gt;
         &lt;h2 id="tracked-series-heading" className="font-display text-lg font-bold text-white"&gt;{t('listsTrackedSectionTitle')}&lt;/h2&gt;
-        &lt;WatchlistFilterTabs filter={props.filter} onChange={props.setFilter} /&gt;
+        &lt;div className="flex flex-wrap items-center gap-3"&gt;
+          &lt;WatchlistFilterTabs filter={props.filter} onChange={props.setFilter} /&gt;
+          &lt;WatchStreamingFilterSelect value={props.streamingFilter} items={props.items} onChange={props.setStreamingFilter} /&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
       {props.loading &amp;&amp; &lt;LoadingState /&gt;}
       {!props.loading &amp;&amp; props.error &amp;&amp; &lt;ErrorState message={props.error} onRetry={props.retry} /&gt;}
-      {!props.loading &amp;&amp; !props.error &amp;&amp; props.items.length === 0 &amp;&amp; &lt;EmptyState title={t('watchlistEmptyTitle')} description={t('watchlistEmptyBody')} /&gt;}
-      {!props.loading &amp;&amp; !props.error &amp;&amp; props.items.length &gt; 0 &amp;&amp; (
-        &lt;ul className="space-y-3.5"&gt;{props.items.map((item) =&gt; &lt;li key={item.seriesId}&gt;&lt;WatchlistCard item={item} onChangeStatus={props.onChangeStatus} onRemove={() =&gt; props.onRemove(item)} /&gt;&lt;/li&gt;)}&lt;/ul&gt;
+      {!props.loading &amp;&amp; !props.error &amp;&amp; props.filteredItems.length === 0 &amp;&amp; (
+        &lt;EmptyState title={t(isFilteredEmpty ? 'watchStreamingsFilterEmptyTitle' : 'watchlistEmptyTitle')} description={t(isFilteredEmpty ? 'watchStreamingsFilterEmptyBody' : 'watchlistEmptyBody')} /&gt;
+      )}
+      {!props.loading &amp;&amp; !props.error &amp;&amp; props.filteredItems.length &gt; 0 &amp;&amp; (
+        &lt;ul className="space-y-3.5"&gt;{props.filteredItems.map((item) =&gt; &lt;li key={item.seriesId}&gt;&lt;WatchlistCard item={item} onChangeStatus={props.onChangeStatus} onRemove={() =&gt; props.onRemove(item)} /&gt;&lt;/li&gt;)}&lt;/ul&gt;
       )}
     &lt;/section&gt;
   );
@@ -210,8 +241,10 @@ function TrackedSeriesSection(props: { filter: WatchlistFilter; setFilter: (f: W
 export function WatchlistView() {
   const { t } = useI18n();
   const { filter, setFilter, items, loading, error, retry, changeStatus, remove } = useWatchlist();
+  const [streamingFilter, setStreamingFilter] = useState&lt;WatchStreamingFilter&gt;('all');
   const [untrackId, setUntrackId] = useState&lt;number | null&gt;(null);
   usePageGenreTheme('default');
+  const filteredItems = filterWatchlistByStreaming(items, streamingFilter);
   const handleRemoveRequest = (item: WatchlistItem) =&gt; {
     <span class="missing-if-branch" title="if path not taken" >I</span>if (item.lists?.some(<span class="fstat-no" title="function not covered" >(l</span>) =&gt; <span class="cstat-no" title="statement not covered" >!l.isSystem)</span>) {
 <span class="cstat-no" title="statement not covered" >      return setUntrackId(item.seriesId);</span>
@@ -222,7 +255,7 @@ export function WatchlistView() {
     &lt;div className="space-y-8"&gt;
       &lt;h1 className="font-display text-3xl font-bold tracking-tight text-ds-text"&gt;{t('watchlistTitle')}&lt;/h1&gt;
       &lt;MyListsHubSection onListsChanged={retry} /&gt;
-      &lt;TrackedSeriesSection filter={filter} setFilter={setFilter} items={items} loading={loading} error={error} retry={retry} onChangeStatus={(id, s) =&gt; void changeStatus(id, s)} onRemove={handleRemoveRequest} /&gt;
+      &lt;TrackedSeriesSection filter={filter} setFilter={setFilter} streamingFilter={streamingFilter} setStreamingFilter={setStreamingFilter} items={items} filteredItems={filteredItems} loading={loading} error={error} retry={retry} onChangeStatus={(id, s) =&gt; void changeStatus(id, s)} onRemove={handleRemoveRequest} /&gt;
       &lt;ConfirmDialog isOpen={untrackId !== null} title={t('listUntrackConfirmTitle')} description={t('listUntrackConfirmBody')} onCancel={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etUntrackId(null)} o</span>nConfirm={<span class="fstat-no" title="function not covered" >() =&gt; {</span> <span class="cstat-no" title="statement not covered" >if (untrackId !== null) { <span class="cstat-no" title="statement not covered" >void remove(untrackId); <span class="cstat-no" title="statement not covered" >s</span>etUntrackId(null); }</span> }</span>} /&gt;
     &lt;/div&gt;
   );
@@ -234,7 +267,7 @@ export function WatchlistView() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-02T21:01:41.581Z
+                at 2026-12-08T20:30:34.002Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

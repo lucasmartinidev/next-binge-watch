@@ -2,6 +2,7 @@ import type { StoredWatchlistRow } from '../data/watchlistRepository';
 import type { ListBadgeSummary } from '../types/list';
 import type { Locale } from '../types/locale';
 import type { TvmazeEpisode } from '../types/tvmaze';
+import type { SeriesWatchStreaming } from '../types/watchStreaming';
 import type { EpisodePointer, WatchStatus, WatchlistItem } from '../types/watchlist';
 
 const MAX_PERCENT = 100;
@@ -12,6 +13,7 @@ export type WatchlistItemInput = {
   locale: Locale;
   nextEpisode?: EpisodePointer | null;
   lists?: ListBadgeSummary[];
+  watchStreamings?: SeriesWatchStreaming[];
 };
 
 export function computeSyncedStatus(
@@ -67,6 +69,7 @@ export function mapWatchlistItem(input: WatchlistItemInput): WatchlistItem {
     progressPercent,
     nextEpisode: input.nextEpisode ?? null,
     lists: input.lists ?? [],
+    watchStreamings: input.watchStreamings ?? [],
     tvmazeUrl: row.tvmazeUrl,
     updatedAt: row.updatedAt,
   };

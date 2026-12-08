@@ -117,19 +117,22 @@
 <a name='L41'></a><a href='#L41'>41</a>
 <a name='L42'></a><a href='#L42'>42</a>
 <a name='L43'></a><a href='#L43'>43</a>
-<a name='L44'></a><a href='#L44'>44</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -138,12 +141,15 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -160,13 +166,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { KeyRound, LogIn, LogOut, Users } from 'lucide-react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { KeyRound, LogIn, LogOut, MonitorPlay, Users } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { useI18n } from '@/hooks/useI18n';
 &nbsp;
 function itemClass({ isActive }: { isActive: boolean }): string {
-  return `min-h-[40px] inline-flex items-center gap-1.5 rounded-control px-3 py-1.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent ${
+  return `min-h-[40px] inline-flex items-center gap-1.5 rounded-control px-2.5 py-1.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent ${
     isActive ? <span class="branch-0 cbranch-no" title="branch not covered" >'bg-ds-accent text-ds-ink shadow-neon' : '</span>text-ds-muted hover:bg-ds-elevated hover:text-ds-text'
   }`;
 }
@@ -187,9 +193,12 @@ export function AccountMenu() {
   if (!isAuthenticated || !user) return &lt;SignInLink label={t('navSignIn')} /&gt;;
   const handleLogout = async () =&gt; { await logout(); navigate('/'); };
   return (
-    &lt;div className="flex flex-wrap items-center gap-2"&gt;
+    &lt;div className="flex flex-wrap items-center gap-1.5"&gt;
       {user.role === 'ADMIN' ? (
-        &lt;NavLink to="/admin/users" className={itemClass}&gt;&lt;Users className="h-4 w-4" aria-hidden="true" /&gt;&lt;span&gt;{t('navUsers')}&lt;/span&gt;&lt;/NavLink&gt;
+        &lt;&gt;
+          &lt;NavLink to="/admin/users" className={itemClass}&gt;&lt;Users className="h-4 w-4" aria-hidden="true" /&gt;&lt;span&gt;{t('navUsers')}&lt;/span&gt;&lt;/NavLink&gt;
+          &lt;NavLink to="/admin/streaming-services" className={itemClass}&gt;&lt;MonitorPlay className="h-4 w-4" aria-hidden="true" /&gt;&lt;span&gt;{t('navStreamingServices')}&lt;/span&gt;&lt;/NavLink&gt;
+        &lt;/&gt;
       ) : null}
       &lt;NavLink to="/account/password" className={itemClass}&gt;&lt;KeyRound className="h-4 w-4" aria-hidden="true" /&gt;&lt;span&gt;{t('navChangePassword')}&lt;/span&gt;&lt;/NavLink&gt;
       &lt;span className="inline-flex items-center gap-1.5 rounded-full border border-ds-border bg-ds-elevated/80 px-2.5 py-1 text-xs font-medium text-ds-text"&gt;
@@ -210,7 +219,7 @@ export function AccountMenu() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-02T21:01:41.581Z
+                at 2026-12-08T20:30:34.002Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

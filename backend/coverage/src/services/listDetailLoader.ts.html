@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">87.5% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>14/16</span>
+                <span class='fraction'>7/7</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">58.33% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>7/12</span>
+                <span class='fraction'>1/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">75% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>6/8</span>
+                <span class='fraction'>4/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">91.66% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>11/12</span>
+                <span class='fraction'>5/5</span>
             </div>
         
             
@@ -126,9 +126,7 @@
 <a name='L50'></a><a href='#L50'>50</a>
 <a name='L51'></a><a href='#L51'>51</a>
 <a name='L52'></a><a href='#L52'>52</a>
-<a name='L53'></a><a href='#L53'>53</a>
-<a name='L54'></a><a href='#L54'>54</a>
-<a name='L55'></a><a href='#L55'>55</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L53'></a><a href='#L53'>53</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -148,20 +146,18 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -189,7 +185,7 @@ import type { PersonListItem } from '../types/list';
 import type { Locale } from '../types/locale';
 import type { WatchlistItem } from '../types/watchlist';
 import type { ListMembershipService } from './listMembershipService';
-import { findNextEpisode, mapWatchlistItem } from './watchlistMapper';
+import { hydrateWatchlistRows } from './watchlistHydrator';
 &nbsp;
 type DetailDeps = {
   membershipRepo: ListMembershipRepository;
@@ -206,17 +202,15 @@ export async function loadCustomSeriesItems(
     deps.membershipRepo.listSeriesByCustomListId(input.userId, input.listId),
     deps.watchedEpisodeRepo.listAllCounts(input.userId),
   ]);
-  const badgesMap = await deps.membershipService.getSeriesBadgesMap(input.userId, rows.map((r) =&gt; r.seriesId), input.locale);
-  return Promise.all(
-    rows.map(async (row) =&gt; {
-      const watchedEpisodes = counts.get(row.seriesId) ?? 0;
-      const show = row.status === 'watching' ? await deps.tvmaze.getShowWithEmbeds(row.seriesId).<span class="fstat-no" title="function not covered" >catch(() =&gt; <span class="cstat-no" title="statement not covered" >n</span>ull)</span> : <span class="branch-1 cbranch-no" title="branch not covered" >null;</span>
-      const watchedRows = show ? await deps.watchedEpisodeRepo.listBySeriesId(input.userId, row.seriesId) : <span class="branch-1 cbranch-no" title="branch not covered" >[];</span>
-      const nextEpisode = show
-        ? findNextEpisode(show._embedded?.episodes ?? <span class="branch-1 cbranch-no" title="branch not covered" >[], n</span>ew Set(watchedRows.<span class="fstat-no" title="function not covered" >map((w</span>) =&gt; <span class="cstat-no" title="statement not covered" >w.episodeId)</span>))
-        : <span class="branch-1 cbranch-no" title="branch not covered" >null;</span>
-      return mapWatchlistItem({ row, watchedEpisodes, locale: input.locale, nextEpisode, lists: badgesMap.get(row.seriesId) });
-    }),
+  return hydrateWatchlistRows(
+    {
+      tvmaze: deps.tvmaze,
+      watchedEpisodeRepo: deps.watchedEpisodeRepo,
+      membershipService: deps.membershipService,
+      watchStreamingService: deps.membershipService.getWatchStreamingService(),
+    },
+    rows,
+    { userId: input.userId, locale: input.locale, counts },
   );
 }
 &nbsp;
@@ -243,7 +237,7 @@ export async function loadCustomPeopleItems(
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-04T02:25:32.587Z
+                at 2026-12-08T20:30:19.555Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -1,4 +1,5 @@
 import type { ListBadgeSummary } from './list';
+import type { SeriesWatchStreaming } from './watchStreaming';
 
 export type WatchStatus = 'want_to_watch' | 'watching' | 'watched';
 
@@ -34,6 +35,7 @@ export type WatchlistItem = {
   progressPercent: number;
   nextEpisode: EpisodePointer | null;
   lists: ListBadgeSummary[];
+  watchStreamings: SeriesWatchStreaming[];
   tvmazeUrl: string;
   updatedAt: string;
 };

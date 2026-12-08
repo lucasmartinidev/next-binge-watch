@@ -1,4 +1,6 @@
 import type { MessageKey } from '../types/error';
+import { EN_SERIES_AVAILABILITY_MESSAGES } from './seriesAvailabilityMessages';
+import { EN_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
 
 export const EN_MESSAGES: Record<MessageKey, string> = {
   'search.queryRequired': 'Please enter a search term with at least 1 character.',
@@ -54,6 +56,35 @@ export const EN_MESSAGES: Record<MessageKey, string> = {
   'users.cannotModifySelf': 'You cannot change your own role or deactivate or delete your own account.',
   'users.lastAdminProtected': 'At least one active ADMIN user must remain in the system.',
   'users.invalidUpdate': 'Provide a valid role or active status to update.',
+  'streamingServices.notFound': 'Streaming service not found.',
+  'streamingServices.invalidName': 'Streaming service name is required and must be between 1 and 120 characters.',
+  'streamingServices.nameTaken': 'A streaming service with this name already exists.',
+  'streamingServices.invalidWebsiteUrl': 'Website URL must be a valid http:// or https:// URL up to 2048 characters.',
+  'streamingServices.invalidLogoUrl': 'Logo URL must be a valid http:// or https:// URL up to 2048 characters.',
+  'streamingServices.invalidCountries': 'Countries must be a non-empty list of valid 2-letter ISO country codes.',
+  'streamingServices.invalidStatusFilter': 'Invalid streaming service status filter.',
+  'streamingServices.invalidUpdate': 'Provide at least one valid streaming service field to update.',
+  'streamingServices.inUse':
+    'This streaming service is linked to existing records and cannot be deleted. Deactivate it instead.',
+  'subscriptions.notFound': 'Subscription not found.',
+  'subscriptions.serviceInactive': 'Only active streaming services can be selected for new subscriptions.',
+  'subscriptions.invalidStartDate': 'Start date must be a valid calendar date in YYYY-MM-DD format.',
+  'subscriptions.futureStartDate': 'Start date cannot be in the future.',
+  'subscriptions.invalidEndDate': 'End date must be a valid calendar date in YYYY-MM-DD format.',
+  'subscriptions.futureEndDate': 'End date cannot be in the future.',
+  'subscriptions.endDateBeforeStart': 'End date cannot be earlier than the start date.',
+  'subscriptions.invalidRenewalPeriod': 'Renewal period must be monthly or yearly.',
+  'subscriptions.invalidPrice': 'Price must be a non-negative amount with up to 2 decimal places.',
+  'subscriptions.invalidCurrency': 'Currency must be a valid 3-letter ISO currency code.',
+  'subscriptions.notesTooLong': 'Notes must be 500 characters or fewer.',
+  'subscriptions.invalidStatusFilter': 'Subscription status filter must be all, active, or inactive.',
+  'subscriptions.invalidUpdate': 'Provide at least one valid subscription field to update.',
+  'subscriptions.cannotReactivate': 'Inactive subscriptions cannot be reactivated. Create a new subscription instead.',
+  'subscriptions.useInactivateEndpoint': 'Use the inactivate action with an end date to end an active subscription.',
+  'subscriptions.alreadyActive': 'You already have an active subscription for this streaming service.',
+  'subscriptions.alreadyInactive': 'This subscription is already inactive.',
+  ...EN_SERIES_AVAILABILITY_MESSAGES,
+  ...EN_WATCH_STREAMING_MESSAGES,
   'upstream.rateLimited': 'Catalog service is temporarily busy. Please try again in a few seconds.',
   'upstream.unavailable': 'Catalog service is temporarily unavailable. Please try again later.',
   'upstream.timeout': 'Catalog service took too long to respond. Please try again.',
