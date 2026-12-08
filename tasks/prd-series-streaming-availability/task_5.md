@@ -27,11 +27,11 @@ Implement the public **"Where to Watch / Availability"** UI on `SeriesProfileVie
 
 ## Subtasks
 
-- [ ] 5.1 Create `frontend/src/components/series/SeriesAvailabilityRow.tsx` (reusing `StreamingServiceLogo`, clickable safe external link, `BR` pill, derived status / `"Leaving on"` highlight, `"Subscribed"` pill, contributor username / `"Former user"` fallback, and `canManage`-gated Edit/Delete buttons).
-- [ ] 5.2 Create `frontend/src/components/series/SeriesAvailabilityFormFields.tsx` and `frontend/src/components/series/SeriesAvailabilityModal.tsx` (active catalog service selector, optional past/present/future `availableFrom`/`availableTo` inputs with `min = availableFrom`, `BR` default badge, `useEscapeKey`, inline validation, and `role="alert"` errors).
-- [ ] 5.3 Create `frontend/src/components/series/SeriesAvailabilitySection.tsx` composing Currently Available, Upcoming, collapsible Past Availability (`aria-expanded`), empty state with **Add Availability** (authenticated) or **Sign in to add availability** link (anonymous), Add/Edit modal, and `ConfirmDialog` for deletion.
-- [ ] 5.4 Mount `SeriesAvailabilitySection` in `frontend/src/views/SeriesProfileView.tsx` (visible to all visitors, cleanly titled and visually separated from Delivery 3's `SeriesWatchStreamingsSection`).
-- [ ] 5.5 Create `frontend/src/components/series/SeriesAvailabilitySection.test.tsx` covering `UT-07` (public read-only, authenticated add/edit/delete, `canManage` gating, subscribed highlighting, `"Former user"` fallback, collapsible past history, `en`/`pt-BR` copy), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/`.
+- [x] 5.1 Create `frontend/src/components/series/SeriesAvailabilityRow.tsx` (reusing `StreamingServiceLogo`, clickable safe external link, `BR` pill, derived status / `"Leaving on"` highlight, `"Subscribed"` pill, contributor username / `"Former user"` fallback, and `canManage`-gated Edit/Delete buttons).
+- [x] 5.2 Create `frontend/src/components/series/SeriesAvailabilityFormFields.tsx` and `frontend/src/components/series/SeriesAvailabilityModal.tsx` (active catalog service selector, optional past/present/future `availableFrom`/`availableTo` inputs with `min = availableFrom`, `BR` default badge, `useEscapeKey`, inline validation, and `role="alert"` errors).
+- [x] 5.3 Create `frontend/src/components/series/SeriesAvailabilitySection.tsx` composing Currently Available, Upcoming, collapsible Past Availability (`aria-expanded`), empty state with **Add Availability** (authenticated) or **Sign in to add availability** link (anonymous), Add/Edit modal, and `ConfirmDialog` for deletion.
+- [x] 5.4 Mount `SeriesAvailabilitySection` in `frontend/src/views/SeriesProfileView.tsx` (visible to all visitors, cleanly titled and visually separated from Delivery 3's `SeriesWatchStreamingsSection`).
+- [x] 5.5 Create `frontend/src/components/series/SeriesAvailabilitySection.test.tsx` covering `UT-07` (public read-only, authenticated add/edit/delete, `canManage` gating, subscribed highlighting, `"Former user"` fallback, collapsible past history, `en`/`pt-BR` copy), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/`.
 
 ## Implementation details
 
@@ -51,7 +51,7 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-07 - `SeriesAvailabilitySection`: public read-only state vs. authenticated add/edit/delete & `canManage` gating
+- [x] UT-07 - `SeriesAvailabilitySection`: public read-only state vs. authenticated add/edit/delete & `canManage` gating
 
 ### Integration tests
 

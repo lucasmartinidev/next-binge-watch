@@ -8,6 +8,7 @@ import { ListMembershipModal, type ListMembershipSavePayload } from '@/component
 import { CastGrid } from '@/components/series/CastGrid';
 import { CrewGrid } from '@/components/series/CrewGrid';
 import { SeasonEpisodeList } from '@/components/series/SeasonEpisodeList';
+import { SeriesAvailabilitySection } from '@/components/series/SeriesAvailabilitySection';
 import { SeriesHeader } from '@/components/series/SeriesHeader';
 import { SeriesWatchStreamingsSection } from '@/components/series/SeriesWatchStreamingsSection';
 import { buildCollaborationsHandoffTarget, countDistinctSeriesPeople } from '@/hooks/collaborationNavigation';
@@ -19,6 +20,33 @@ import { useRequireAuthAction } from '@/hooks/useRequireAuthAction';
 import { useSeriesProfile } from '@/hooks/useSeriesProfile';
 import { updateSeriesLists } from '@/services/listService';
 import { resolveGenreTheme } from '@/styles/genreThemes';
+import type { UserListSummary } from '@/types/list';
+import type { SeriesProfile } from '@/types/series';
+import type { SeriesStreamingAvailability } from '@/types/seriesAvailability';
+
+const EMPTY_AVAILABILITY: SeriesStreamingAvailability[] = [];
+
+type DialogsProps = {
+  profile: SeriesProfile;
+  lists: UserListSummary[];
+  manageOpen: boolean;
+  untrackOpen: boolean;
+  onCloseManage: () => void;
+  onCloseUntrack: () => void;
+  onSaveLists: (payload: ListMembershipSavePayload) => Promise<void>;
+  onConfirmRemove: () => void;
+};
+
+function SeriesProfileDialogs(props: DialogsProps) {
+  const { t } = useI18n();
+  const { profile, lists, manageOpen, untrackOpen, onCloseManage, onCloseUntrack, onSaveLists, onConfirmRemove } = props;
+  return (
+    <>
+      <ListMembershipModal isOpen={manageOpen} entityType="series" entityTitle={profile.localizedName ?? profile.name} allLists={lists} currentListIds={(profile.lists ?? []).map((l) => l.id)} onClose={onCloseManage} onSave={onSaveLists} />
+      <ConfirmDialog isOpen={untrackOpen} title={t('listUntrackConfirmTitle')} description={t('listUntrackConfirmBody')} onCancel={onCloseUntrack} onConfirm={onConfirmRemove} />
+    </>
+  );
+}
 
 export function SeriesProfileView() {
   const { id } = useParams();
@@ -40,13 +68,13 @@ export function SeriesProfileView() {
     <div className="space-y-8">
       {profile.partialData ? <p role="status" className="rounded-control border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-200 backdrop-blur-md">{t('seriesPartialWarning')}</p> : null}
       <SeriesHeader series={profile} onSelectStatus={(s) => requireSignIn(() => void setWatchStatus(s))} onRemove={() => requireSignIn(() => (profile.lists?.some((l) => !l.isSystem) ? setUntrackOpen(true) : void remove()))} onManageLists={() => requireSignIn(() => setManageOpen(true))} />
+      <SeriesAvailabilitySection seriesId={profile.id} initialEntries={profile.streamingAvailability ?? EMPTY_AVAILABILITY} isAuthenticated={isAuthenticated} />
       <SeriesWatchStreamingsSection seriesId={profile.id} isAuthenticated={isAuthenticated} inWatchlist={profile.tracking.inWatchlist} syncVersion={streamingSyncVersion} />
       {isAuthenticated ? <CollaborationSelectionBar selection={selection} onExplore={handleExplore} /> : null}
       <CastGrid cast={profile.cast} selection={isAuthenticated ? selection : undefined} />
       <CrewGrid crew={profile.crew} selection={isAuthenticated ? selection : undefined} />
       <SeasonEpisodeList seasons={profile.seasons} onToggleEpisode={(epId, w) => requireSignIn(() => void toggleEpisode(epId, w))} onToggleSeason={(sn, w) => requireSignIn(() => void toggleSeason(sn, w))} />
-      <ListMembershipModal isOpen={manageOpen} entityType="series" entityTitle={profile.localizedName ?? profile.name} allLists={lists} currentListIds={(profile.lists ?? []).map((l) => l.id)} onClose={() => setManageOpen(false)} onSave={handleSaveLists} />
-      <ConfirmDialog isOpen={untrackOpen} title={t('listUntrackConfirmTitle')} description={t('listUntrackConfirmBody')} onCancel={() => setUntrackOpen(false)} onConfirm={() => { setUntrackOpen(false); void remove(); }} />
+      <SeriesProfileDialogs profile={profile} lists={lists} manageOpen={manageOpen} untrackOpen={untrackOpen} onCloseManage={() => setManageOpen(false)} onCloseUntrack={() => setUntrackOpen(false)} onSaveLists={handleSaveLists} onConfirmRemove={() => { setUntrackOpen(false); void remove(); }} />
     </div>
   );
 }
