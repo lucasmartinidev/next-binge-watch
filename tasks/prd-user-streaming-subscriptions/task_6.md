@@ -28,9 +28,9 @@ No implementation skills in `.agents/skills/` apply to Playwright E2E specs (`.a
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/user-streaming-subscriptions.spec.ts` implementing `E2E-01` (active monthly + yearly + unpriced + historical inactive contracts and exact `R$ 75,90` monthly spend summary), `E2E-02` (duplicate active conflict rejection, inactivation with mandatory `endDate`, and re-subscription preserving history), `E2E-03` (edit persistence, delete confirmation, and resilience after `ADMIN` deactivates a subscribed service), and `E2E-04` (multi-user isolation between `User A` and `User B`, unauthenticated redirect to `/login`, bilingual `en`/`pt-BR` checks, and `1280x720` / `375x812` zero horizontal overflow).
-- [ ] 6.2 Run full backend validation (`cd backend && npm test && npm run build`) and frontend validation (`cd frontend && npm test && npm run lint && npm run typecheck && npm run build`).
-- [ ] 6.3 Run the complete Playwright E2E suite (`cd e2e && npx playwright test`) against the isolated test database and verify every spec passes cleanly.
+- [x] 6.1 Create `e2e/user-streaming-subscriptions.spec.ts` implementing `E2E-01` (active monthly + yearly + unpriced + historical inactive contracts and exact `R$ 75,90` monthly spend summary), `E2E-02` (duplicate active conflict rejection, inactivation with mandatory `endDate`, and re-subscription preserving history), `E2E-03` (edit persistence, delete confirmation, and resilience after `ADMIN` deactivates a subscribed service), and `E2E-04` (multi-user isolation between `User A` and `User B`, unauthenticated redirect to `/login`, bilingual `en`/`pt-BR` checks, and `1280x720` / `375x812` zero horizontal overflow).
+- [x] 6.2 Run full backend validation (`cd backend && npm test && npm run build`) and frontend validation (`cd frontend && npm test && npm run lint && npm run typecheck && npm run build`).
+- [x] 6.3 Run the complete Playwright E2E suite (`cd e2e && npx playwright test`) against the isolated test database and verify every spec passes cleanly.
 
 ## Implementation details
 
@@ -59,10 +59,10 @@ Not applicable to Task 6.0 (covered in Tasks 1.0 and 3.0).
 
 ### E2E tests
 
-- [ ] E2E-01 - User creates active monthly & yearly subscriptions + historical inactive contract and verifies monthly spend summary
-- [ ] E2E-02 - User tries duplicate active subscription (blocked), inactivates active with `endDate`, and re-subscribes preserving history
-- [ ] E2E-03 - User edits & deletes a subscription; admin-deactivated service stays manageable on existing contract
-- [ ] E2E-04 - Multi-user isolation (`User A` vs `User B`), bilingual `en`/`pt-BR`, and responsive `1280×720` / `375×812` layout
+- [x] E2E-01 - User creates active monthly & yearly subscriptions + historical inactive contract and verifies monthly spend summary
+- [x] E2E-02 - User tries duplicate active subscription (blocked), inactivates active with `endDate`, and re-subscribes preserving history
+- [x] E2E-03 - User edits & deletes a subscription; admin-deactivated service stays manageable on existing contract
+- [x] E2E-04 - Multi-user isolation (`User A` vs `User B`), bilingual `en`/`pt-BR`, and responsive `1280×720` / `375×812` layout
 
 ## Relevant files
 

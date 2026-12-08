@@ -7,4 +7,4 @@
 - [x] 3.0 Implement backend repository, `SubscriptionService`, HTTP routes, and PostgreSQL integration tests
 - [x] 4.0 Create frontend types, `subscriptionApi` client, bilingual dictionaries, and `useSubscriptions` hook
 - [x] 5.0 Build subscription UI components, `/subscriptions` view, protected route, and Header link
-- [ ] 6.0 Add Playwright E2E suite and run full-stack verification
+- [x] 6.0 Add Playwright E2E suite and run full-stack verification
