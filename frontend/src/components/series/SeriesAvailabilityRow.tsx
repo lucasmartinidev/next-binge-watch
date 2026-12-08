@@ -31,8 +31,9 @@ function AvailabilityBadges({ entry }: { entry: SeriesStreamingAvailability }) {
   const leaving = isLeavingInFuture(entry);
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <a href={entry.service.websiteUrl} target="_blank" rel="noopener noreferrer" className="truncate text-sm font-semibold text-ds-text underline decoration-ds-border underline-offset-2 hover:text-ds-accent">{entry.service.name}</a>
+      <a href={entry.service.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`${entry.service.name} — ${t('availabilityOpenWebsite')}`} className="truncate text-sm font-semibold text-ds-text underline decoration-ds-border underline-offset-2 hover:text-ds-accent">{entry.service.name}</a>
       <span className="rounded-chip border border-ds-border bg-ds-surface/80 px-2 py-0.5 text-[11px] font-semibold uppercase text-ds-text">{entry.countryCode}</span>
+      {entry.availabilityStatus === 'current' ? <span className="rounded-chip border border-ds-accent/35 bg-ds-accent/10 px-2 py-0.5 text-[11px] font-semibold text-ds-accent">{t('availabilityCurrentBadge')}</span> : null}
       {entry.isSubscribed ? <span className="rounded-chip border border-emerald-400/40 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">{t('availabilitySubscribedBadge')}</span> : null}
       {leaving && entry.availableTo ? <span className="rounded-chip border border-amber-400/45 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-200">{`${t('availabilityLeavingOnPrefix')} ${formatAvailabilityDate(entry.availableTo, locale)}`}</span> : null}
       {entry.availabilityStatus === 'upcoming' ? <span className="rounded-chip border border-violet-400/40 bg-violet-500/15 px-2 py-0.5 text-[11px] font-semibold text-violet-200">{t('availabilityUpcomingBadge')}</span> : null}

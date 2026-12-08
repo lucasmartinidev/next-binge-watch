@@ -7,7 +7,13 @@ import { useI18n } from '@/hooks/useI18n';
 import type { CreateSeriesAvailabilityInput, SeriesStreamingAvailability } from '@/types/seriesAvailability';
 import type { StreamingService } from '@/types/streamingService';
 import { SeriesAvailabilityFormFields } from './SeriesAvailabilityFormFields';
-import { normalizeCountryCodeInput, validateSeriesAvailabilityForm, type AvailabilityFormValues } from './seriesAvailabilityUtils';
+import {
+  normalizeCountryCodeInput,
+  resolveAvailabilityErrorTarget,
+  validateSeriesAvailabilityForm,
+  type AvailabilityErrorTarget,
+  type AvailabilityFormValues,
+} from './seriesAvailabilityUtils';
 
 type SeriesAvailabilityModalProps = {
   entry: SeriesStreamingAvailability | null;
@@ -36,22 +42,25 @@ function useAvailabilityModalForm(entry: SeriesStreamingAvailability | null, onS
   const { t } = useI18n();
   const [draft, setDraft] = useState<AvailabilityFormValues>(() => toInitialDraft(entry));
   const [error, setError] = useState<string | null>(null);
+  const [errorTarget, setErrorTarget] = useState<AvailabilityErrorTarget>(null);
   const [saving, setSaving] = useState(false);
   const patchDraft = (patch: Partial<AvailabilityFormValues>) => {
     setError(null);
+    setErrorTarget(null);
     setDraft((prev) => ({ ...prev, ...patch }));
   };
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const errorKey = validateSeriesAvailabilityForm(draft);
-    if (errorKey) { setError(t(errorKey)); return; }
+    if (errorKey) { setError(t(errorKey)); setErrorTarget(resolveAvailabilityErrorTarget(errorKey)); return; }
     setSaving(true);
     setError(null);
+    setErrorTarget(null);
     try { await onSubmit(toPayload(draft)); onClose(); }
-    catch (err) { setError(toErrorMessage(err, t('genericError'))); }
+    catch (err) { setError(toErrorMessage(err, t('genericError'))); setErrorTarget('form'); }
     finally { setSaving(false); }
   };
-  return { draft, error, saving, patchDraft, handleSubmit };
+  return { draft, error, errorTarget, saving, patchDraft, handleSubmit };
 }
 
 export function SeriesAvailabilityModal(props: SeriesAvailabilityModalProps) {
@@ -68,7 +77,7 @@ export function SeriesAvailabilityModal(props: SeriesAvailabilityModalProps) {
       <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={`${baseId}-title`} className="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-card border border-ds-border bg-ds-surface p-5 shadow-card outline-none">
         <h2 id={`${baseId}-title`} className="font-display text-lg font-bold text-ds-text">{entry ? t('availabilityEditTitle') : t('availabilityCreateTitle')}</h2>
         {activeError ? <p id={errorId} role="alert" className="rounded-control border border-rose-500/50 bg-rose-500/15 px-3 py-2 text-xs text-rose-200">{activeError}</p> : null}
-        <SeriesAvailabilityFormFields baseId={baseId} entry={entry} services={services} servicesLoading={servicesLoading} draft={form.draft} saving={form.saving} errorId={errorId} onPatchDraft={form.patchDraft} onSubmit={(e) => void form.handleSubmit(e)} onClose={onClose} />
+        <SeriesAvailabilityFormFields baseId={baseId} entry={entry} services={services} servicesLoading={servicesLoading} draft={form.draft} saving={form.saving} errorId={errorId} errorTarget={form.errorTarget} onPatchDraft={form.patchDraft} onSubmit={(e) => void form.handleSubmit(e)} onClose={onClose} />
       </div>
     </div>,
     document.body,

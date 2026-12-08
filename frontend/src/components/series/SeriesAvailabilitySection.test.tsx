@@ -25,16 +25,14 @@ describe('SeriesAvailabilitySection (UT-07)', () => {
 
   it('renders public buckets, badges, former-user fallback, collapsible past, and pt-BR copy without auth controls', async () => {
     const user = userEvent.setup();
-    const entries = [
-      makeEntry({ id: 'e1', isSubscribed: true, availableTo: '2027-03-01', createdByUsername: 'maria' }),
-      makeEntry({ id: 'e2', streamingServiceId: 'svc-2', service: { id: 'svc-2', name: 'Prime Video', websiteUrl: 'https://primevideo.com', logoUrl: null, isActive: true }, availabilityStatus: 'upcoming', availableFrom: '2028-01-01', createdByUsername: null }),
-      makeEntry({ id: 'e3', streamingServiceId: 'svc-3', service: { id: 'svc-3', name: 'OldMax', websiteUrl: 'https://old.example', logoUrl: null, isActive: false }, availabilityStatus: 'past', availableFrom: '2020-01-01', availableTo: '2021-01-01', createdByUsername: null }),
-    ];
+    const entries = [makeEntry({ id: 'e1', isSubscribed: true, availableTo: '2027-03-01', createdByUsername: 'maria' }), makeEntry({ id: 'e2', streamingServiceId: 'svc-2', service: { id: 'svc-2', name: 'Prime Video', websiteUrl: 'https://primevideo.com', logoUrl: null, isActive: true }, availabilityStatus: 'upcoming', availableFrom: '2028-01-01', createdByUsername: null }), makeEntry({ id: 'e3', streamingServiceId: 'svc-3', service: { id: 'svc-3', name: 'OldMax', websiteUrl: 'https://old.example', logoUrl: null, isActive: false }, availabilityStatus: 'past', availableFrom: '2020-01-01', availableTo: '2021-01-01', createdByUsername: null })];
     const first = renderSection({ entries, isAuthenticated: false, locale: 'en' });
     expect(screen.getByText('Where to Stream')).toBeInTheDocument();
+    expect(screen.getByText('Available now')).toBeInTheDocument();
     expect(screen.getByText(/Leaving on/i)).toBeInTheDocument();
     expect(screen.getByText('Subscribed')).toBeInTheDocument();
     expect(screen.getByText(/Former user/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Netflix — Open website' })).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link', { name: /Log in to contribute/i })).toHaveAttribute('href', '/login');
     expect(screen.queryByRole('button', { name: /Add Streaming Availability/i })).toBeNull();
     expect(screen.queryByText('OldMax')).toBeNull();
@@ -44,6 +42,7 @@ describe('SeriesAvailabilitySection (UT-07)', () => {
     first.unmount();
     renderSection({ entries, isAuthenticated: false, locale: 'pt-BR' });
     expect(screen.getByText('Onde Assistir')).toBeInTheDocument();
+    expect(screen.getByText('Disponível agora')).toBeInTheDocument();
     expect(screen.getByText(/Ex-usuário/)).toBeInTheDocument();
   });
 
@@ -55,19 +54,26 @@ describe('SeriesAvailabilitySection (UT-07)', () => {
     renderSection({ entries: [], isAuthenticated: true });
     await user.click(screen.getByRole('button', { name: /Add Streaming Availability/i }));
     await waitFor(() => expect(screen.getByRole('option', { name: 'Max' })).toBeInTheDocument());
-    await user.click(screen.getByRole('button', { name: 'Publish Availability' }));
+    const publishBtn = screen.getByRole('button', { name: 'Publish Availability' });
+    await user.click(publishBtn);
     expect(screen.getByRole('alert')).toHaveTextContent('Select a streaming platform.');
+    expect(screen.getByLabelText('Streaming platform')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Country code (ISO-2)')).toHaveAttribute('aria-invalid', 'false');
+    expect(screen.getByText('Country code (ISO-2)')).toHaveClass('block');
     await user.selectOptions(screen.getByLabelText('Streaming platform'), 'svc-3');
-    await user.clear(screen.getByLabelText('Country code (ISO-2)'));
-    await user.type(screen.getByLabelText('Country code (ISO-2)'), 'us');
+    const countryInput = screen.getByLabelText('Country code (ISO-2)');
+    await user.clear(countryInput);
+    await user.type(countryInput, 'us');
     await user.type(screen.getByLabelText('Available from (optional)'), '2026-05-10');
     const toInput = screen.getByLabelText('Available until / leaving date (optional)');
     await user.type(toInput, '2026-05-01');
-    await user.click(screen.getByRole('button', { name: 'Publish Availability' }));
+    await user.click(publishBtn);
     expect(screen.getByRole('alert')).toHaveTextContent('cannot be earlier');
+    expect(toInput).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Streaming platform')).toHaveAttribute('aria-invalid', 'false');
     await user.clear(toInput);
     await user.type(toInput, '2026-05-20');
-    await user.click(screen.getByRole('button', { name: 'Publish Availability' }));
+    await user.click(publishBtn);
     await waitFor(() => expect(createSpy).toHaveBeenCalledWith(169, { streamingServiceId: 'svc-3', countryCode: 'US', availableFrom: '2026-05-10', availableTo: '2026-05-20' }, 'en'));
   });
 

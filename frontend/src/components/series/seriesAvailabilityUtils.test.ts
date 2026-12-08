@@ -5,6 +5,7 @@ import {
   isLeavingInFuture,
   normalizeCountryCodeInput,
   partitionSeriesAvailability,
+  resolveAvailabilityErrorTarget,
   validateSeriesAvailabilityForm,
 } from './seriesAvailabilityUtils';
 
@@ -48,6 +49,10 @@ describe('seriesAvailabilityUtils (UT-06)', () => {
     expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'br', availableFrom: '2099-05-10', availableTo: '2099-05-01' })).toBe('availabilityErrorDateOrder');
     expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'us', availableFrom: '2099-05-01', availableTo: '2099-08-01' })).toBeNull();
     expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'BR', availableFrom: '2026-05-01', availableTo: '2026-05-01' })).toBeNull();
+    expect(resolveAvailabilityErrorTarget('availabilityErrorServiceRequired')).toBe('service');
+    expect(resolveAvailabilityErrorTarget('availabilityErrorCountryInvalid')).toBe('country');
+    expect(resolveAvailabilityErrorTarget('availabilityErrorDateOrder')).toBe('dates');
+    expect(resolveAvailabilityErrorTarget(null)).toBeNull();
   });
 
   it('formats calendar dates cleanly in both en and pt-BR without timezone shift', () => {

@@ -4,6 +4,8 @@ import type { PartitionedSeriesAvailability, SeriesStreamingAvailability } from 
 
 const ISO_COUNTRY_PATTERN = /^[A-Z]{2}$/;
 
+export type AvailabilityErrorTarget = 'service' | 'country' | 'dates' | 'form' | null;
+
 export type AvailabilityFormValues = {
   streamingServiceId: string;
   countryCode: string;
@@ -31,6 +33,13 @@ export function validateSeriesAvailabilityForm(input: AvailabilityFormValues): T
   if (!input.streamingServiceId.trim()) return 'availabilityErrorServiceRequired';
   if (!ISO_COUNTRY_PATTERN.test(normalizeCountryCodeInput(input.countryCode))) return 'availabilityErrorCountryInvalid';
   if (input.availableFrom && input.availableTo && input.availableTo < input.availableFrom) return 'availabilityErrorDateOrder';
+  return null;
+}
+
+export function resolveAvailabilityErrorTarget(errorKey: TranslationKey | null): AvailabilityErrorTarget {
+  if (errorKey === 'availabilityErrorServiceRequired') return 'service';
+  if (errorKey === 'availabilityErrorCountryInvalid') return 'country';
+  if (errorKey === 'availabilityErrorDateOrder') return 'dates';
   return null;
 }
 
