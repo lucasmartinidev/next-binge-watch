@@ -1,18 +1,8 @@
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import { isAbortError, toErrorMessage } from '@/hooks/asyncErrors';
 import { useI18n } from '@/hooks/useI18n';
-import {
-  createStreamingService,
-  deleteStreamingService,
-  listAdminStreamingServices,
-  updateStreamingService,
-} from '@/services/streamingServiceApi';
-import type {
-  CreateStreamingServiceInput,
-  StreamingService,
-  StreamingServiceStatusFilter,
-  UpdateStreamingServiceInput,
-} from '@/types/streamingService';
+import { createStreamingService, deleteStreamingService, listAdminStreamingServices, updateStreamingService } from '@/services/streamingServiceApi';
+import type { CreateStreamingServiceInput, StreamingService, StreamingServiceStatusFilter, UpdateStreamingServiceInput } from '@/types/streamingService';
 
 type CatalogStateOps = {
   status: StreamingServiceStatusFilter;
@@ -21,14 +11,16 @@ type CatalogStateOps = {
   setError: Dispatch<SetStateAction<string | null>>;
 };
 
-function sortAndFilter(
-  list: StreamingService[],
-  status: StreamingServiceStatusFilter,
-  query: string,
-): StreamingService[] {
+function matchesStatus(isActive: boolean, status: StreamingServiceStatusFilter): boolean {
+  if (status === 'active') return isActive;
+  if (status === 'inactive') return !isActive;
+  return true;
+}
+
+function sortAndFilter(list: StreamingService[], status: StreamingServiceStatusFilter, query: string): StreamingService[] {
   const trimmed = query.trim().toLowerCase();
   return [...list]
-    .filter((item) => (status === 'active' ? item.isActive : status === 'inactive' ? !item.isActive : true))
+    .filter((item) => matchesStatus(item.isActive, status))
     .filter((item) => (!trimmed ? true : item.name.toLowerCase().includes(trimmed)))
     .sort((a, b) => Number(b.isActive) - Number(a.isActive) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 }
@@ -69,10 +61,12 @@ function useCatalogMutations(ops: CatalogStateOps) {
   };
   const createService = async (input: CreateStreamingServiceInput) => {
     const created = await createStreamingService(input, locale);
+    ops.setError(null);
     ops.setServices((prev) => sortAndFilter([...prev, created], ops.status, ops.query));
   };
   const updateService = async (serviceId: string, patch: UpdateStreamingServiceInput) => {
     const updated = await updateStreamingService(serviceId, patch, locale);
+    ops.setError(null);
     ops.setServices((prev) => sortAndFilter(prev.map((x) => (x.id === serviceId ? updated : x)), ops.status, ops.query));
   };
   const toggleActive = (serviceId: string, isActive: boolean) =>

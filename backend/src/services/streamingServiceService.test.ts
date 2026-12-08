@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { AppError } from '../types/error';
-import type {
-  AdminListStreamingServicesFilter,
-  CreateStoredStreamingServiceInput,
-  StreamingService,
-  StreamingServiceStore,
-  UpdateStoredStreamingServicePatch,
-} from '../types/streamingService';
+import type { AdminListStreamingServicesFilter, CreateStoredStreamingServiceInput, StreamingService, StreamingServiceStore, UpdateStoredStreamingServicePatch } from '../types/streamingService';
 import { StreamingServiceService } from './streamingServiceService';
+
+function matchesStatus(isActive: boolean, status?: AdminListStreamingServicesFilter['status']): boolean {
+  if (status === 'active') return isActive;
+  if (status === 'inactive') return !isActive;
+  return true;
+}
 
 class InMemoryStreamingServiceStore implements StreamingServiceStore {
   public readonly items: StreamingService[] = [];
@@ -20,22 +20,15 @@ class InMemoryStreamingServiceStore implements StreamingServiceStore {
   async listAdmin(filter: AdminListStreamingServicesFilter): Promise<StreamingService[]> {
     const q = (filter.query ?? '').toLowerCase();
     return this.items
-      .filter((item) => (filter.status === 'active' ? item.isActive : filter.status === 'inactive' ? !item.isActive : true))
-      .filter((item) => (q ? item.name.toLowerCase().includes(q) : true))
+      .filter((item) => matchesStatus(item.isActive, filter.status) && (!q || item.name.toLowerCase().includes(q)))
       .sort((a, b) => Number(b.isActive) - Number(a.isActive) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   }
 
-  async findById(id: string): Promise<StreamingService | null> {
-    return this.items.find((item) => item.id === id) ?? null;
-  }
-
-  async findByLowerName(lowerName: string): Promise<StreamingService | null> {
-    return this.items.find((item) => item.name.toLowerCase() === lowerName) ?? null;
-  }
+  async findById(id: string): Promise<StreamingService | null> { return this.items.find((item) => item.id === id) ?? null; }
+  async findByLowerName(lowerName: string): Promise<StreamingService | null> { return this.items.find((item) => item.name.toLowerCase() === lowerName) ?? null; }
 
   async create(input: CreateStoredStreamingServiceInput): Promise<StreamingService> {
-    const now = '2026-12-07T12:00:00.000Z';
-    const created: StreamingService = { ...input, isActive: true, createdAt: now, updatedAt: now };
+    const created: StreamingService = { ...input, isActive: true, createdAt: '2026-12-07T12:00:00.000Z', updatedAt: '2026-12-07T12:00:00.000Z' };
     this.items.push(created);
     return created;
   }
@@ -67,12 +60,12 @@ describe('StreamingServiceService', () => {
     await expect(service.create({ actorUserId: 'admin-1', name: 'viki rakuten', websiteUrl: 'https://viki.com' })).rejects.toThrow('streamingServices.nameTaken');
   });
 
-  it('UT-06: updates partial fields, clears logoUrl, rejects empty patch, missing ID, invalid boolean, and name conflicts', async () => {
+  it('UT-06: updates partial fields, clears logoUrl, rejects empty patch, missing ID, invalid boolean, and conflicts', async () => {
     const service = new StreamingServiceService(new InMemoryStreamingServiceStore());
     const first = await service.create({ actorUserId: 'admin-1', name: 'MUBI', websiteUrl: 'https://mubi.com', logoUrl: 'https://mubi.com/logo.png' });
     const second = await service.create({ actorUserId: 'admin-1', name: 'Max', websiteUrl: 'https://max.com' });
-    const updated = await service.update({ actorUserId: 'admin-1', serviceId: first.id, logoUrl: '', countries: ['br', 'us'], isActive: false });
-    expect(updated).toMatchObject({ logoUrl: null, countries: ['BR', 'US'], isActive: false });
+    const updated = await service.update({ actorUserId: 'admin-1', serviceId: first.id, websiteUrl: 'https://www.mubi.com', logoUrl: '', countries: ['br', 'us'], isActive: false });
+    expect(updated).toMatchObject({ websiteUrl: 'https://www.mubi.com', logoUrl: null, countries: ['BR', 'US'], isActive: false });
     await expect(service.update({ actorUserId: 'admin-1', serviceId: first.id })).rejects.toThrow('streamingServices.invalidUpdate');
     await expect(service.update({ actorUserId: 'admin-1', serviceId: first.id, isActive: 'no' })).rejects.toThrow('streamingServices.invalidUpdate');
     await expect(service.update({ actorUserId: 'admin-1', serviceId: '550e8400-e29b-41d4-a716-446655440000', name: 'New' })).rejects.toThrow('streamingServices.notFound');

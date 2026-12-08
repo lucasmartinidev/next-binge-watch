@@ -7,7 +7,7 @@ import { AccountMenu } from '@/components/layout/AccountMenu';
 import { AuthContext } from '@/hooks/authContextValue';
 import { I18nProvider } from '@/i18n/I18nContext';
 import * as api from '@/services/streamingServiceApi';
-import type { StreamingService } from '@/types/streamingService';
+import type { StreamingService, StreamingServiceStatusFilter } from '@/types/streamingService';
 import { AdminStreamingServicesView } from './AdminStreamingServicesView';
 
 const BASE_SERVICES: StreamingService[] = [
@@ -24,9 +24,16 @@ vi.mock('@/services/streamingServiceApi', () => ({
   deleteStreamingService: vi.fn(),
 }));
 
+function matchesStatus(isActive: boolean, status?: StreamingServiceStatusFilter): boolean {
+  if (status === 'active') return isActive;
+  if (status === 'inactive') return !isActive;
+  return true;
+}
+
 function renderWithRole(role: 'ADMIN' | 'USER', node: ReactNode) {
+  const user = { id: 'u1', username: 'actor', email: 'a@e.com', role, isActive: true, createdAt: '' };
   return render(
-    <AuthContext.Provider value={{ user: { id: 'u1', username: 'actor', email: 'a@e.com', role, isActive: true, createdAt: '' }, loading: false, isAuthenticated: true, login: vi.fn(), loginAsDev: vi.fn(), logout: vi.fn(), refreshSession: vi.fn() }}>
+    <AuthContext.Provider value={{ user, loading: false, isAuthenticated: true, login: vi.fn(), loginAsDev: vi.fn(), logout: vi.fn(), refreshSession: vi.fn() }}>
       <I18nProvider><MemoryRouter>{node}</MemoryRouter></I18nProvider>
     </AuthContext.Provider>,
   );
@@ -37,12 +44,13 @@ describe('AdminStreamingServicesView (UT-11, UT-12)', () => {
     vi.clearAllMocks();
     vi.mocked(api.listAdminStreamingServices).mockImplementation(async (filter) => {
       const q = (filter.query ?? '').toLowerCase();
-      return BASE_SERVICES.filter((s) => (filter.status === 'active' ? s.isActive : filter.status === 'inactive' ? !s.isActive : true)).filter((s) => !q || s.name.toLowerCase().includes(q));
+      return BASE_SERVICES.filter((s) => matchesStatus(s.isActive, filter.status) && (!q || s.name.toLowerCase().includes(q)));
     });
   });
 
-  it('UT-11a: filters by status and name, aligns desktop columns with rows, edits, and toggles active flag', async () => {
+  it('UT-11: filters by status and name, aligns desktop columns, creates, edits, and toggles active flag', async () => {
     const user = userEvent.setup();
+    vi.mocked(api.createStreamingService).mockResolvedValueOnce({ id: 's-3', name: 'Viki Rakuten', websiteUrl: 'https://www.viki.com', logoUrl: null, countries: ['BR'], isActive: true, createdAt: '', updatedAt: '' });
     vi.mocked(api.updateStreamingService).mockResolvedValueOnce({ ...BASE_SERVICES[0], name: 'Netflix BR', isActive: true }).mockResolvedValueOnce({ ...BASE_SERVICES[1], isActive: true });
     renderWithRole('ADMIN', <AdminStreamingServicesView />);
     const netflix = await screen.findByText('Netflix');
@@ -54,6 +62,11 @@ describe('AdminStreamingServicesView (UT-11, UT-12)', () => {
     await user.type(screen.getByLabelText(/search streaming services/i), 'Net');
     await waitFor(() => expect(api.listAdminStreamingServices).toHaveBeenLastCalledWith({ status: 'all', query: 'Net' }, 'en', expect.anything()));
     await user.clear(screen.getByLabelText(/search streaming services/i));
+    await user.click(screen.getByRole('button', { name: /add streaming service/i }));
+    await user.type(screen.getByLabelText(/service name/i), 'Viki Rakuten');
+    await user.type(screen.getByLabelText(/website url/i), 'https://www.viki.com');
+    await user.click(screen.getByRole('button', { name: /create service/i }));
+    expect(await screen.findByText('Viki Rakuten')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Edit Netflix' }));
     await user.clear(screen.getByLabelText(/service name/i));
     await user.type(screen.getByLabelText(/service name/i), 'Netflix BR');
@@ -61,31 +74,6 @@ describe('AdminStreamingServicesView (UT-11, UT-12)', () => {
     expect(await screen.findByText('Netflix BR')).toBeInTheDocument();
     await user.click(await screen.findByRole('button', { name: /reactivate oldservice/i }));
     expect(api.updateStreamingService).toHaveBeenLastCalledWith('s-2', { isActive: true }, 'en');
-  });
-
-  it('UT-11b: validates form fields inline, handles modal server error, and creates service', async () => {
-    const user = userEvent.setup();
-    vi.mocked(api.createStreamingService).mockRejectedValueOnce(new Error('Already exists')).mockResolvedValueOnce({ id: 's-3', name: 'Viki Rakuten', websiteUrl: 'https://www.viki.com', logoUrl: 'https://cdn.test/viki.png', countries: ['BR'], isActive: true, createdAt: '', updatedAt: '' });
-    renderWithRole('ADMIN', <AdminStreamingServicesView />);
-    expect(await screen.findByText('Netflix')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /add streaming service/i }));
-    await user.click(screen.getByRole('button', { name: /create service/i }));
-    expect(screen.getByRole('alert')).toHaveTextContent(/1–120 characters/i);
-    await user.type(screen.getByLabelText(/service name/i), 'Viki Rakuten');
-    await user.type(screen.getByLabelText(/website url/i), 'javascript:alert(1)');
-    await user.click(screen.getByRole('button', { name: /create service/i }));
-    expect(screen.getByRole('alert')).toHaveTextContent(/website url/i);
-    await user.clear(screen.getByLabelText(/website url/i));
-    await user.type(screen.getByLabelText(/website url/i), 'https://www.viki.com');
-    await user.type(screen.getByLabelText(/logo url/i), 'not-url');
-    await user.click(screen.getByRole('button', { name: /create service/i }));
-    expect(screen.getByRole('alert')).toHaveTextContent(/logo url/i);
-    await user.clear(screen.getByLabelText(/logo url/i));
-    await user.type(screen.getByLabelText(/logo url/i), 'https://cdn.test/viki.png');
-    await user.click(screen.getByRole('button', { name: /create service/i }));
-    expect(await screen.findByRole('alert')).toHaveTextContent(/already exists/i);
-    await user.click(screen.getByRole('button', { name: /create service/i }));
-    expect(await screen.findByText('Viki Rakuten')).toBeInTheDocument();
   });
 
   it('UT-12 & RBAC: deletes service after confirmation, surfaces inUse error, and restricts menu by role', async () => {

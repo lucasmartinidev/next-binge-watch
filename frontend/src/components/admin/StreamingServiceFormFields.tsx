@@ -1,5 +1,6 @@
 import { StreamingServiceLogo } from '@/components/streaming/StreamingServiceLogo';
 import { useI18n } from '@/hooks/useI18n';
+import type { TranslationKey } from '@/i18n/en';
 
 type StreamingServiceFormFieldsProps = {
   isEditing: boolean;
@@ -17,6 +18,11 @@ type StreamingServiceFormFieldsProps = {
 const FIELD_CLASS =
   'min-h-[40px] w-full rounded-control border border-ds-border bg-ds-void/80 px-3 text-sm text-ds-text placeholder:text-ds-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent';
 
+function getSubmitLabel(saving: boolean, isEditing: boolean, t: (key: TranslationKey) => string): string {
+  if (saving) return t('adminStreamingSaving');
+  return isEditing ? t('adminStreamingSaveEdit') : t('adminStreamingSaveCreate');
+}
+
 function LogoPreviewSection({ name, logoUrl }: { name: string; logoUrl: string }) {
   const { t } = useI18n();
   const normalizedLogo = logoUrl.trim() ? logoUrl.trim() : null;
@@ -33,7 +39,7 @@ function LogoPreviewSection({ name, logoUrl }: { name: string; logoUrl: string }
 
 function FormActionButtons({ isEditing, saving, onClose }: { isEditing: boolean; saving: boolean; onClose: () => void }) {
   const { t } = useI18n();
-  const submitLabel = saving ? t('adminStreamingSaving') : isEditing ? t('adminStreamingSaveEdit') : t('adminStreamingSaveCreate');
+  const submitLabel = getSubmitLabel(saving, isEditing, t);
   return (
     <div className="flex justify-end gap-2 pt-2">
       <button type="button" onClick={onClose} className="min-h-[40px] rounded-control border border-ds-border px-4 py-1.5 text-sm font-semibold text-ds-muted hover:text-ds-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent">{t('adminCancelButton')}</button>

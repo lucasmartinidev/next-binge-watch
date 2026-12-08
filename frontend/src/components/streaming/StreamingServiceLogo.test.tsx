@@ -24,7 +24,6 @@ describe('StreamingServiceLogo (UT-10)', () => {
     const monogram = screen.getByRole('img', { name: 'Prime Video logo' });
     expect(monogram.tagName).toBe('SPAN');
     expect(monogram).toHaveTextContent('PV');
-
     renderLogo('Netflix', 'https://broken.example.com/logo.png');
     const brokenImg = screen.getByRole('img', { name: 'Netflix logo' });
     fireEvent.error(brokenImg);

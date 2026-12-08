@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { closeDatabase, type DatabaseClient } from './database';
-import { INITIAL_STREAMING_SERVICES } from './streamingServiceSeed';
+import { buildSeedStreamingServicesSql, INITIAL_STREAMING_SERVICES } from './streamingServiceSeed';
 import { getTestDatabaseUrl, openTestDatabase, resetTestDatabase } from './testDatabase';
 
 const runExecFile = promisify(execFile);
@@ -42,6 +42,9 @@ describe('Streaming Services Migration & Constraints (IT-08)', () => {
     );
     expect(res.rows).toHaveLength(6);
     expect(res.rows.map((row) => row.name)).toEqual(EXPECTED_SEED_NAMES);
+    const seedSql = buildSeedStreamingServicesSql();
+    expect(seedSql).toContain('ON CONFLICT DO NOTHING');
+    expect(seedSql).toContain("ARRAY['BR']::text[]");
     for (const row of res.rows) {
       expect(String(row.id)).toMatch(/^[0-9a-f-]{36}$/i);
       expect(row.logo_url).toBeNull();
