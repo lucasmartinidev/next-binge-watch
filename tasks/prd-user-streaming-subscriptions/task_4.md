@@ -29,12 +29,12 @@ Create the frontend data and localization layer for User Streaming Subscriptions
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/subscription.ts` defining `SubscriptionStatus`, `SubscriptionStatusFilter`, `RenewalPeriod`, `SubscriptionServiceSummary`, `UserSubscription`, `SubscriptionSummary`, `SubscriptionsResponse`, `CreateSubscriptionInput`, and `UpdateSubscriptionInput`.
-- [ ] 4.2 Create `frontend/src/services/subscriptionApi.ts` exporting `listSubscriptions`, `createSubscription`, `updateSubscription`, `inactivateSubscription`, and `deleteSubscription` via `apiRequest`.
-- [ ] 4.3 Create `frontend/src/services/subscriptionApi.test.ts` covering `UT-10` (verifying `GET`, `POST`, `PATCH /:id`, `PATCH /:id/inactivate`, `DELETE /:id`, query params, and locale headers).
-- [ ] 4.4 Create `frontend/src/i18n/subscriptionsEn.ts` and `frontend/src/i18n/subscriptionsPtBR.ts` and merge them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.5 Create `frontend/src/hooks/useSubscriptions.ts` loading subscriptions + summary and active streaming services (`listActiveStreamingServices`), managing `statusFilter`, `busyId`, `error`, and `load`, `createItem`, `updateItem`, `inactivateItem`, and `deleteItem` (reloading summary cleanly after mutations).
-- [ ] 4.6 Run `npm test` (targeting `subscriptionApi.test.ts`), `npm run lint`, and `npm run typecheck` from `frontend/`.
+- [x] 4.1 Create `frontend/src/types/subscription.ts` defining `SubscriptionStatus`, `SubscriptionStatusFilter`, `RenewalPeriod`, `SubscriptionServiceSummary`, `UserSubscription`, `SubscriptionSummary`, `SubscriptionsResponse`, `CreateSubscriptionInput`, and `UpdateSubscriptionInput`.
+- [x] 4.2 Create `frontend/src/services/subscriptionApi.ts` exporting `listSubscriptions`, `createSubscription`, `updateSubscription`, `inactivateSubscription`, and `deleteSubscription` via `apiRequest`.
+- [x] 4.3 Create `frontend/src/services/subscriptionApi.test.ts` covering `UT-10` (verifying `GET`, `POST`, `PATCH /:id`, `PATCH /:id/inactivate`, `DELETE /:id`, query params, and locale headers).
+- [x] 4.4 Create `frontend/src/i18n/subscriptionsEn.ts` and `frontend/src/i18n/subscriptionsPtBR.ts` and merge them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.5 Create `frontend/src/hooks/useSubscriptions.ts` loading subscriptions + summary and active streaming services (`listActiveStreamingServices`), managing `statusFilter`, `busyId`, `error`, and `load`, `createItem`, `updateItem`, `inactivateItem`, and `deleteItem` (reloading summary cleanly after mutations).
+- [x] 4.6 Run `npm test` (targeting `subscriptionApi.test.ts`), `npm run lint`, and `npm run typecheck` from `frontend/`.
 
 ## Implementation details
 
@@ -54,7 +54,7 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-10 - `subscriptionApi`: invokes expected `/api/subscriptions*` endpoints with `PATCH` for edit and inactivate
+- [x] UT-10 - `subscriptionApi`: invokes expected `/api/subscriptions*` endpoints with `PATCH` for edit and inactivate
 
 ### Integration tests
 
