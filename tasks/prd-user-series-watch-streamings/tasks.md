@@ -8,4 +8,4 @@
 - [x] 4.0 Create frontend types, API client, bilingual dictionaries, utils, and `useSeriesWatchStreamings` hook
 - [x] 5.0 Build shared streaming components and integrate into `ListMembershipModal` and `SeriesProfileView`
 - [x] 6.0 Add card streaming badges and streaming filters to `WatchlistView` and `ListDetailView`
-- [ ] 7.0 Add Playwright E2E suite and run full-stack verification
+- [x] 7.0 Add Playwright E2E suite and run full-stack verification
