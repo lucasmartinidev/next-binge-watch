@@ -15,6 +15,7 @@ import { LoginView } from './views/LoginView';
 import { NotFoundView } from './views/NotFoundView';
 import { PersonProfileView } from './views/PersonProfileView';
 import { SeriesProfileView } from './views/SeriesProfileView';
+import { SubscriptionsView } from './views/SubscriptionsView';
 import { WatchlistView } from './views/WatchlistView';
 
 export function AppRoutes() {
@@ -30,6 +31,7 @@ export function AppRoutes() {
       <Route path="/watchlist" element={<ProtectedRoute><WatchlistView /></ProtectedRoute>} />
       <Route path="/watchlist/:listId" element={<ProtectedRoute><ListDetailView /></ProtectedRoute>} />
       <Route path="/collaborations" element={<ProtectedRoute><CollaborationsView /></ProtectedRoute>} />
+      <Route path="/subscriptions" element={<ProtectedRoute><SubscriptionsView /></ProtectedRoute>} />
       <Route path="*" element={<NotFoundView />} />
     </Routes>
   );

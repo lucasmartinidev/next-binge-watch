@@ -29,13 +29,13 @@ Implement the authenticated `/subscriptions` dashboard UI—reusing Delivery 1's
 
 ## Subtasks
 
-- [ ] 5.1 Create `frontend/src/components/subscriptions/subscriptionValidation.ts` providing pure form validation, `getLocalTodayDate`, safe `YYYY-MM-DD` display formatting, and `BRL` currency formatting.
-- [ ] 5.2 Create `frontend/src/components/subscriptions/SubscriptionSummaryCard.tsx` and `frontend/src/components/subscriptions/SubscriptionStatusTabs.tsx` (`Active` / `Inactive` / `All` with live counts).
-- [ ] 5.3 Create `frontend/src/components/subscriptions/SubscriptionCard.tsx` (reusing `StreamingServiceLogo`, displaying external service link, catalog-inactive pill if `!service.isActive`, status & renewal badges, start/end dates, formatted price, notes, and Edit/Inactivate/Delete buttons) and `frontend/src/components/subscriptions/SubscriptionList.tsx`.
-- [ ] 5.4 Create `frontend/src/components/subscriptions/SubscriptionFormFields.tsx`, `frontend/src/components/subscriptions/SubscriptionModal.tsx` (create/edit modal with `0 / 500` notes counter and `useEscapeKey`), and `frontend/src/components/subscriptions/InactivateSubscriptionModal.tsx` (mandatory `endDate` defaulting to today, `min = startDate`, `max = today`).
-- [ ] 5.5 Create `frontend/src/views/SubscriptionsView.tsx` composing header CTA, summary card, status tabs, loading/error/empty states, list, create/edit modal, inactivate modal, and `ConfirmDialog`.
-- [ ] 5.6 Register `/subscriptions` wrapped in `ProtectedRoute` in `frontend/src/App.tsx` and add the authenticated **Subscriptions** `NavLink` in `frontend/src/components/layout/Header.tsx`.
-- [ ] 5.7 Create `frontend/src/views/SubscriptionsView.test.tsx` covering `UT-11` and `UT-12`, then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/`.
+- [x] 5.1 Create `frontend/src/components/subscriptions/subscriptionValidation.ts` providing pure form validation, `getLocalTodayDate`, safe `YYYY-MM-DD` display formatting, and `BRL` currency formatting.
+- [x] 5.2 Create `frontend/src/components/subscriptions/SubscriptionSummaryCard.tsx` and `frontend/src/components/subscriptions/SubscriptionStatusTabs.tsx` (`Active` / `Inactive` / `All` with live counts).
+- [x] 5.3 Create `frontend/src/components/subscriptions/SubscriptionCard.tsx` (reusing `StreamingServiceLogo`, displaying external service link, catalog-inactive pill if `!service.isActive`, status & renewal badges, start/end dates, formatted price, notes, and Edit/Inactivate/Delete buttons) and `frontend/src/components/subscriptions/SubscriptionList.tsx`.
+- [x] 5.4 Create `frontend/src/components/subscriptions/SubscriptionFormFields.tsx`, `frontend/src/components/subscriptions/SubscriptionModal.tsx` (create/edit modal with `0 / 500` notes counter and `useEscapeKey`), and `frontend/src/components/subscriptions/InactivateSubscriptionModal.tsx` (mandatory `endDate` defaulting to today, `min = startDate`, `max = today`).
+- [x] 5.5 Create `frontend/src/views/SubscriptionsView.tsx` composing header CTA, summary card, status tabs, loading/error/empty states, list, create/edit modal, inactivate modal, and `ConfirmDialog`.
+- [x] 5.6 Register `/subscriptions` wrapped in `ProtectedRoute` in `frontend/src/App.tsx` and add the authenticated **Subscriptions** `NavLink` in `frontend/src/components/layout/Header.tsx`.
+- [x] 5.7 Create `frontend/src/views/SubscriptionsView.test.tsx` covering `UT-11` and `UT-12`, then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/`.
 
 ## Implementation details
 
@@ -56,8 +56,8 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-11 - `SubscriptionSummaryCard`: formats `BRL` estimated monthly spend and unpriced count in `en` and `pt-BR`
-- [ ] UT-12 - `SubscriptionsView`: renders active/inactive tabs, creates active & historical entries, edits, inactivates, deletes
+- [x] UT-11 - `SubscriptionSummaryCard`: formats `BRL` estimated monthly spend and unpriced count in `en` and `pt-BR`
+- [x] UT-12 - `SubscriptionsView`: renders active/inactive tabs, creates active & historical entries, edits, inactivates, deletes
 
 ### Integration tests
 

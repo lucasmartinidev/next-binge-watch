@@ -48,6 +48,7 @@ export function Header() {
           <NavLink to="/" end className={navLinkClass}>{t('navHome')}</NavLink>
           {isAuthenticated ? <NavLink to="/watchlist" className={navLinkClass}>{t('navWatchlist')}</NavLink> : null}
           {isAuthenticated ? <NavLink to="/collaborations" className={navLinkClass}>{t('navCollaborations')}</NavLink> : null}
+          {isAuthenticated ? <NavLink to="/subscriptions" className={navLinkClass}>{t('navSubscriptions')}</NavLink> : null}
           <AccountMenu />
           <LanguageSwitcher />
         </nav>
