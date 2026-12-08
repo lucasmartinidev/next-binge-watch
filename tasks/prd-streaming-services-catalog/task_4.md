@@ -29,12 +29,12 @@ Create the frontend data layer and localization foundation for the Admin Streami
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/streamingService.ts` defining `StreamingService`, `StreamingServiceStatusFilter`, `AdminListStreamingServicesFilter`, `CreateStreamingServiceInput`, and `UpdateStreamingServiceInput`.
-- [ ] 4.2 Create `frontend/src/services/streamingServiceApi.ts` exporting `listActiveStreamingServices`, `listAdminStreamingServices`, `createStreamingService`, `updateStreamingService`, and `deleteStreamingService` via `apiRequest`.
-- [ ] 4.3 Create `frontend/src/services/streamingServiceApi.test.ts` covering `UT-09` (endpoint paths, HTTP methods, query string serialization for `status`/`q`, and locale headers).
-- [ ] 4.4 Create `frontend/src/i18n/streamingServicesEn.ts` and `frontend/src/i18n/streamingServicesPtBR.ts` and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.5 Create `frontend/src/hooks/useAdminStreamingServices.ts` managing catalog list, search query, status filter, loading/error/busy state, and `load`, `createService`, `updateService`, `toggleActive`, and `deleteService` actions.
-- [ ] 4.6 Run `npm test` (targeting `streamingServiceApi.test.ts`), `npm run lint`, and `npm run typecheck` from `frontend/`.
+- [x] 4.1 Create `frontend/src/types/streamingService.ts` defining `StreamingService`, `StreamingServiceStatusFilter`, `AdminListStreamingServicesFilter`, `CreateStreamingServiceInput`, and `UpdateStreamingServiceInput`.
+- [x] 4.2 Create `frontend/src/services/streamingServiceApi.ts` exporting `listActiveStreamingServices`, `listAdminStreamingServices`, `createStreamingService`, `updateStreamingService`, and `deleteStreamingService` via `apiRequest`.
+- [x] 4.3 Create `frontend/src/services/streamingServiceApi.test.ts` covering `UT-09` (endpoint paths, HTTP methods, query string serialization for `status`/`q`, and locale headers).
+- [x] 4.4 Create `frontend/src/i18n/streamingServicesEn.ts` and `frontend/src/i18n/streamingServicesPtBR.ts` and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.5 Create `frontend/src/hooks/useAdminStreamingServices.ts` managing catalog list, search query, status filter, loading/error/busy state, and `load`, `createService`, `updateService`, `toggleActive`, and `deleteService` actions.
+- [x] 4.6 Run `npm test` (targeting `streamingServiceApi.test.ts`), `npm run lint`, and `npm run typecheck` from `frontend/`.
 
 ## Implementation details
 
@@ -53,7 +53,7 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-09 - `streamingServiceApi`: builds expected URLs, HTTP methods, query params, and locale headers
+- [x] UT-09 - `streamingServiceApi`: builds expected URLs, HTTP methods, query params, and locale headers
 
 ### Integration tests
 

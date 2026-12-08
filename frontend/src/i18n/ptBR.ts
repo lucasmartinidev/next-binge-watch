@@ -2,6 +2,7 @@ import type { TranslationDictionary } from './en';
 import { AUTH_PT_BR_DICTIONARY } from './authPtBR';
 import { COLLABORATIONS_PT_BR_DICTIONARY } from './collaborationsPtBR';
 import { LIST_PT_BR_DICTIONARY } from './listPtBR';
+import { STREAMING_SERVICES_PT_BR_DICTIONARY } from './streamingServicesPtBR';
 
 export const PT_BR_DICTIONARY: TranslationDictionary = {
   appName: 'NEXT BINGE WATCH',
@@ -75,4 +76,5 @@ export const PT_BR_DICTIONARY: TranslationDictionary = {
   ...LIST_PT_BR_DICTIONARY,
   ...AUTH_PT_BR_DICTIONARY,
   ...COLLABORATIONS_PT_BR_DICTIONARY,
+  ...STREAMING_SERVICES_PT_BR_DICTIONARY,
 };

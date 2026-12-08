@@ -1,6 +1,7 @@
 import { AUTH_EN_DICTIONARY } from './authEn';
 import { COLLABORATIONS_EN_DICTIONARY } from './collaborationsEn';
 import { LIST_EN_DICTIONARY } from './listEn';
+import { STREAMING_SERVICES_EN_DICTIONARY } from './streamingServicesEn';
 
 export const EN_DICTIONARY = {
   appName: 'NEXT BINGE WATCH',
@@ -74,6 +75,7 @@ export const EN_DICTIONARY = {
   ...LIST_EN_DICTIONARY,
   ...AUTH_EN_DICTIONARY,
   ...COLLABORATIONS_EN_DICTIONARY,
+  ...STREAMING_SERVICES_EN_DICTIONARY,
 };
 
 export type TranslationDictionary = typeof EN_DICTIONARY;
