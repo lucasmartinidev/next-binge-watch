@@ -1,4 +1,5 @@
 import type { ListBadgeSummary } from './list';
+import type { SeriesStreamingAvailability } from './seriesAvailability';
 import type { SeriesWatchStreaming } from './watchStreaming';
 import type { SeriesTrackingState } from './watchlist';
 
@@ -54,5 +55,6 @@ export type SeriesProfile = {
   tracking: SeriesTrackingState;
   lists?: ListBadgeSummary[];
   watchStreamings?: SeriesWatchStreaming[];
+  streamingAvailability?: SeriesStreamingAvailability[];
   partialData: boolean;
 };

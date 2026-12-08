@@ -2,6 +2,7 @@ import type { TranslationDictionary } from './en';
 import { AUTH_PT_BR_DICTIONARY } from './authPtBR';
 import { COLLABORATIONS_PT_BR_DICTIONARY } from './collaborationsPtBR';
 import { LIST_PT_BR_DICTIONARY } from './listPtBR';
+import { SERIES_AVAILABILITY_PT_BR_DICTIONARY } from './seriesAvailabilityPtBR';
 import { STREAMING_SERVICES_PT_BR_DICTIONARY } from './streamingServicesPtBR';
 import { SUBSCRIPTIONS_PT_BR_DICTIONARY } from './subscriptionsPtBR';
 import { WATCH_STREAMINGS_PT_BR_DICTIONARY } from './watchStreamingsPtBR';
@@ -81,4 +82,5 @@ export const PT_BR_DICTIONARY: TranslationDictionary = {
   ...STREAMING_SERVICES_PT_BR_DICTIONARY,
   ...SUBSCRIPTIONS_PT_BR_DICTIONARY,
   ...WATCH_STREAMINGS_PT_BR_DICTIONARY,
+  ...SERIES_AVAILABILITY_PT_BR_DICTIONARY,
 };

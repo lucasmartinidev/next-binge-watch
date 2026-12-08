@@ -28,12 +28,12 @@ Create the frontend data, localization, partitioning/validation, and hook layer 
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/seriesAvailability.ts` and extend `frontend/src/types/series.ts` adding `streamingAvailability: SeriesStreamingAvailability[]` to `SeriesProfile`.
-- [ ] 4.2 Create `frontend/src/services/seriesAvailabilityApi.ts` and `seriesAvailabilityApi.test.ts` covering `UT-05`.
-- [ ] 4.3 Create `frontend/src/i18n/seriesAvailabilityEn.ts` and `frontend/src/i18n/seriesAvailabilityPtBR.ts` and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.4 Create `frontend/src/components/series/seriesAvailabilityUtils.ts` and `seriesAvailabilityUtils.test.ts` covering `UT-06` (`current`/`upcoming`/`past` partitioning, future `"Leaving on"` highlight check, `availableTo >= availableFrom` validation allowing future dates).
-- [ ] 4.5 Create `frontend/src/hooks/useSeriesAvailability.ts` initializing from `SeriesProfile.streamingAvailability`, lazy-loading active catalog options (`listActiveStreamingServices`) for the Add/Edit modal, and exposing `createEntry`, `updateEntry`, and `deleteEntry`.
-- [ ] 4.6 Run `npm test` (targeting `seriesAvailabilityApi.test.ts` and `seriesAvailabilityUtils.test.ts`), `npm run lint`, and `npm run typecheck` from `frontend/`.
+- [x] 4.1 Create `frontend/src/types/seriesAvailability.ts` and extend `frontend/src/types/series.ts` adding `streamingAvailability: SeriesStreamingAvailability[]` to `SeriesProfile`.
+- [x] 4.2 Create `frontend/src/services/seriesAvailabilityApi.ts` and `seriesAvailabilityApi.test.ts` covering `UT-05`.
+- [x] 4.3 Create `frontend/src/i18n/seriesAvailabilityEn.ts` and `frontend/src/i18n/seriesAvailabilityPtBR.ts` and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.4 Create `frontend/src/components/series/seriesAvailabilityUtils.ts` and `seriesAvailabilityUtils.test.ts` covering `UT-06` (`current`/`upcoming`/`past` partitioning, future `"Leaving on"` highlight check, `availableTo >= availableFrom` validation allowing future dates).
+- [x] 4.5 Create `frontend/src/hooks/useSeriesAvailability.ts` initializing from `SeriesProfile.streamingAvailability`, lazy-loading active catalog options (`listActiveStreamingServices`) for the Add/Edit modal, and exposing `createEntry`, `updateEntry`, and `deleteEntry`.
+- [x] 4.6 Run `npm test` (targeting `seriesAvailabilityApi.test.ts` and `seriesAvailabilityUtils.test.ts`), `npm run lint`, and `npm run typecheck` from `frontend/`.
 
 ## Implementation details
 
@@ -51,8 +51,8 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-05 - `seriesAvailabilityApi`: sends expected endpoints, HTTP methods, query params, and locale headers
-- [ ] UT-06 - `seriesAvailabilityUtils`: partitions `current`/`upcoming`/`past`, flags future `"Leaving on"`, validates dates
+- [x] UT-05 - `seriesAvailabilityApi`: sends expected endpoints, HTTP methods, query params, and locale headers
+- [x] UT-06 - `seriesAvailabilityUtils`: partitions `current`/`upcoming`/`past`, flags future `"Leaving on"`, validates dates
 
 ### Integration tests
 
