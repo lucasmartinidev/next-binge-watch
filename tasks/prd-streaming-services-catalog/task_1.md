@@ -30,11 +30,11 @@ No implementation skills in `.agents/skills/` apply to this backend/database-onl
 
 ## Subtasks
 
-- [ ] 1.1 Create `backend/src/data/streamingServiceSeed.ts` defining the 6 seeded Brazilian streaming services and an idempotent `seedStreamingServices(db)` helper (`INSERT ... ON CONFLICT DO NOTHING`).
-- [ ] 1.2 Create reversible migration `backend/migrations/1764500000000_streaming-services-catalog.ts` defining `streaming_services`, check constraints, `idx_streaming_services_name_lower`, `idx_streaming_services_active_name`, and running the initial seed in `up` (dropping the table cleanly in `down`).
-- [ ] 1.3 Update `backend/src/data/testDatabase.ts` to include `streaming_services` in `TRUNCATE TABLE ... CASCADE` and invoke `seedStreamingServices(db)` inside `resetTestDatabase`.
-- [ ] 1.4 Add migration/schema constraint integration test (`IT-08`) verifying table constraints (case-insensitive unique name, non-empty `countries`), initial 6-row seed, and clean migration `up`/`down` reversibility against `TEST_DATABASE_URL`.
-- [ ] 1.5 Run `npm run migrate:test:up`, `npm test` (targeting the new test), and `npm run build` from `backend/` to verify schema and compilation.
+- [x] 1.1 Create `backend/src/data/streamingServiceSeed.ts` defining the 6 seeded Brazilian streaming services and an idempotent `seedStreamingServices(db)` helper (`INSERT ... ON CONFLICT DO NOTHING`).
+- [x] 1.2 Create reversible migration `backend/migrations/1764500000000_streaming-services-catalog.ts` defining `streaming_services`, check constraints, `idx_streaming_services_name_lower`, `idx_streaming_services_active_name`, and running the initial seed in `up` (dropping the table cleanly in `down`).
+- [x] 1.3 Update `backend/src/data/testDatabase.ts` to include `streaming_services` in `TRUNCATE TABLE ... CASCADE` and invoke `seedStreamingServices(db)` inside `resetTestDatabase`.
+- [x] 1.4 Add migration/schema constraint integration test (`IT-08`) verifying table constraints (case-insensitive unique name, non-empty `countries`), initial 6-row seed, and clean migration `up`/`down` reversibility against `TEST_DATABASE_URL`.
+- [x] 1.5 Run `npm run migrate:test:up`, `npm test` (targeting the new test), and `npm run build` from `backend/` to verify schema and compilation.
 
 ## Implementation details
 
@@ -53,7 +53,7 @@ Not applicable to Task 1.0 (covered in Tasks 2.0 and 3.0).
 
 ### Integration tests
 
-- [ ] IT-08 - Migration `up` / `down` reversibility and PostgreSQL schema constraints
+- [x] IT-08 - Migration `up` / `down` reversibility and PostgreSQL schema constraints
 
 ### E2E tests
 
