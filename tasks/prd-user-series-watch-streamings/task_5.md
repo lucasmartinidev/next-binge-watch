@@ -29,11 +29,11 @@ Implement reusable subscription-aware streaming form/display components (`Stream
 
 ## Subtasks
 
-- [ ] 5.1 Create `frontend/src/components/streaming/StreamingServiceSelect.tsx` (semantic `<optgroup>` placing `"My Active Subscriptions"` ahead of `"Other Services"`), `WatchStreamingDateFields.tsx` (dynamic status-driven date inputs and helper hints), and `WatchStreamingBadges.tsx` + `WatchStreamingBadges.test.tsx` covering `UT-09`.
-- [ ] 5.2 Create `frontend/src/components/lists/ListMembershipStreamingSection.tsx` and integrate it into `frontend/src/components/lists/ListMembershipModal.tsx` (keeping `ListMembershipModal.tsx <= 100` lines and preserving person-list modal behavior untouched), plus tests covering `UT-10`.
-- [ ] 5.3 Create `frontend/src/components/series/SeriesWatchStreamingRow.tsx`, `SeriesWatchStreamingModal.tsx`, and `SeriesWatchStreamingsSection.tsx`, mount it in `frontend/src/views/SeriesProfileView.tsx` (for authenticated users with tracked series), and update `SeriesProfileView` list-save handler to forward optional `watchStreaming`.
-- [ ] 5.4 Create `frontend/src/components/series/SeriesWatchStreamingsSection.test.tsx` covering `UT-11` (multiple entries, dynamic status date validation, edit, delete confirmation, subscribed badge, admin-deactivated service display, and `en`/`pt-BR` copy).
-- [ ] 5.5 Run `npm test` (targeting the new/updated component tests), `npm run lint`, and `npm run typecheck` from `frontend/`.
+- [x] 5.1 Create `frontend/src/components/streaming/StreamingServiceSelect.tsx` (semantic `<optgroup>` placing `"My Active Subscriptions"` ahead of `"Other Services"`), `WatchStreamingDateFields.tsx` (dynamic status-driven date inputs and helper hints), and `WatchStreamingBadges.tsx` + `WatchStreamingBadges.test.tsx` covering `UT-09`.
+- [x] 5.2 Create `frontend/src/components/lists/ListMembershipStreamingSection.tsx` and integrate it into `frontend/src/components/lists/ListMembershipModal.tsx` (keeping `ListMembershipModal.tsx <= 100` lines and preserving person-list modal behavior untouched), plus tests covering `UT-10`.
+- [x] 5.3 Create `frontend/src/components/series/SeriesWatchStreamingRow.tsx`, `SeriesWatchStreamingModal.tsx`, and `SeriesWatchStreamingsSection.tsx`, mount it in `frontend/src/views/SeriesProfileView.tsx` (for authenticated users with tracked series), and update `SeriesProfileView` list-save handler to forward optional `watchStreaming`.
+- [x] 5.4 Create `frontend/src/components/series/SeriesWatchStreamingsSection.test.tsx` covering `UT-11` (multiple entries, dynamic status date validation, edit, delete confirmation, subscribed badge, admin-deactivated service display, and `en`/`pt-BR` copy).
+- [x] 5.5 Run `npm test` (targeting the new/updated component tests), `npm run lint`, and `npm run typecheck` from `frontend/`.
 
 ## Implementation details
 
@@ -53,9 +53,9 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-09 - `WatchStreamingBadges`: displays up to 2 streaming chips with subscribed badge and `+N` overflow
-- [ ] UT-10 - `ListMembershipModal`: saves without streaming, saves atomically with optional streaming, validates dates
-- [ ] UT-11 - `SeriesWatchStreamingsSection`: adds, edits, and deletes multiple entries with dynamic status date fields
+- [x] UT-09 - `WatchStreamingBadges`: displays up to 2 streaming chips with subscribed badge and `+N` overflow
+- [x] UT-10 - `ListMembershipModal`: saves without streaming, saves atomically with optional streaming, validates dates
+- [x] UT-11 - `SeriesWatchStreamingsSection`: adds, edits, and deletes multiple entries with dynamic status date fields
 
 ### Integration tests
 

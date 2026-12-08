@@ -20,9 +20,10 @@ type UseSeriesWatchStreamingsOptions = {
   seriesId: number;
   enabled: boolean;
   inWatchlist: boolean;
+  syncVersion?: number;
 };
 
-function useWatchStreamingQuery({ seriesId, enabled, inWatchlist }: UseSeriesWatchStreamingsOptions) {
+function useWatchStreamingQuery({ seriesId, enabled, inWatchlist, syncVersion = 0 }: UseSeriesWatchStreamingsOptions) {
   const { locale, t } = useI18n();
   const [entries, setEntries] = useState<SeriesWatchStreaming[]>([]);
   const [services, setServices] = useState<StreamingService[]>([]);
@@ -53,7 +54,7 @@ function useWatchStreamingQuery({ seriesId, enabled, inWatchlist }: UseSeriesWat
     const controller = new AbortController();
     void fetchAll(controller.signal);
     return () => controller.abort();
-  }, [fetchAll]);
+  }, [fetchAll, syncVersion]);
   return { entries, services, activeServiceIds, loading, error, setError, refresh: () => fetchAll(undefined, true) };
 }
 
