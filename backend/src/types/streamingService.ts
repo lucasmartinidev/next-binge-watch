@@ -54,3 +54,41 @@ export type StreamingServicesResponse = {
 export type StreamingServiceResponse = {
   service: StreamingService;
 };
+
+export type StreamingServiceStore = {
+  listActive(): Promise<StreamingService[]>;
+  listAdmin(filter: AdminListStreamingServicesFilter): Promise<StreamingService[]>;
+  findById(id: string): Promise<StreamingService | null>;
+  findByLowerName(lowerName: string): Promise<StreamingService | null>;
+  create(input: CreateStoredStreamingServiceInput): Promise<StreamingService>;
+  update(id: string, patch: UpdateStoredStreamingServicePatch): Promise<StreamingService | null>;
+  deleteById(id: string): Promise<boolean>;
+};
+
+export type CreateStreamingServiceCommand = {
+  actorUserId: string;
+  name: unknown;
+  websiteUrl: unknown;
+  logoUrl?: unknown;
+  countries?: unknown;
+};
+
+export type UpdateStreamingServiceCommand = {
+  actorUserId: string;
+  serviceId: unknown;
+  name?: unknown;
+  websiteUrl?: unknown;
+  logoUrl?: unknown;
+  countries?: unknown;
+  isActive?: unknown;
+};
+
+export type DeleteStreamingServiceCommand = {
+  actorUserId: string;
+  serviceId: unknown;
+};
+
+export type AdminListStreamingServicesQuery = {
+  status?: unknown;
+  query?: string;
+};
