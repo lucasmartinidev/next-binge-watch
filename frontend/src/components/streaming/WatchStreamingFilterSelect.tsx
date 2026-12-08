@@ -1,7 +1,6 @@
-import { useEffect, useId, useState } from 'react';
+import { useId } from 'react';
+import { useActiveStreamingServices } from '@/hooks/useActiveStreamingServices';
 import { useI18n } from '@/hooks/useI18n';
-import { listActiveStreamingServices } from '@/services/streamingServiceApi';
-import type { StreamingService } from '@/types/streamingService';
 import type { WatchStreamingFilter } from '@/types/watchStreaming';
 import type { WatchlistItem } from '@/types/watchlist';
 import { collectFilterServiceOptions } from './watchStreamingUtils';
@@ -13,16 +12,9 @@ type WatchStreamingFilterSelectProps = {
 };
 
 export function WatchStreamingFilterSelect({ value, items, onChange }: WatchStreamingFilterSelectProps) {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const selectId = useId();
-  const [catalogServices, setCatalogServices] = useState<StreamingService[]>([]);
-  useEffect(() => {
-    let active = true;
-    listActiveStreamingServices(locale)
-      .then((rows) => { if (active) setCatalogServices(rows); })
-      .catch(() => {});
-    return () => { active = false; };
-  }, [locale]);
+  const catalogServices = useActiveStreamingServices();
   const serviceOptions = collectFilterServiceOptions(items, catalogServices);
   return (
     <div className="flex flex-wrap items-center gap-2">

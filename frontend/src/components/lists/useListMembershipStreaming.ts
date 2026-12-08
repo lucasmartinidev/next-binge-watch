@@ -26,6 +26,11 @@ function makeEmptyDraft(watchStatus: WatchStatus): WatchStreamingFormDraft {
   return { streamingServiceId: '', watchStatus, startedAt: '', finishedAt: '' };
 }
 
+function applyDraftPatch(prev: WatchStreamingFormDraft, patch: Partial<WatchStreamingFormDraft>): WatchStreamingFormDraft {
+  const watchStatus = patch.watchStatus ?? prev.watchStatus;
+  return { ...prev, ...patch, watchStatus, finishedAt: watchStatus === 'watched' ? (patch.finishedAt ?? prev.finishedAt) : '' };
+}
+
 function useCatalogOnExpand(active: boolean, locale: Locale) {
   const [services, setServices] = useState<StreamingService[]>([]);
   const [activeServiceIds, setActiveServiceIds] = useState<string[]>([]);
@@ -63,10 +68,7 @@ export function useListMembershipStreaming(options: UseListMembershipStreamingOp
   };
   const updateDraft = (patch: Partial<WatchStreamingFormDraft>) => {
     setErrorKey(null);
-    setDraft((prev) => {
-      const watchStatus = patch.watchStatus ?? prev.watchStatus;
-      return { ...prev, ...patch, watchStatus, finishedAt: watchStatus === 'watched' ? (patch.finishedAt ?? prev.finishedAt) : '' };
-    });
+    setDraft((prev) => applyDraftPatch(prev, patch));
   };
   const resolveSaveStreaming = (): { valid: boolean; watchStreaming?: CreateWatchStreamingInput } => {
     if (!expanded) return { valid: true };

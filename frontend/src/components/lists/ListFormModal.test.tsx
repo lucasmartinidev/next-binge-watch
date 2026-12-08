@@ -15,7 +15,7 @@ function renderModal(props: ListFormModalProps) {
   };
   return render(
     <I18nContext.Provider value={value}>
-      <ListFormModal {...props} />
+      <ListFormModal isOpen={props.isOpen} mode={props.mode} initialList={props.initialList} onClose={props.onClose} onSubmit={props.onSubmit} />
     </I18nContext.Provider>,
   );
 }

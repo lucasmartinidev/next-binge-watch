@@ -9,6 +9,7 @@ import {
   listSeriesWatchStreamings,
   updateSeriesWatchStreaming,
 } from '@/services/watchStreamingApi';
+import type { Locale } from '@/types/locale';
 import type { StreamingService } from '@/types/streamingService';
 import type {
   CreateWatchStreamingInput,
@@ -23,6 +24,18 @@ type UseSeriesWatchStreamingsOptions = {
   syncVersion?: number;
 };
 
+async function fetchWatchStreamingBundle(
+  params: { seriesId: number; inWatchlist: boolean; locale: Locale },
+  signal?: AbortSignal,
+) {
+  const [services, subs, entries] = await Promise.all([
+    listActiveStreamingServices(params.locale),
+    listSubscriptions('active', params.locale, signal),
+    params.inWatchlist ? listSeriesWatchStreamings(params.seriesId, params.locale, signal) : Promise.resolve([]),
+  ]);
+  return { services, activeServiceIds: subs.summary.activeServiceIds, entries };
+}
+
 function useWatchStreamingQuery({ seriesId, enabled, inWatchlist, syncVersion = 0 }: UseSeriesWatchStreamingsOptions) {
   const { locale, t } = useI18n();
   const [entries, setEntries] = useState<SeriesWatchStreaming[]>([]);
@@ -35,26 +48,18 @@ function useWatchStreamingQuery({ seriesId, enabled, inWatchlist, syncVersion = 
     if (!silent) setLoading(true);
     setError(null);
     try {
-      const [catalog, subs, rows] = await Promise.all([
-        listActiveStreamingServices(locale),
-        listSubscriptions('active', locale, signal),
-        inWatchlist ? listSeriesWatchStreamings(seriesId, locale, signal) : Promise.resolve([]),
-      ]);
+      const bundle = await fetchWatchStreamingBundle({ seriesId, inWatchlist, locale }, signal);
       if (signal?.aborted) return;
-      setServices(catalog);
-      setActiveServiceIds(subs.summary.activeServiceIds);
-      setEntries(rows);
+      setServices(bundle.services);
+      setActiveServiceIds(bundle.activeServiceIds);
+      setEntries(bundle.entries);
     } catch (err: unknown) {
       if (!isAbortError(err)) setError(toErrorMessage(err, t('genericError')));
     } finally {
       if (!signal?.aborted) setLoading(false);
     }
   }, [enabled, inWatchlist, locale, seriesId, t]);
-  useEffect(() => {
-    const controller = new AbortController();
-    void fetchAll(controller.signal);
-    return () => controller.abort();
-  }, [fetchAll, syncVersion]);
+  useEffect(() => { const c = new AbortController(); void fetchAll(c.signal); return () => c.abort(); }, [fetchAll, syncVersion]);
   return { entries, services, activeServiceIds, loading, error, setError, refresh: () => fetchAll(undefined, true) };
 }
 

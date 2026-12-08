@@ -34,9 +34,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">81.08% </span>
+                <span class="strong">77.5% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>30/37</span>
+                <span class='fraction'>31/40</span>
             </div>
         
             
@@ -48,16 +48,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">72.22% </span>
+                <span class="strong">68.42% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>13/18</span>
+                <span class='fraction'>13/19</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>19/19</span>
+                <span class='fraction'>20/20</span>
             </div>
         
             
@@ -72,7 +72,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line medium'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -123,7 +123,10 @@
 <a name='L47'></a><a href='#L47'>47</a>
 <a name='L48'></a><a href='#L48'>48</a>
 <a name='L49'></a><a href='#L49'>49</a>
-<a name='L50'></a><a href='#L50'>50</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -145,6 +148,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">31x</span>
 <span class="cline-any cline-yes">31x</span>
 <span class="cline-any cline-yes">31x</span>
 <span class="cline-any cline-yes">31x</span>
@@ -166,6 +171,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">29x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -183,6 +189,7 @@ import { CastGrid } from '@/components/series/CastGrid';
 import { CrewGrid } from '@/components/series/CrewGrid';
 import { SeasonEpisodeList } from '@/components/series/SeasonEpisodeList';
 import { SeriesHeader } from '@/components/series/SeriesHeader';
+import { SeriesWatchStreamingsSection } from '@/components/series/SeriesWatchStreamingsSection';
 import { buildCollaborationsHandoffTarget, countDistinctSeriesPeople } from '@/hooks/collaborationNavigation';
 import { useCollaborationSelection } from '@/hooks/useCollaborationSelection';
 import { usePageGenreTheme } from '@/hooks/useGenreTheme';
@@ -201,17 +208,19 @@ export function SeriesProfileView() {
   const { profile, loading, error, retry, setWatchStatus, remove, toggleEpisode, toggleSeason } = useSeriesProfile(Number(id));
   const [manageOpen, setManageOpen] = useState(false);
   const [untrackOpen, setUntrackOpen] = useState(false);
+  const [streamingSyncVersion, setStreamingSyncVersion] = useState(0);
   const { lists } = useLists({ enabled: Boolean(profile) &amp;&amp; isAuthenticated });
   const selection = useCollaborationSelection(profile ? countDistinctSeriesPeople(profile.cast, profile.crew) : 0, id ?? <span class="branch-1 cbranch-no" title="branch not covered" >'')</span>;
   usePageGenreTheme(resolveGenreTheme(profile?.genres ?? []));
   if (loading) return &lt;LoadingState /&gt;;
   <span class="missing-if-branch" title="if path not taken" >I</span>if (error || !profile) <span class="cstat-no" title="statement not covered" >return &lt;ErrorState message={error ?? t('genericError')} onRetry={retry} /&gt;;</span>
-  const handleSaveLists = <span class="fstat-no" title="function not covered" >async (p</span>ayload: ListMembershipSavePayload) =&gt; { <span class="cstat-no" title="statement not covered" >await updateSeriesLists(profile.id, payload, locale); <span class="cstat-no" title="statement not covered" >r</span>etry(); }</span>;
+  const handleSaveLists = <span class="fstat-no" title="function not covered" >async (p</span>ayload: ListMembershipSavePayload) =&gt; { <span class="cstat-no" title="statement not covered" >await updateSeriesLists(profile.id, payload, locale); <span class="cstat-no" title="statement not covered" >s</span>etStreamingSyncVersion(<span class="fstat-no" title="function not covered" >(v</span>) =&gt; <span class="cstat-no" title="statement not covered" >v + 1)</span>; <span class="cstat-no" title="statement not covered" >r</span>etry(); }</span>;
   const handleExplore = () =&gt; { const target = buildCollaborationsHandoffTarget(selection.selectedPeople); navigate(target.url, { state: target.state }); };
   return (
     &lt;div className="space-y-8"&gt;
       {profile.partialData ? &lt;p role="status" className="rounded-control border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-200 backdrop-blur-md"&gt;{t('seriesPartialWarning')}&lt;/p&gt; : <span class="branch-1 cbranch-no" title="branch not covered" >null}</span>
       &lt;SeriesHeader series={profile} onSelectStatus={(s) =&gt; requireSignIn(() =&gt; void setWatchStatus(s))} onRemove={() =&gt; requireSignIn(() =&gt; (profile.lists?.some((l) =&gt; !l.isSystem) ? setUntrackOpen(true) : void remove()))} onManageLists={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >r</span>equireSignIn(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etManageOpen(true))</span>} /</span>&gt;
+      &lt;SeriesWatchStreamingsSection seriesId={profile.id} isAuthenticated={isAuthenticated} inWatchlist={profile.tracking.inWatchlist} syncVersion={streamingSyncVersion} /&gt;
       {isAuthenticated ? &lt;CollaborationSelectionBar selection={selection} onExplore={handleExplore} /&gt; : null}
       &lt;CastGrid cast={profile.cast} selection={isAuthenticated ? selection : undefined} /&gt;
       &lt;CrewGrid crew={profile.crew} selection={isAuthenticated ? selection : undefined} /&gt;
@@ -228,7 +237,7 @@ export function SeriesProfileView() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-08T03:14:21.348Z
+                at 2026-12-08T13:49:25.809Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

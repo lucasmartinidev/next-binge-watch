@@ -28,34 +28,33 @@ function makeSeries(seriesId: number, name: string, entries: SeriesWatchStreamin
   };
 }
 
+function renderListDetail(path: string) {
+  return render(
+    <I18nProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes><Route path="/watchlist/:listId" element={<ListDetailView />} /></Routes>
+      </MemoryRouter>
+    </I18nProvider>,
+  );
+}
+
 describe('ListDetailView streaming filter & card badges (UT-12)', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it('filters series lists by streaming mode including historical inactive service and hides filter on person lists', async () => {
+  it('filters series lists across all streaming modes including historical inactive services', async () => {
     const user = userEvent.setup();
     vi.spyOn(streamingServiceApi, 'listActiveStreamingServices').mockResolvedValue([SVC_NETFLIX]);
-    vi.spyOn(listService, 'getListDetail')
-      .mockResolvedValueOnce({
-        list: { id: 'c-series', isSystem: false, systemKey: null, entityType: 'series', name: 'Favorites', description: null, icon: 'star', color: 'amber', tags: [], itemCount: 3, updatedAt: '' },
-        items: [
-          makeSeries(1, 'Subscribed Show', [makeEntry('e1', SVC_NETFLIX, true)]),
-          makeSeries(2, 'Archived Show', [makeEntry('e2', SVC_OLD, false)]),
-          makeSeries(3, 'Plain Show', []),
-        ],
-      })
-      .mockResolvedValueOnce({
-        list: { id: 'c-person', isSystem: false, systemKey: null, entityType: 'person', name: 'Actors', description: null, icon: 'users', color: 'pink', tags: [], itemCount: 0, updatedAt: '' },
-        items: [],
-      });
-    const seriesRender = render(
-      <I18nProvider>
-        <MemoryRouter initialEntries={['/watchlist/c-series']}>
-          <Routes><Route path="/watchlist/:listId" element={<ListDetailView />} /></Routes>
-        </MemoryRouter>
-      </I18nProvider>,
-    );
+    vi.spyOn(listService, 'getListDetail').mockResolvedValue({
+      list: { id: 'c-series', isSystem: false, systemKey: null, entityType: 'series', name: 'Favorites', description: null, icon: 'star', color: 'amber', tags: [], itemCount: 3, updatedAt: '' },
+      items: [
+        makeSeries(1, 'Subscribed Show', [makeEntry('e1', SVC_NETFLIX, true)]),
+        makeSeries(2, 'Archived Show', [makeEntry('e2', SVC_OLD, false)]),
+        makeSeries(3, 'Plain Show', []),
+      ],
+    });
+    renderListDetail('/watchlist/c-series');
     expect(await screen.findByText('Subscribed Show')).toBeInTheDocument();
     const filter = screen.getByLabelText('Streaming');
     await waitFor(() => expect(screen.getByRole('option', { name: 'OldTV (Catalog inactive)' })).toBeInTheDocument());
@@ -67,15 +66,15 @@ describe('ListDetailView streaming filter & card badges (UT-12)', () => {
     expect(screen.queryByText('Plain Show')).not.toBeInTheDocument();
     await user.selectOptions(filter, 'unlinked');
     expect(screen.getByText('Plain Show')).toBeInTheDocument();
-    seriesRender.unmount();
+  });
 
-    render(
-      <I18nProvider>
-        <MemoryRouter initialEntries={['/watchlist/c-person']}>
-          <Routes><Route path="/watchlist/:listId" element={<ListDetailView />} /></Routes>
-        </MemoryRouter>
-      </I18nProvider>,
-    );
+  it('hides the streaming filter on person lists', async () => {
+    vi.spyOn(streamingServiceApi, 'listActiveStreamingServices').mockResolvedValue([SVC_NETFLIX]);
+    vi.spyOn(listService, 'getListDetail').mockResolvedValue({
+      list: { id: 'c-person', isSystem: false, systemKey: null, entityType: 'person', name: 'Actors', description: null, icon: 'users', color: 'pink', tags: [], itemCount: 0, updatedAt: '' },
+      items: [],
+    });
+    renderListDetail('/watchlist/c-person');
     expect(await screen.findByRole('heading', { name: 'Actors' })).toBeInTheDocument();
     expect(screen.queryByLabelText('Streaming')).not.toBeInTheDocument();
   });
