@@ -15,7 +15,7 @@ const EXPECTED_SEED_NAMES = INITIAL_STREAMING_SERVICES.map((item) => item.name);
 async function runTestMigration(direction: 'up' | 'down', count?: number): Promise<void> {
   const args = ['-r', PRELOAD_ENV, MIGRATE_BIN, direction, '-m', 'migrations', '-d', 'TEST_DATABASE_URL'];
   if (count !== undefined) {
-    args.push('-c', String(count));
+    args.push(String(count));
   }
   await runExecFile(process.execPath, args, {
     cwd: BACKEND_ROOT,
@@ -73,7 +73,8 @@ describe('Streaming Services Migration & Constraints (IT-08)', () => {
   });
 
   it('rolls back cleanly with down and re-applies seeded catalog with up', async () => {
-    await runTestMigration('down', 1);
+    const appliedRes = await db.query("SELECT COUNT(*)::int AS total FROM pgmigrations WHERE name >= '1764500000000'");
+    await runTestMigration('down', Number(appliedRes.rows[0].total));
     try {
       const dropped = await db.query("SELECT to_regclass('public.streaming_services') AS table_name");
       expect(dropped.rows[0].table_name).toBeNull();

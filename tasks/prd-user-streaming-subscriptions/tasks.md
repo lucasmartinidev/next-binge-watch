@@ -2,7 +2,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Create PostgreSQL migration, `APP_TIMEZONE` configuration, and reusable `calendarDate` helper
+- [x] 1.0 Create PostgreSQL migration, `APP_TIMEZONE` configuration, and reusable `calendarDate` helper
 - [ ] 2.0 Define backend types, bilingual i18n error messages, input validation, and summary calculation
 - [ ] 3.0 Implement backend repository, `SubscriptionService`, HTTP routes, and PostgreSQL integration tests
 - [ ] 4.0 Create frontend types, `subscriptionApi` client, bilingual dictionaries, and `useSubscriptions` hook

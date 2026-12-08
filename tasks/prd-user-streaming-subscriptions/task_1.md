@@ -30,11 +30,11 @@ No implementation skills in `.agents/skills/` apply to this backend/database-onl
 
 ## Subtasks
 
-- [ ] 1.1 Create reversible migration `backend/migrations/1764600000000_user-streaming-subscriptions.ts` defining `user_streaming_subscriptions`, check constraints (`chk_user_subscriptions_status_end_date`, `chk_user_subscriptions_date_order`), partial unique index `idx_user_subscriptions_active_unique`, listing index, and service FK index (dropping cleanly in `down`).
-- [ ] 1.2 Update `backend/src/data/testDatabase.ts` to include `user_streaming_subscriptions` in `TRUNCATE TABLE ... CASCADE` inside `resetTestDatabase`.
-- [ ] 1.3 Document `APP_TIMEZONE=America/Sao_Paulo` in `backend/.env.example` and create `backend/src/config/timezoneConfig.ts` returning the configured or default timezone.
-- [ ] 1.4 Create `backend/src/services/calendarDate.ts` exporting `parseCalendarDate` and `getTodayCalendarDate(now?, timeZone?)` plus unit tests in `backend/src/services/calendarDate.test.ts` covering `UT-01` (invalid calendar dates, timestamps, and 22:30 BRT vs. next-day UTC boundary).
-- [ ] 1.5 Add migration/constraint integration test (`IT-08`) verifying check constraints, partial active uniqueness, and `up`/`down` reversibility against `TEST_DATABASE_URL`, then run `npm run migrate:test:up`, `npm test` (targeting the new tests), and `npm run build` from `backend/`.
+- [x] 1.1 Create reversible migration `backend/migrations/1764600000000_user-streaming-subscriptions.ts` defining `user_streaming_subscriptions`, check constraints (`chk_user_subscriptions_status_end_date`, `chk_user_subscriptions_date_order`), partial unique index `idx_user_subscriptions_active_unique`, listing index, and service FK index (dropping cleanly in `down`).
+- [x] 1.2 Update `backend/src/data/testDatabase.ts` to include `user_streaming_subscriptions` in `TRUNCATE TABLE ... CASCADE` inside `resetTestDatabase`.
+- [x] 1.3 Document `APP_TIMEZONE=America/Sao_Paulo` in `backend/.env.example` and create `backend/src/config/timezoneConfig.ts` returning the configured or default timezone.
+- [x] 1.4 Create `backend/src/services/calendarDate.ts` exporting `parseCalendarDate` and `getTodayCalendarDate(now?, timeZone?)` plus unit tests in `backend/src/services/calendarDate.test.ts` covering `UT-01` (invalid calendar dates, timestamps, and 22:30 BRT vs. next-day UTC boundary).
+- [x] 1.5 Add migration/constraint integration test (`IT-08`) verifying check constraints, partial active uniqueness, and `up`/`down` reversibility against `TEST_DATABASE_URL`, then run `npm run migrate:test:up`, `npm test` (targeting the new tests), and `npm run build` from `backend/`.
 
 ## Implementation details
 
@@ -51,11 +51,11 @@ See `techspec.md` sections **System architecture > Component overview (Backend)*
 
 ### Unit tests
 
-- [ ] UT-01 - `calendarDate`: validates real `YYYY-MM-DD` dates and computes today in configured `APP_TIMEZONE`
+- [x] UT-01 - `calendarDate`: validates real `YYYY-MM-DD` dates and computes today in configured `APP_TIMEZONE`
 
 ### Integration tests
 
-- [ ] IT-08 - Migration `up` / `down` reversibility and PostgreSQL check/unique constraints
+- [x] IT-08 - Migration `up` / `down` reversibility and PostgreSQL check/unique constraints
 
 ### E2E tests
 
