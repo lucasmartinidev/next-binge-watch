@@ -28,9 +28,9 @@ No implementation skills in `.agents/skills/` apply to Playwright E2E specs (`.a
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/series-streaming-availability.spec.ts` implementing `E2E-01` (public visitor reads sorted `Current`, `Upcoming`, and collapsible `Past` availability with sign-in prompt and zero mutation controls), `E2E-02` (authenticated user adds Netflix with future removal date + KOCOWA, duplicate open-ended entry blocked, `"Subscribed"` badge clearly distinct from Delivery 3 `"My Streaming Watch Log"`), `E2E-03` (creator edits/deletes own entry, another `USER` sees no Edit/Delete and cannot mutate, `ADMIN` moderates any entry, `"Former user"` renders after contributor deletion), and `E2E-04` (`en`/`pt-BR` toggle, collapsible `aria-expanded` & Escape modal close, `1280x720` / `375x812` zero horizontal overflow).
-- [ ] 6.2 Run full backend validation (`cd backend && npm test && npm run build`) and frontend validation (`cd frontend && npm test && npm run lint && npm run typecheck && npm run build`).
-- [ ] 6.3 Run the complete Playwright E2E suite (`cd e2e && npx playwright test`) against the isolated test database and verify every spec passes cleanly.
+- [x] 6.1 Create `e2e/series-streaming-availability.spec.ts` implementing `E2E-01` (public visitor reads sorted `Current`, `Upcoming`, and collapsible `Past` availability with sign-in prompt and zero mutation controls), `E2E-02` (authenticated user adds Netflix with future removal date + KOCOWA, duplicate open-ended entry blocked, `"Subscribed"` badge clearly distinct from Delivery 3 `"My Streaming Watch Log"`), `E2E-03` (creator edits/deletes own entry, another `USER` sees no Edit/Delete and cannot mutate, `ADMIN` moderates any entry, `"Former user"` renders after contributor deletion), and `E2E-04` (`en`/`pt-BR` toggle, collapsible `aria-expanded` & Escape modal close, `1280x720` / `375x812` zero horizontal overflow).
+- [x] 6.2 Run full backend validation (`cd backend && npm test && npm run build`) and frontend validation (`cd frontend && npm test && npm run lint && npm run typecheck && npm run build`).
+- [x] 6.3 Run the complete Playwright E2E suite (`cd e2e && npx playwright test`) against the isolated test database and verify every spec passes cleanly.
 
 ## Implementation details
 
@@ -58,10 +58,10 @@ Not applicable to Task 6.0 (covered in Tasks 1.0 and 3.0).
 
 ### E2E tests
 
-- [ ] E2E-01 - Public visitor sees sorted `"Where to Watch / Availability"` on `SeriesProfileView` with sign-in prompt
-- [ ] E2E-02 - Authenticated user adds Netflix (future removal date) + KOCOWA, duplicate open entry blocked, subscribed badge distinct from private Watch Log
-- [ ] E2E-03 - Creator edits/deletes own entry; another `USER` sees no Edit/Delete; `ADMIN` moderates any entry; deleted contributor falls back cleanly
-- [ ] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`1280×720` & `375×812`) layout and keyboard accessibility
+- [x] E2E-01 - Public visitor sees sorted `"Where to Watch / Availability"` on `SeriesProfileView` with sign-in prompt
+- [x] E2E-02 - Authenticated user adds Netflix (future removal date) + KOCOWA, duplicate open entry blocked, subscribed badge distinct from private Watch Log
+- [x] E2E-03 - Creator edits/deletes own entry; another `USER` sees no Edit/Delete; `ADMIN` moderates any entry; deleted contributor falls back cleanly
+- [x] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`1280×720` & `375×812`) layout and keyboard accessibility
 
 ## Relevant files
 

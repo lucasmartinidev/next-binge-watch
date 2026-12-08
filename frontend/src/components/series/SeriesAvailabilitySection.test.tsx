@@ -35,7 +35,7 @@ describe('SeriesAvailabilitySection (UT-07)', () => {
     expect(screen.getByText(/Leaving on/i)).toBeInTheDocument();
     expect(screen.getByText('Subscribed')).toBeInTheDocument();
     expect(screen.getByText(/Former user/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Sign in to contribute/i })).toHaveAttribute('href', '/login');
+    expect(screen.getByRole('link', { name: /Log in to contribute/i })).toHaveAttribute('href', '/login');
     expect(screen.queryByRole('button', { name: /Add Streaming Availability/i })).toBeNull();
     expect(screen.queryByText('OldMax')).toBeNull();
     await user.click(screen.getByRole('button', { name: /Show Past Availability/i }));

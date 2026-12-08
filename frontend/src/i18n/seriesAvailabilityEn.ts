@@ -3,7 +3,7 @@ export const SERIES_AVAILABILITY_EN_DICTIONARY = {
   availabilityAddButton: 'Add Streaming Availability',
   availabilityEmpty: 'No streaming availability listed for this series yet.',
   availabilityEmptyCta: 'Share where viewers can watch it or an upcoming release date.',
-  availabilitySignInPrompt: 'Sign in to contribute or update streaming availability for this series.',
+  availabilitySignInPrompt: 'Log in to contribute or update streaming availability for this series.',
   availabilityCurrentHeading: 'Available Now',
   availabilityUpcomingHeading: 'Upcoming',
   availabilityPastHeading: 'Past Availability',
