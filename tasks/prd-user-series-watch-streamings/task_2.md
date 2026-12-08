@@ -29,11 +29,11 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/types/watchStreaming.ts` and extend `backend/src/types/watchlist.ts` (`WatchlistItem.watchStreamings`), `backend/src/types/series.ts` (`SeriesProfile.watchStreamings`), and `backend/src/types/list.ts` (`UpdateSeriesListsInput.watchStreaming`).
-- [ ] 2.2 Update `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts` with all `watchStreamings.*` message keys (`notFound`, `serviceInactive`, `invalidStatus`, `invalidStartedAt`, `startedAtRequired`, `futureStartedAt`, `invalidFinishedAt`, `finishedAtRequired`, `finishedAtNotAllowed`, `futureFinishedAt`, `finishedBeforeStarted`, `invalidUpdate`, `seriesNotTracked`).
-- [ ] 2.3 Create `backend/src/services/watchStreamingValidation.ts` reusing `calendarDate.ts` and `validateUuid`.
-- [ ] 2.4 Create `backend/src/services/watchStreamingValidation.test.ts` covering `UT-01`, `UT-02`, and `UT-03` across all `want_to_watch`, `watching`, and `watched` boundaries.
-- [ ] 2.5 Run `npm test` (targeting `watchStreamingValidation.test.ts` and `messages.test.ts`) from `backend/`.
+- [x] 2.1 Create `backend/src/types/watchStreaming.ts` and extend `backend/src/types/watchlist.ts` (`WatchlistItem.watchStreamings`), `backend/src/types/series.ts` (`SeriesProfile.watchStreamings`), and `backend/src/types/list.ts` (`UpdateSeriesListsInput.watchStreaming`).
+- [x] 2.2 Update `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts` with all `watchStreamings.*` message keys (`notFound`, `serviceInactive`, `invalidStatus`, `invalidStartedAt`, `startedAtRequired`, `futureStartedAt`, `invalidFinishedAt`, `finishedAtRequired`, `finishedAtNotAllowed`, `futureFinishedAt`, `finishedBeforeStarted`, `invalidUpdate`, `seriesNotTracked`).
+- [x] 2.3 Create `backend/src/services/watchStreamingValidation.ts` reusing `calendarDate.ts` and `validateUuid`.
+- [x] 2.4 Create `backend/src/services/watchStreamingValidation.test.ts` covering `UT-01`, `UT-02`, and `UT-03` across all `want_to_watch`, `watching`, and `watched` boundaries.
+- [x] 2.5 Run `npm test` (targeting `watchStreamingValidation.test.ts` and `messages.test.ts`) from `backend/`.
 
 ## Implementation details
 
@@ -50,9 +50,9 @@ See `techspec.md` sections **Implementation design > Data models (`SeriesWatchSt
 
 ### Unit tests
 
-- [ ] UT-01 - `watchStreamingValidation`: validates `want_to_watch` (optional future/past `startedAt`, null `finishedAt`)
-- [ ] UT-02 - `watchStreamingValidation`: validates `watching` (required non-future `startedAt`, null `finishedAt`)
-- [ ] UT-03 - `watchStreamingValidation`: validates `watched` (required non-future `startedAt`/`finishedAt`, `finishedAt >= startedAt`)
+- [x] UT-01 - `watchStreamingValidation`: validates `want_to_watch` (optional future/past `startedAt`, null `finishedAt`)
+- [x] UT-02 - `watchStreamingValidation`: validates `watching` (required non-future `startedAt`, null `finishedAt`)
+- [x] UT-03 - `watchStreamingValidation`: validates `watched` (required non-future `startedAt`/`finishedAt`, `finishedAt >= startedAt`)
 
 ### Integration tests
 

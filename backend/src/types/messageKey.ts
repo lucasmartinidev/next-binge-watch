@@ -1,4 +1,7 @@
+import type { WatchStreamingMessageKey } from '../i18n/watchStreamingMessages';
+
 export type MessageKey =
+  | WatchStreamingMessageKey
   | 'search.queryRequired'
   | 'search.queryTooLong'
   | 'search.invalidType'

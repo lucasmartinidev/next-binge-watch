@@ -1,4 +1,5 @@
 import type { MessageKey } from '../types/error';
+import { EN_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
 
 export const EN_MESSAGES: Record<MessageKey, string> = {
   'search.queryRequired': 'Please enter a search term with at least 1 character.',
@@ -81,6 +82,7 @@ export const EN_MESSAGES: Record<MessageKey, string> = {
   'subscriptions.useInactivateEndpoint': 'Use the inactivate action with an end date to end an active subscription.',
   'subscriptions.alreadyActive': 'You already have an active subscription for this streaming service.',
   'subscriptions.alreadyInactive': 'This subscription is already inactive.',
+  ...EN_WATCH_STREAMING_MESSAGES,
   'upstream.rateLimited': 'Catalog service is temporarily busy. Please try again in a few seconds.',
   'upstream.unavailable': 'Catalog service is temporarily unavailable. Please try again later.',
   'upstream.timeout': 'Catalog service took too long to respond. Please try again.',

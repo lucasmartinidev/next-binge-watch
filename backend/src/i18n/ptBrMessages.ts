@@ -1,4 +1,5 @@
 import type { MessageKey } from '../types/error';
+import { PT_BR_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
 
 export const PT_BR_MESSAGES: Record<MessageKey, string> = {
   'search.queryRequired': 'Informe um termo de busca com pelo menos 1 caractere.',
@@ -83,6 +84,7 @@ export const PT_BR_MESSAGES: Record<MessageKey, string> = {
     'Use a ação de inativar informando uma data de término para encerrar uma assinatura ativa.',
   'subscriptions.alreadyActive': 'Você já possui uma assinatura ativa para este serviço de streaming.',
   'subscriptions.alreadyInactive': 'Esta assinatura já está inativa.',
+  ...PT_BR_WATCH_STREAMING_MESSAGES,
   'upstream.rateLimited': 'O catálogo está temporariamente sobrecarregado. Tente novamente em alguns segundos.',
   'upstream.unavailable': 'O catálogo está temporariamente indisponível. Tente novamente mais tarde.',
   'upstream.timeout': 'O catálogo demorou para responder. Tente novamente.',

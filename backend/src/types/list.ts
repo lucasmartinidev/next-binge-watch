@@ -1,4 +1,5 @@
 import type { WatchStatus, WatchlistItem } from './watchlist';
+import type { CreateWatchStreamingInput } from './watchStreaming';
 
 export type ListEntityType = 'series' | 'person';
 
@@ -85,6 +86,7 @@ export type UpdateListInput = {
 export type UpdateSeriesListsInput = {
   primaryStatus: WatchStatus | null;
   customListIds: string[];
+  watchStreaming?: CreateWatchStreamingInput;
 };
 
 export type UpdatePersonListsInput = {
