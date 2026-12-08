@@ -30,13 +30,13 @@ Implement the reusable `StreamingServiceLogo` component (with monogram fallback 
 
 ## Subtasks
 
-- [ ] 5.1 Create reusable `frontend/src/components/streaming/StreamingServiceLogo.tsx` rendering `<img>` when `logoUrl` is set and falling back to an accessible monogram badge when `logoUrl` is `null` or triggers `onError`, plus `StreamingServiceLogo.test.tsx` covering `UT-10`.
-- [ ] 5.2 Create pure client form validator `frontend/src/components/admin/streamingServiceValidation.ts` and filter bar `frontend/src/components/admin/StreamingServiceFilterBar.tsx`.
-- [ ] 5.3 Create responsive catalog list components `frontend/src/components/admin/StreamingServiceRow.tsx` and `frontend/src/components/admin/StreamingServiceTable.tsx` displaying logo/monogram, name, safe external `websiteUrl`, `BR` country badges, active/inactive pill, and Edit / Deactivate-Reactivate / Delete actions.
-- [ ] 5.4 Create accessible create/edit modal components `frontend/src/components/admin/StreamingServiceFormFields.tsx` and `frontend/src/components/admin/StreamingServiceModal.tsx` (using `useEscapeKey`, live `StreamingServiceLogo` preview, default `BR` countries notice, inline validation, and `role="alert"` errors).
-- [ ] 5.5 Create `frontend/src/views/AdminStreamingServicesView.tsx` integrating `useAdminStreamingServices`, filter bar, loading/error/empty states, table, create/edit modal, and existing `ConfirmDialog`.
-- [ ] 5.6 Register `/admin/streaming-services` inside `AdminRoute` in `frontend/src/App.tsx` and add the `ADMIN`-only navigation link in `frontend/src/components/layout/AccountMenu.tsx`.
-- [ ] 5.7 Create `frontend/src/views/AdminStreamingServicesView.test.tsx` covering `UT-11` and `UT-12` (and verify `AccountMenu` hides the link from `USER` accounts), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/`.
+- [x] 5.1 Create reusable `frontend/src/components/streaming/StreamingServiceLogo.tsx` rendering `<img>` when `logoUrl` is set and falling back to an accessible monogram badge when `logoUrl` is `null` or triggers `onError`, plus `StreamingServiceLogo.test.tsx` covering `UT-10`.
+- [x] 5.2 Create pure client form validator `frontend/src/components/admin/streamingServiceValidation.ts` and filter bar `frontend/src/components/admin/StreamingServiceFilterBar.tsx`.
+- [x] 5.3 Create responsive catalog list components `frontend/src/components/admin/StreamingServiceRow.tsx` and `frontend/src/components/admin/StreamingServiceTable.tsx` displaying logo/monogram, name, safe external `websiteUrl`, `BR` country badges, active/inactive pill, and Edit / Deactivate-Reactivate / Delete actions.
+- [x] 5.4 Create accessible create/edit modal components `frontend/src/components/admin/StreamingServiceFormFields.tsx` and `frontend/src/components/admin/StreamingServiceModal.tsx` (using `useEscapeKey`, live `StreamingServiceLogo` preview, default `BR` countries notice, inline validation, and `role="alert"` errors).
+- [x] 5.5 Create `frontend/src/views/AdminStreamingServicesView.tsx` integrating `useAdminStreamingServices`, filter bar, loading/error/empty states, table, create/edit modal, and existing `ConfirmDialog`.
+- [x] 5.6 Register `/admin/streaming-services` inside `AdminRoute` in `frontend/src/App.tsx` and add the `ADMIN`-only navigation link in `frontend/src/components/layout/AccountMenu.tsx`.
+- [x] 5.7 Create `frontend/src/views/AdminStreamingServicesView.test.tsx` covering `UT-11` and `UT-12` (and verify `AccountMenu` hides the link from `USER` accounts), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/`.
 
 ## Implementation details
 
@@ -56,9 +56,9 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-10 - `StreamingServiceLogo`: renders `<img>` when `logoUrl` loads and falls back to monogram on `null` or error
-- [ ] UT-11 - `AdminStreamingServicesView`: renders catalog, filters by name/status, creates, edits, toggles active
-- [ ] UT-12 - `AdminStreamingServicesView`: opens delete confirmation dialog and surfaces `inUse` error alert
+- [x] UT-10 - `StreamingServiceLogo`: renders `<img>` when `logoUrl` loads and falls back to monogram on `null` or error
+- [x] UT-11 - `AdminStreamingServicesView`: renders catalog, filters by name/status, creates, edits, toggles active
+- [x] UT-12 - `AdminStreamingServicesView`: opens delete confirmation dialog and surfaces `inUse` error alert
 
 ### Integration tests
 

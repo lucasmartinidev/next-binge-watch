@@ -1,4 +1,4 @@
-import { KeyRound, LogIn, LogOut, Users } from 'lucide-react';
+import { KeyRound, LogIn, LogOut, MonitorPlay, Users } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { useI18n } from '@/hooks/useI18n';
@@ -27,7 +27,10 @@ export function AccountMenu() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {user.role === 'ADMIN' ? (
-        <NavLink to="/admin/users" className={itemClass}><Users className="h-4 w-4" aria-hidden="true" /><span>{t('navUsers')}</span></NavLink>
+        <>
+          <NavLink to="/admin/users" className={itemClass}><Users className="h-4 w-4" aria-hidden="true" /><span>{t('navUsers')}</span></NavLink>
+          <NavLink to="/admin/streaming-services" className={itemClass}><MonitorPlay className="h-4 w-4" aria-hidden="true" /><span>{t('navStreamingServices')}</span></NavLink>
+        </>
       ) : null}
       <NavLink to="/account/password" className={itemClass}><KeyRound className="h-4 w-4" aria-hidden="true" /><span>{t('navChangePassword')}</span></NavLink>
       <span className="inline-flex items-center gap-1.5 rounded-full border border-ds-border bg-ds-elevated/80 px-2.5 py-1 text-xs font-medium text-ds-text">

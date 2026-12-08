@@ -5,6 +5,7 @@ import { AppLayout } from './components/layout/AppLayout';
 import { AuthProvider } from './hooks/AuthContext';
 import { I18nProvider } from './i18n/I18nContext';
 import { GenreThemeProvider } from './styles/GenreThemeContext';
+import { AdminStreamingServicesView } from './views/AdminStreamingServicesView';
 import { AdminUsersView } from './views/AdminUsersView';
 import { ChangePasswordView } from './views/ChangePasswordView';
 import { CollaborationsView } from './views/CollaborationsView';
@@ -25,6 +26,7 @@ export function AppRoutes() {
       <Route path="/people/:id" element={<PersonProfileView />} />
       <Route path="/account/password" element={<ProtectedRoute><ChangePasswordView /></ProtectedRoute>} />
       <Route path="/admin/users" element={<AdminRoute><AdminUsersView /></AdminRoute>} />
+      <Route path="/admin/streaming-services" element={<AdminRoute><AdminStreamingServicesView /></AdminRoute>} />
       <Route path="/watchlist" element={<ProtectedRoute><WatchlistView /></ProtectedRoute>} />
       <Route path="/watchlist/:listId" element={<ProtectedRoute><ListDetailView /></ProtectedRoute>} />
       <Route path="/collaborations" element={<ProtectedRoute><CollaborationsView /></ProtectedRoute>} />
