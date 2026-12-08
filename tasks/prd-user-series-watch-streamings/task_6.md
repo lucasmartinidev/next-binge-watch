@@ -29,11 +29,11 @@ Render `WatchStreamingBadges` on `WatchlistCard`, create `WatchStreamingFilterSe
 
 ## Subtasks
 
-- [ ] 6.1 Create `frontend/src/components/streaming/WatchStreamingFilterSelect.tsx` listing `All Services`, `My Active Subscriptions`, distinct streaming services present in the loaded items/catalog, and `No Streaming Linked`.
-- [ ] 6.2 Update `frontend/src/components/watchlist/WatchlistCard.tsx` to render `<WatchStreamingBadges entries={item.watchStreamings} />` alongside `<ListMembershipBadges lists={item.lists} />`.
-- [ ] 6.3 Integrate `WatchStreamingFilterSelect` and `filterWatchlistByStreaming` into `frontend/src/views/WatchlistView.tsx` and `frontend/src/views/ListDetailView.tsx` (for `entityType === 'series'` lists only, leaving person lists untouched).
-- [ ] 6.4 Add/update tests in `frontend/src/views/WatchlistView.test.tsx` and `frontend/src/views/ListDetailView.test.tsx` covering `UT-12` (card badges, all 4 filter modes, composing with status tabs, clearing filters, and `en`/`pt-BR` labels).
-- [ ] 6.5 Run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/` confirming `>= 80%` coverage and zero errors.
+- [x] 6.1 Create `frontend/src/components/streaming/WatchStreamingFilterSelect.tsx` listing `All Services`, `My Active Subscriptions`, distinct streaming services present in the loaded items/catalog, and `No Streaming Linked`.
+- [x] 6.2 Update `frontend/src/components/watchlist/WatchlistCard.tsx` to render `<WatchStreamingBadges entries={item.watchStreamings} />` alongside `<ListMembershipBadges lists={item.lists} />`.
+- [x] 6.3 Integrate `WatchStreamingFilterSelect` and `filterWatchlistByStreaming` into `frontend/src/views/WatchlistView.tsx` and `frontend/src/views/ListDetailView.tsx` (for `entityType === 'series'` lists only, leaving person lists untouched).
+- [x] 6.4 Add/update tests in `frontend/src/views/WatchlistView.test.tsx` and `frontend/src/views/ListDetailView.test.tsx` covering `UT-12` (card badges, all 4 filter modes, composing with status tabs, clearing filters, and `en`/`pt-BR` labels).
+- [x] 6.5 Run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/` confirming `>= 80%` coverage and zero errors.
 
 ## Implementation details
 
@@ -49,7 +49,7 @@ See `techspec.md` sections **System architecture > Component overview (Frontend)
 
 ### Unit tests
 
-- [ ] UT-12 - `WatchlistView` & `ListDetailView`: applies streaming filter alongside status tabs and shows badges
+- [x] UT-12 - `WatchlistView` & `ListDetailView`: applies streaming filter alongside status tabs and shows badges
 
 ### Integration tests
 
