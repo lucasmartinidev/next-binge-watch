@@ -28,9 +28,9 @@ No implementation skills in `.agents/skills/` apply to Playwright E2E specs (`.a
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/streaming-services-catalog.spec.ts` implementing `E2E-01` (admin sees 6 seeded Brazilian services; `USER` has no nav link and is denied `/admin/streaming-services`), `E2E-02` (create `"Viki Rakuten"`, duplicate `"viki rakuten"` rejection, edit & reload persistence), `E2E-03` (deactivate, filter inactive, verify exclusion from `GET /api/streaming-services`, reactivate, confirm physical delete), and `E2E-04` (`en` & `pt-BR` bilingual toggle, Escape modal close, `1280x720` and `375x812` zero horizontal overflow).
-- [ ] 6.2 Run full backend validation (`cd backend && npm test && npm run build`) and frontend validation (`cd frontend && npm test && npm run lint && npm run typecheck && npm run build`).
-- [ ] 6.3 Run the complete Playwright E2E suite (`cd e2e && npx playwright test`) against the isolated test database and verify every spec passes cleanly.
+- [x] 6.1 Create `e2e/streaming-services-catalog.spec.ts` implementing `E2E-01` (admin sees 6 seeded Brazilian services; `USER` has no nav link and is denied `/admin/streaming-services`), `E2E-02` (create `"Viki Rakuten"`, duplicate `"viki rakuten"` rejection, edit & reload persistence), `E2E-03` (deactivate, filter inactive, verify exclusion from `GET /api/streaming-services`, reactivate, confirm physical delete), and `E2E-04` (`en` & `pt-BR` bilingual toggle, Escape modal close, `1280x720` and `375x812` zero horizontal overflow).
+- [x] 6.2 Run full backend validation (`cd backend && npm test && npm run build`) and frontend validation (`cd frontend && npm test && npm run lint && npm run typecheck && npm run build`).
+- [x] 6.3 Run the complete Playwright E2E suite (`cd e2e && npx playwright test`) against the isolated test database and verify every spec passes cleanly.
 
 ## Implementation details
 
@@ -59,10 +59,10 @@ Not applicable to Task 6.0 (covered in Tasks 1.0 and 3.0).
 
 ### E2E tests
 
-- [ ] E2E-01 - Admin opens `/admin/streaming-services` and sees seeded catalog; `USER` is denied access
-- [ ] E2E-02 - Admin creates `"Viki Rakuten"`, sees duplicate error, edits details, and verifies reload persistence
-- [ ] E2E-03 - Admin deactivates, filters inactive, verifies active API exclusion, reactivates, and deletes service
-- [ ] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`1280×720` & `375×812`) layout and keyboard navigation
+- [x] E2E-01 - Admin opens `/admin/streaming-services` and sees seeded catalog; `USER` is denied access
+- [x] E2E-02 - Admin creates `"Viki Rakuten"`, sees duplicate error, edits details, and verifies reload persistence
+- [x] E2E-03 - Admin deactivates, filters inactive, verifies active API exclusion, reactivates, and deletes service
+- [x] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`1280×720` & `375×812`) layout and keyboard navigation
 
 ## Relevant files
 

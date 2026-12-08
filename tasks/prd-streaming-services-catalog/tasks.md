@@ -7,4 +7,4 @@
 - [x] 3.0 Implement backend repository, domain service, HTTP routes, and integration tests
 - [x] 4.0 Create frontend types, API client, bilingual dictionaries, and admin hook
 - [x] 5.0 Build reusable `StreamingServiceLogo`, Admin Streaming Services UI, route, and navigation
-- [ ] 6.0 Add Playwright E2E suite and run full-stack verification
+- [x] 6.0 Add Playwright E2E suite and run full-stack verification
