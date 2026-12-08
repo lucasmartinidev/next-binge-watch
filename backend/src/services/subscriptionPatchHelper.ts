@@ -69,12 +69,15 @@ export function buildCreateSubscriptionInput(
   };
 }
 
-function resolveUpdatedEndDate(rawEndDate: unknown, existing: UserSubscription, startDate: string, today: string): string {
-  if (existing.status === 'active') throw new AppError('VALIDATION_ERROR', 'subscriptions.useInactivateEndpoint');
+function resolveUpdatedEndDate(
+  rawEndDate: unknown,
+  ctx: { existing: UserSubscription; startDate: string; today: string },
+): string {
+  if (ctx.existing.status === 'active') throw new AppError('VALIDATION_ERROR', 'subscriptions.useInactivateEndpoint');
   if (rawEndDate === null || (typeof rawEndDate === 'string' && !rawEndDate.trim())) {
     throw new AppError('VALIDATION_ERROR', 'subscriptions.cannotReactivate');
   }
-  return validateRequiredEndDate(rawEndDate, startDate, today);
+  return validateRequiredEndDate(rawEndDate, ctx.startDate, ctx.today);
 }
 
 export function buildSubscriptionUpdatePatch(
@@ -86,7 +89,7 @@ export function buildSubscriptionUpdatePatch(
   const nextStartDate = command.startDate !== undefined ? validateStartDate(command.startDate, today) : existing.startDate;
   if (command.startDate !== undefined) patch.startDate = nextStartDate;
   if (command.endDate !== undefined) {
-    patch.endDate = resolveUpdatedEndDate(command.endDate, existing, nextStartDate, today);
+    patch.endDate = resolveUpdatedEndDate(command.endDate, { existing, startDate: nextStartDate, today });
   } else if (existing.endDate !== null && nextStartDate > existing.endDate) {
     throw new AppError('VALIDATION_ERROR', 'subscriptions.endDateBeforeStart');
   }

@@ -21,6 +21,11 @@ type FormValidationContext = {
   today: string;
 };
 
+type DateBounds = {
+  startDate: string;
+  today: string;
+};
+
 export function getLocalTodayDate(): string {
   const now = new Date();
   const year = String(now.getFullYear());
@@ -54,14 +59,13 @@ export function parsePriceInput(raw: string): number | null | 'invalid' {
 
 export function validateInactivateDate(
   endDate: string,
-  startDate: string,
-  today: string,
+  bounds: DateBounds,
   t: (key: TranslationKey) => string,
 ): string | null {
   const trimmed = endDate.trim();
   if (!trimmed) return t('subscriptionsErrorEndRequired');
-  if (trimmed > today) return t('subscriptionsErrorFutureEnd');
-  if (trimmed < startDate) return t('subscriptionsErrorEndBeforeStart');
+  if (trimmed > bounds.today) return t('subscriptionsErrorFutureEnd');
+  if (trimmed < bounds.startDate) return t('subscriptionsErrorEndBeforeStart');
   return null;
 }
 
@@ -77,7 +81,7 @@ export function validateSubscriptionForm(
   const end = values.endDate.trim();
   if (ctx.isAlreadyInactive && !end) return t('subscriptionsErrorEndRequired');
   if (end) {
-    const endError = validateInactivateDate(end, start, ctx.today, t);
+    const endError = validateInactivateDate(end, { startDate: start, today: ctx.today }, t);
     if (endError) return endError;
   }
   if (parsePriceInput(values.price) === 'invalid') return t('subscriptionsErrorPriceInvalid');

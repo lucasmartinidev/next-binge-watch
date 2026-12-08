@@ -45,6 +45,12 @@ const DEFAULT_TVMAZE_URL = 'https://api.tvmaze.com';
 const DEFAULT_TIMEOUT_MS = 5000;
 const DEFAULT_TTL_DAYS = 7;
 
+function mountStreamingRouters(app: Express, deps: AppDependencies): void {
+  const streamingServiceRepo = new StreamingServiceRepository(deps.db);
+  app.use('/api', createStreamingServiceRouter(new StreamingServiceService(streamingServiceRepo)));
+  app.use('/api', createSubscriptionRouter(new SubscriptionService({ store: new SubscriptionRepository(deps.db), streamingServiceStore: streamingServiceRepo })));
+}
+
 export function registerApiRouters(app: Express, deps: AppDependencies): void {
   const tvmazeClient = new TvmazeClient({ baseUrl: deps.tvmazeBaseUrl ?? DEFAULT_TVMAZE_URL, timeoutMs: deps.tvmazeTimeoutMs ?? DEFAULT_TIMEOUT_MS, cache: new TtlCache(), fetchFn: deps.fetchFn });
   const passwordService = new PasswordService(deps.auth?.saltPepper ?? 'dev-pepper', deps.auth?.bcryptRounds ?? 10);
@@ -64,9 +70,7 @@ export function registerApiRouters(app: Express, deps: AppDependencies): void {
   app.use('/api', attachOptionalAuth(authService));
   app.use('/api', createAuthRouter({ authService, sessionTtlDays, isProduction: deps.auth?.isProduction ?? false }));
   app.use('/api', createUserRouter(userService));
-  const streamingServiceRepo = new StreamingServiceRepository(deps.db);
-  app.use('/api', createStreamingServiceRouter(new StreamingServiceService(streamingServiceRepo)));
-  app.use('/api', createSubscriptionRouter(new SubscriptionService({ store: new SubscriptionRepository(deps.db), streamingServiceStore: streamingServiceRepo })));
+  mountStreamingRouters(app, deps);
   app.use('/api', createSearchRouter(new SearchService(tvmazeClient, watchlistRepo, membershipService)));
   app.use('/api', createSeriesRouter(new SeriesService(tvmazeClient, watchlistRepo, watchedEpisodeRepo).withMembershipService(membershipService)));
   app.use('/api', createPersonRouter(new PersonService(tvmazeClient, membershipService)));

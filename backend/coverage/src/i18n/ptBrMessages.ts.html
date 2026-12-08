@@ -145,9 +145,47 @@
 <a name='L69'></a><a href='#L69'>69</a>
 <a name='L70'></a><a href='#L70'>70</a>
 <a name='L71'></a><a href='#L71'>71</a>
-<a name='L72'></a><a href='#L72'>72</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -282,6 +320,25 @@ export const PT_BR_MESSAGES: Record&lt;MessageKey, string&gt; = {
   'streamingServices.invalidUpdate': 'Informe pelo menos um campo válido do serviço de streaming para atualizar.',
   'streamingServices.inUse':
     'Este serviço de streaming está vinculado a registros existentes e não pode ser excluído. Desative-o em vez disso.',
+  'subscriptions.notFound': 'Assinatura não encontrada.',
+  'subscriptions.serviceInactive':
+    'Apenas serviços de streaming ativos podem ser selecionados para novas assinaturas.',
+  'subscriptions.invalidStartDate': 'A data de início deve ser uma data válida no formato AAAA-MM-DD.',
+  'subscriptions.futureStartDate': 'A data de início não pode estar no futuro.',
+  'subscriptions.invalidEndDate': 'A data de término deve ser uma data válida no formato AAAA-MM-DD.',
+  'subscriptions.futureEndDate': 'A data de término não pode estar no futuro.',
+  'subscriptions.endDateBeforeStart': 'A data de término não pode ser anterior à data de início.',
+  'subscriptions.invalidRenewalPeriod': 'O período de renovação deve ser mensal ou anual.',
+  'subscriptions.invalidPrice': 'O preço deve ser um valor não negativo com até 2 casas decimais.',
+  'subscriptions.invalidCurrency': 'A moeda deve ser um código ISO válido de 3 letras.',
+  'subscriptions.notesTooLong': 'As observações devem ter no máximo 500 caracteres.',
+  'subscriptions.invalidStatusFilter': 'O filtro de status da assinatura deve ser all, active ou inactive.',
+  'subscriptions.invalidUpdate': 'Informe pelo menos um campo válido da assinatura para atualizar.',
+  'subscriptions.cannotReactivate': 'Assinaturas inativas não podem ser reativadas. Crie uma nova assinatura.',
+  'subscriptions.useInactivateEndpoint':
+    'Use a ação de inativar informando uma data de término para encerrar uma assinatura ativa.',
+  'subscriptions.alreadyActive': 'Você já possui uma assinatura ativa para este serviço de streaming.',
+  'subscriptions.alreadyInactive': 'Esta assinatura já está inativa.',
   'upstream.rateLimited': 'O catálogo está temporariamente sobrecarregado. Tente novamente em alguns segundos.',
   'upstream.unavailable': 'O catálogo está temporariamente indisponível. Tente novamente mais tarde.',
   'upstream.timeout': 'O catálogo demorou para responder. Tente novamente.',
@@ -294,7 +351,7 @@ export const PT_BR_MESSAGES: Record&lt;MessageKey, string&gt; = {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-08T02:16:17.360Z
+                at 2026-12-08T03:13:08.413Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

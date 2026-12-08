@@ -83,9 +83,7 @@ export function SubscriptionModal({ isOpen, subscription, activeServices, onClos
       <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-card border border-ds-border bg-ds-surface p-5 shadow-card space-y-3">
         <h2 id={titleId} className="font-display text-xl font-bold text-ds-text">{subscription ? t('subscriptionsEditTitle') : t('subscriptionsCreateTitle')}</h2>
         {error ? <p id="subscription-form-error" role="alert" className="rounded-control border border-rose-500/50 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">{error}</p> : null}
-        <form onSubmit={(e) => void handleSubmit(e)} className="space-y-3" noValidate>
-          <SubscriptionFormFields isEditing={Boolean(subscription)} isAlreadyInactive={subscription?.status === 'inactive'} serviceName={subscription?.service.name ?? ''} activeServices={activeServices} today={today} values={values} saving={saving} errorId={error ? 'subscription-form-error' : undefined} onChange={(patch) => setValues((prev) => ({ ...prev, ...patch }))} onClose={onClose} />
-        </form>
+        <form onSubmit={(e) => void handleSubmit(e)} className="space-y-3" noValidate><SubscriptionFormFields isEditing={Boolean(subscription)} isAlreadyInactive={subscription?.status === 'inactive'} serviceName={subscription?.service.name ?? ''} activeServices={activeServices} today={today} values={values} saving={saving} errorId={error ? 'subscription-form-error' : undefined} onChange={(patch) => setValues((prev) => ({ ...prev, ...patch }))} onClose={onClose} /></form>
       </div>
     </div>
   );
