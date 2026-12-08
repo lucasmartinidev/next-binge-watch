@@ -30,11 +30,11 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/types/streamingService.ts` defining `StreamingService`, `StreamingServiceStatusFilter`, `AdminListStreamingServicesFilter`, `CreateStreamingServiceInput`, `UpdateStreamingServiceInput`, `CreateStoredStreamingServiceInput`, `UpdateStoredStreamingServicePatch`, `StreamingServicesResponse`, and `StreamingServiceResponse`.
-- [ ] 2.2 Update `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts` with all 9 `streamingServices.*` message keys (`notFound`, `invalidName`, `nameTaken`, `invalidWebsiteUrl`, `invalidLogoUrl`, `invalidCountries`, `invalidStatusFilter`, `invalidUpdate`, `inUse`).
-- [ ] 2.3 Create `backend/src/services/streamingServiceValidation.ts` implementing `validateServiceName`, `validateRequiredHttpUrl`, `validateOptionalHttpUrl`, `validateCountries`, and `validateStatusFilter` (reusing `validateUuid` from `userValidation.ts` where needed).
-- [ ] 2.4 Create `backend/src/services/streamingServiceValidation.test.ts` covering `UT-01` through `UT-04` (name boundaries, HTTP/HTTPS URL enforcement & dangerous scheme rejection, optional `logoUrl` clearing, ISO-2 country normalization/deduplication/default `["BR"]`, and status filter validation).
-- [ ] 2.5 Run `npm test` (targeting `streamingServiceValidation.test.ts` and `messages.test.ts`) from `backend/` to verify all validations and bilingual message coverage pass.
+- [x] 2.1 Create `backend/src/types/streamingService.ts` defining `StreamingService`, `StreamingServiceStatusFilter`, `AdminListStreamingServicesFilter`, `CreateStreamingServiceInput`, `UpdateStreamingServiceInput`, `CreateStoredStreamingServiceInput`, `UpdateStoredStreamingServicePatch`, `StreamingServicesResponse`, and `StreamingServiceResponse`.
+- [x] 2.2 Update `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts` with all 9 `streamingServices.*` message keys (`notFound`, `invalidName`, `nameTaken`, `invalidWebsiteUrl`, `invalidLogoUrl`, `invalidCountries`, `invalidStatusFilter`, `invalidUpdate`, `inUse`).
+- [x] 2.3 Create `backend/src/services/streamingServiceValidation.ts` implementing `validateServiceName`, `validateRequiredHttpUrl`, `validateOptionalHttpUrl`, `validateCountries`, and `validateStatusFilter` (reusing `validateUuid` from `userValidation.ts` where needed).
+- [x] 2.4 Create `backend/src/services/streamingServiceValidation.test.ts` covering `UT-01` through `UT-04` (name boundaries, HTTP/HTTPS URL enforcement & dangerous scheme rejection, optional `logoUrl` clearing, ISO-2 country normalization/deduplication/default `["BR"]`, and status filter validation).
+- [x] 2.5 Run `npm test` (targeting `streamingServiceValidation.test.ts` and `messages.test.ts`) from `backend/` to verify all validations and bilingual message coverage pass.
 
 ## Implementation details
 
@@ -51,10 +51,10 @@ See `techspec.md` sections **Implementation design > Data models (`StreamingServ
 
 ### Unit tests
 
-- [ ] UT-01 - `streamingServiceValidation`: trims and validates service name length (1–120 chars)
-- [ ] UT-02 - `streamingServiceValidation`: validates required `websiteUrl` and optional `logoUrl` HTTP(S) rules
-- [ ] UT-03 - `streamingServiceValidation`: normalizes/deduplicates ISO-2 `countries` and defaults to `["BR"]`
-- [ ] UT-04 - `streamingServiceValidation`: validates admin `status` filter (`all`, `active`, `inactive`)
+- [x] UT-01 - `streamingServiceValidation`: trims and validates service name length (1–120 chars)
+- [x] UT-02 - `streamingServiceValidation`: validates required `websiteUrl` and optional `logoUrl` HTTP(S) rules
+- [x] UT-03 - `streamingServiceValidation`: normalizes/deduplicates ISO-2 `countries` and defaults to `["BR"]`
+- [x] UT-04 - `streamingServiceValidation`: validates admin `status` filter (`all`, `active`, `inactive`)
 
 ### Integration tests
 
