@@ -30,11 +30,11 @@ No implementation skills in `.agents/skills/` apply to this backend-only task (`
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/seriesAvailabilityRowMapper.ts` and `backend/src/data/seriesAvailabilityRepository.ts` implementing `SeriesAvailabilityStore` with `TO_CHAR` date selects, username-only `LEFT JOIN users`, optional-viewer `EXISTS` active-subscription `is_subscribed`, and PG `23505` mapping to `AppError('CONFLICT', 'seriesAvailability.duplicateOpenEntry')`.
-- [ ] 3.2 Create `backend/src/services/seriesAvailabilityService.ts` and `seriesAvailabilityService.test.ts` covering `UT-03` and `UT-04` using in-memory fakes, mocked `tvmaze.getShowWithEmbeds`, and an injected clock.
-- [ ] 3.3 Update `backend/src/routes/seriesRoutes.ts`, `backend/src/services/seriesService.ts`, and `backend/src/services/seriesProfileMapper.ts` to pass optional `viewer: { id, role }` and hydrate `streamingAvailability` concurrently inside `GET /api/series/:id`.
-- [ ] 3.4 Create `backend/src/routes/seriesAvailabilityRoutes.ts` (public `GET` + `requireAuth`-protected `POST`, `PATCH /:entryId`, `DELETE /:entryId`) and register everything in `backend/src/registerApiRouters.ts`.
-- [ ] 3.5 Create `backend/src/routes/seriesAvailabilityRoutes.test.ts` covering `IT-01` through `IT-06` against isolated `TEST_DATABASE_URL`, then run `npm test` and `npm run build` from `backend/`.
+- [x] 3.1 Create `backend/src/data/seriesAvailabilityRowMapper.ts` and `backend/src/data/seriesAvailabilityRepository.ts` implementing `SeriesAvailabilityStore` with `TO_CHAR` date selects, username-only `LEFT JOIN users`, optional-viewer `EXISTS` active-subscription `is_subscribed`, and PG `23505` mapping to `AppError('CONFLICT', 'seriesAvailability.duplicateOpenEntry')`.
+- [x] 3.2 Create `backend/src/services/seriesAvailabilityService.ts` and `seriesAvailabilityService.test.ts` covering `UT-03` and `UT-04` using in-memory fakes, mocked `tvmaze.getShowWithEmbeds`, and an injected clock.
+- [x] 3.3 Update `backend/src/routes/seriesRoutes.ts`, `backend/src/services/seriesService.ts`, and `backend/src/services/seriesProfileMapper.ts` to pass optional `viewer: { id, role }` and hydrate `streamingAvailability` concurrently inside `GET /api/series/:id`.
+- [x] 3.4 Create `backend/src/routes/seriesAvailabilityRoutes.ts` (public `GET` + `requireAuth`-protected `POST`, `PATCH /:entryId`, `DELETE /:entryId`) and register everything in `backend/src/registerApiRouters.ts`.
+- [x] 3.5 Create `backend/src/routes/seriesAvailabilityRoutes.test.ts` covering `IT-01` through `IT-06` against isolated `TEST_DATABASE_URL`, then run `npm test` and `npm run build` from `backend/`.
 
 ## Implementation details
 
@@ -54,17 +54,17 @@ See `techspec.md` sections **Implementation design > Primary interfaces**, **Imp
 
 ### Unit tests
 
-- [ ] UT-03 - `SeriesAvailabilityService.create`: verifies TVmaze show + active catalog service and rejects duplicates
-- [ ] UT-04 - `SeriesAvailabilityService.update` & `delete`: enforces creator/`ADMIN` authorization (`403` for other `USER`)
+- [x] UT-03 - `SeriesAvailabilityService.create`: verifies TVmaze show + active catalog service and rejects duplicates
+- [x] UT-04 - `SeriesAvailabilityService.update` & `delete`: enforces creator/`ADMIN` authorization (`403` for other `USER`)
 
 ### Integration tests
 
-- [ ] IT-01 - Public read via `GET /api/series/:id` and `GET /api/series/:id/streaming-availability` across `current`/`upcoming`/`past`
-- [ ] IT-02 - Authenticated `POST /api/series/:id/streaming-availability`: default `"BR"`, future dates, validation & unknown show (`404`)
-- [ ] IT-03 - Partial unique index blocks duplicate open-ended entry and allows second period after setting `availableTo`
-- [ ] IT-04 - Creator & `ADMIN` edit/delete vs. other `USER` `403 Forbidden` & anonymous `401 Unauthorized`
-- [ ] IT-05 - Authenticated viewer sees `isSubscribed: true` matching Delivery 2 active subscriptions alongside Delivery 3 `watchStreamings`
-- [ ] IT-06 - Resilience after contributor deletion (`ON DELETE SET NULL`) and admin service deactivation + `409` delete guard
+- [x] IT-01 - Public read via `GET /api/series/:id` and `GET /api/series/:id/streaming-availability` across `current`/`upcoming`/`past`
+- [x] IT-02 - Authenticated `POST /api/series/:id/streaming-availability`: default `"BR"`, future dates, validation & unknown show (`404`)
+- [x] IT-03 - Partial unique index blocks duplicate open-ended entry and allows second period after setting `availableTo`
+- [x] IT-04 - Creator & `ADMIN` edit/delete vs. other `USER` `403 Forbidden` & anonymous `401 Unauthorized`
+- [x] IT-05 - Authenticated viewer sees `isSubscribed: true` matching Delivery 2 active subscriptions alongside Delivery 3 `watchStreamings`
+- [x] IT-06 - Resilience after contributor deletion (`ON DELETE SET NULL`) and admin service deactivation + `409` delete guard
 
 ### E2E tests
 

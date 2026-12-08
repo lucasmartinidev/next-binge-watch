@@ -9,11 +9,14 @@ import type { TvmazeAka, TvmazeCrewMember } from '../types/tvmaze';
 import { resolveLocalizedAka } from './akaResolver';
 import type { ListMembershipService } from './listMembershipService';
 import { buildSeriesProfile } from './seriesProfileMapper';
+import type { AvailabilityViewer } from '../types/seriesAvailability';
 import type { WatchStreamingService } from './watchStreamingService';
+import type { SeriesAvailabilityService } from './seriesAvailabilityService';
 
 export class SeriesService {
   private membershipService?: ListMembershipService;
   private watchStreamingService?: WatchStreamingService;
+  private availabilityService?: SeriesAvailabilityService;
 
   constructor(
     private readonly tvmaze: TvmazeClient,
@@ -31,16 +34,23 @@ export class SeriesService {
     return this;
   }
 
-  async getSeriesProfile(input: { id: number; locale: Locale; userId?: string }): Promise<SeriesProfile> {
+  withAvailabilityService(service: SeriesAvailabilityService): this {
+    this.availabilityService = service;
+    return this;
+  }
+
+  async getSeriesProfile(input: { id: number; locale: Locale; userId?: string; viewer?: AvailabilityViewer }): Promise<SeriesProfile> {
     const show = await this.tvmaze.getShowWithEmbeds(input.id);
     if (!show) throw new AppError('NOT_FOUND', 'series.notFound');
-    const [crewResult, akasResult, savedItem, watchedList, badgesMap, streamingsMap] = await Promise.all([
+    const viewerId = input.viewer?.id ?? input.userId;
+    const [crewResult, akasResult, savedItem, watchedList, badgesMap, streamingsMap, streamingAvailability] = await Promise.all([
       this.safeLoadCrew(input.id),
       this.safeLoadAkas(input.id, input.locale),
-      input.userId ? this.watchlistRepo.findBySeriesId(input.userId, input.id) : Promise.resolve(null),
-      input.userId ? this.watchedEpisodeRepo.listBySeriesId(input.userId, input.id) : Promise.resolve([]),
-      input.userId && this.membershipService ? this.membershipService.getSeriesBadgesMap(input.userId, [input.id], input.locale) : Promise.resolve(new Map()),
-      input.userId && this.watchStreamingService ? this.watchStreamingService.getSeriesWatchStreamingsMap(input.userId, [input.id]) : Promise.resolve(new Map()),
+      viewerId ? this.watchlistRepo.findBySeriesId(viewerId, input.id) : Promise.resolve(null),
+      viewerId ? this.watchedEpisodeRepo.listBySeriesId(viewerId, input.id) : Promise.resolve([]),
+      viewerId && this.membershipService ? this.membershipService.getSeriesBadgesMap(viewerId, [input.id], input.locale) : Promise.resolve(new Map()),
+      viewerId && this.watchStreamingService ? this.watchStreamingService.getSeriesWatchStreamingsMap(viewerId, [input.id]) : Promise.resolve(new Map()),
+      this.availabilityService ? this.availabilityService.listForSeries({ seriesId: input.id, viewer: input.viewer }) : Promise.resolve([]),
     ]);
     return buildSeriesProfile({
       show,
@@ -50,6 +60,7 @@ export class SeriesService {
       watchedIds: new Set(watchedList.map((row) => row.episodeId)),
       lists: badgesMap.get(input.id) ?? [],
       watchStreamings: streamingsMap.get(input.id) ?? [],
+      streamingAvailability,
       partialData: crewResult.failed || akasResult.failed,
     });
   }
