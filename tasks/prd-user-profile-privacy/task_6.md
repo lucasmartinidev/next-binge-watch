@@ -22,9 +22,9 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/helpers/userProfileHelper.ts` with clean helpers for seeding secondary/inactive users, watchlist stats, and subscriptions via existing authenticated APIs.
-- [ ] 6.2 Create `e2e/user-profile-privacy.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04` (including raw `GET /api/profiles/:username` payload assertions confirming absence of `email`, `visibility`, and hidden fields/sections).
-- [ ] 6.3 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and execute `cd e2e && npx playwright test user-profile-privacy.spec.ts` plus the full E2E regression suite to confirm zero regressions.
+- [x] 6.1 Create `e2e/helpers/userProfileHelper.ts` with clean helpers for seeding secondary/inactive users, watchlist stats, and subscriptions via existing authenticated APIs.
+- [x] 6.2 Create `e2e/user-profile-privacy.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04` (including raw `GET /api/profiles/:username` payload assertions confirming absence of `email`, `visibility`, and hidden fields/sections).
+- [x] 6.3 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and execute `cd e2e && npx playwright test user-profile-privacy.spec.ts` plus the full E2E regression suite to confirm zero regressions.
 
 ## Implementation details
 
@@ -52,10 +52,10 @@ Not applicable (covered in Tasks 1.0 and 3.0).
 
 ### E2E tests (if applicable)
 
-- [ ] E2E-01 - Anonymous redirect & owner default profile with navigation from header
-- [ ] E2E-02 - Owner edits profile details & granular visibility; second user observes exact filtered profile & payload
-- [ ] E2E-03 - All-private profile fallback & unknown/inactive user 404
-- [ ] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` mobile & `1280px+` desktop) profile & edit modal
+- [x] E2E-01 - Anonymous redirect & owner default profile with navigation from header
+- [x] E2E-02 - Owner edits profile details & granular visibility; second user observes exact filtered profile & payload
+- [x] E2E-03 - All-private profile fallback & unknown/inactive user 404
+- [x] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` mobile & `1280px+` desktop) profile & edit modal
 
 ## Relevant files
 

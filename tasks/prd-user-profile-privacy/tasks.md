@@ -7,4 +7,4 @@
 - [x] 3.0 Backend profile repository, service, and authenticated HTTP routes
 - [x] 4.0 Frontend profile types, API client, i18n dictionaries, utils, and hook
 - [x] 5.0 Frontend profile view, privacy edit modal, and header navigation
-- [ ] 6.0 Playwright E2E tests for user profile and granular privacy
+- [x] 6.0 Playwright E2E tests for user profile and granular privacy
