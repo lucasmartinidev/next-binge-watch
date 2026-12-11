@@ -1,8 +1,10 @@
 import type { SeriesAvailabilityMessageKey } from '../i18n/seriesAvailabilityMessages';
+import type { UserProfileMessageKey } from '../i18n/userProfileMessages';
 import type { WatchStreamingMessageKey } from '../i18n/watchStreamingMessages';
 
 export type MessageKey =
   | SeriesAvailabilityMessageKey
+  | UserProfileMessageKey
   | WatchStreamingMessageKey
   | 'search.queryRequired'
   | 'search.queryTooLong'

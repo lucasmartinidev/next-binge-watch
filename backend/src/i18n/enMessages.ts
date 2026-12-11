@@ -1,5 +1,6 @@
 import type { MessageKey } from '../types/error';
 import { EN_SERIES_AVAILABILITY_MESSAGES } from './seriesAvailabilityMessages';
+import { EN_USER_PROFILE_MESSAGES } from './userProfileMessages';
 import { EN_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
 
 export const EN_MESSAGES: Record<MessageKey, string> = {
@@ -84,6 +85,7 @@ export const EN_MESSAGES: Record<MessageKey, string> = {
   'subscriptions.alreadyActive': 'You already have an active subscription for this streaming service.',
   'subscriptions.alreadyInactive': 'This subscription is already inactive.',
   ...EN_SERIES_AVAILABILITY_MESSAGES,
+  ...EN_USER_PROFILE_MESSAGES,
   ...EN_WATCH_STREAMING_MESSAGES,
   'upstream.rateLimited': 'Catalog service is temporarily busy. Please try again in a few seconds.',
   'upstream.unavailable': 'Catalog service is temporarily unavailable. Please try again later.',

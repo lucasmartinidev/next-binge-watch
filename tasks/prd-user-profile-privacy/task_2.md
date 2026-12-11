@@ -24,10 +24,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/types/userProfile.ts` defining `ProfileVisibility`, `ProfileAvatarColor`, `ProfileVisibilitySettings`, `UserProfileStats`, `ProfileSubscriptionItem`, `StoredUserProfileRecord`, `OwnerUserProfile`, `PublicUserProfile`, `UserProfile`, `UpdateUserProfileInput`, `ViewerRelationship`, and `ViewerRelationshipResolver`.
-- [ ] 2.2 Create `backend/src/i18n/userProfileMessages.ts` and register `UserProfileMessageKey` and translations in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
-- [ ] 2.3 Create `backend/src/services/userProfileValidation.ts` implementing input parsing/validation for profile updates and `:username` lookup normalization, with unit tests in `backend/src/services/userProfileValidation.test.ts` (`UT-01`).
-- [ ] 2.4 Create `backend/src/services/userProfileVisibility.ts` implementing `DEFAULT_VIEWER_RELATIONSHIP_RESOLVER`, `canViewField`, and `buildPublicProfile` / `buildOwnerProfile`, with unit tests in `backend/src/services/userProfileVisibility.test.ts` (`UT-02`).
+- [x] 2.1 Create `backend/src/types/userProfile.ts` defining `ProfileVisibility`, `ProfileAvatarColor`, `ProfileVisibilitySettings`, `UserProfileStats`, `ProfileSubscriptionItem`, `StoredUserProfileRecord`, `OwnerUserProfile`, `PublicUserProfile`, `UserProfile`, `UpdateUserProfileInput`, `ViewerRelationship`, and `ViewerRelationshipResolver`.
+- [x] 2.2 Create `backend/src/i18n/userProfileMessages.ts` and register `UserProfileMessageKey` and translations in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
+- [x] 2.3 Create `backend/src/services/userProfileValidation.ts` implementing input parsing/validation for profile updates and `:username` lookup normalization, with unit tests in `backend/src/services/userProfileValidation.test.ts` (`UT-01`).
+- [x] 2.4 Create `backend/src/services/userProfileVisibility.ts` implementing `DEFAULT_VIEWER_RELATIONSHIP_RESOLVER`, `canViewField`, and `buildPublicProfile` / `buildOwnerProfile`, with unit tests in `backend/src/services/userProfileVisibility.test.ts` (`UT-02`).
 
 ## Implementation details
 
@@ -43,8 +43,8 @@ Follow `techspec.md` sections **Implementation design → Primary interfaces**, 
 
 ### Unit tests (if applicable)
 
-- [ ] UT-01 - `userProfileValidation` validates displayName, bio, avatarColor, country, and visibility patch rules
-- [ ] UT-02 - `userProfileVisibility` enforces `private`, `friends`, and `public` across `owner`, `friend`, `authenticated`, and `blocked` relationships
+- [x] UT-01 - `userProfileValidation` validates displayName, bio, avatarColor, country, and visibility patch rules
+- [x] UT-02 - `userProfileVisibility` enforces `private`, `friends`, and `public` across `owner`, `friend`, `authenticated`, and `blocked` relationships
 
 ### Integration tests (if applicable)
 

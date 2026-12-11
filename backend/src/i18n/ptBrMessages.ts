@@ -1,5 +1,6 @@
 import type { MessageKey } from '../types/error';
 import { PT_BR_SERIES_AVAILABILITY_MESSAGES } from './seriesAvailabilityMessages';
+import { PT_BR_USER_PROFILE_MESSAGES } from './userProfileMessages';
 import { PT_BR_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
 
 export const PT_BR_MESSAGES: Record<MessageKey, string> = {
@@ -86,6 +87,7 @@ export const PT_BR_MESSAGES: Record<MessageKey, string> = {
   'subscriptions.alreadyActive': 'Você já possui uma assinatura ativa para este serviço de streaming.',
   'subscriptions.alreadyInactive': 'Esta assinatura já está inativa.',
   ...PT_BR_SERIES_AVAILABILITY_MESSAGES,
+  ...PT_BR_USER_PROFILE_MESSAGES,
   ...PT_BR_WATCH_STREAMING_MESSAGES,
   'upstream.rateLimited': 'O catálogo está temporariamente sobrecarregado. Tente novamente em alguns segundos.',
   'upstream.unavailable': 'O catálogo está temporariamente indisponível. Tente novamente mais tarde.',
