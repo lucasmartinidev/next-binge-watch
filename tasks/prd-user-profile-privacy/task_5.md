@@ -23,11 +23,11 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 5.1 Create `ProfileAvatar.tsx`, `ProfileVisibilityBadge.tsx`, and `ProfileHeaderCard.tsx` under `frontend/src/components/profile/` (including the reserved forward-compatible action slot for Delivery 2).
-- [ ] 5.2 Create `ProfileStatsCard.tsx` and `ProfileSubscriptionsCard.tsx` under `frontend/src/components/profile/` reusing `StreamingServiceLogo` and safe `rel="noopener noreferrer"` links.
-- [ ] 5.3 Create `ProfilePrivacyFields.tsx` and `ProfileEditModal.tsx` under `frontend/src/components/profile/` with accessible focus trapping, Escape dismissal, focus restoration, per-field/section visibility selectors, character counters, read-only private e-mail notice, and inline/`role="alert"` error handling.
-- [ ] 5.4 Create `frontend/src/views/UserProfileView.tsx`, register `<Route path="/u/:username" element={<ProtectedRoute><UserProfileView /></ProtectedRoute>} />` in `frontend/src/App.tsx`, and add the **My Profile** link to `/u/${user.username}` in `frontend/src/components/layout/AccountMenu.tsx`.
-- [ ] 5.5 Add component tests in `frontend/src/views/UserProfileView.test.tsx` (and `AccountMenu` test update) covering owner view, edit/privacy persistence, validation alerts, non-owner filtered view, all-private fallback, 404 state, `en`/`pt-BR` copy, and header navigation (`UT-06`, `UT-07`), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
+- [x] 5.1 Create `ProfileAvatar.tsx`, `ProfileVisibilityBadge.tsx`, and `ProfileHeaderCard.tsx` under `frontend/src/components/profile/` (including the reserved forward-compatible action slot for Delivery 2).
+- [x] 5.2 Create `ProfileStatsCard.tsx` and `ProfileSubscriptionsCard.tsx` under `frontend/src/components/profile/` reusing `StreamingServiceLogo` and safe `rel="noopener noreferrer"` links.
+- [x] 5.3 Create `ProfilePrivacyFields.tsx` and `ProfileEditModal.tsx` under `frontend/src/components/profile/` with accessible focus trapping, Escape dismissal, focus restoration, per-field/section visibility selectors, character counters, read-only private e-mail notice, and inline/`role="alert"` error handling.
+- [x] 5.4 Create `frontend/src/views/UserProfileView.tsx`, register `<Route path="/u/:username" element={<ProtectedRoute><UserProfileView /></ProtectedRoute>} />` in `frontend/src/App.tsx`, and add the **My Profile** link to `/u/${user.username}` in `frontend/src/components/layout/AccountMenu.tsx`.
+- [x] 5.5 Add component tests in `frontend/src/views/UserProfileView.test.tsx` (and `AccountMenu` test update) covering owner view, edit/privacy persistence, validation alerts, non-owner filtered view, all-private fallback, 404 state, `en`/`pt-BR` copy, and header navigation (`UT-06`, `UT-07`), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
 
 ## Implementation details
 
@@ -47,8 +47,8 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-06 - `useUserProfile` & `UserProfileView` + `ProfileEditModal` component tests
-- [ ] UT-07 - `AccountMenu` renders **My Profile** link pointing to `/u/:username`
+- [x] UT-06 - `useUserProfile` & `UserProfileView` + `ProfileEditModal` component tests
+- [x] UT-07 - `AccountMenu` renders **My Profile** link pointing to `/u/:username`
 
 ### Integration tests (if applicable)
 
