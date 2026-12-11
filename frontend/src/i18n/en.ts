@@ -4,6 +4,7 @@ import { LIST_EN_DICTIONARY } from './listEn';
 import { SERIES_AVAILABILITY_EN_DICTIONARY } from './seriesAvailabilityEn';
 import { STREAMING_SERVICES_EN_DICTIONARY } from './streamingServicesEn';
 import { SUBSCRIPTIONS_EN_DICTIONARY } from './subscriptionsEn';
+import { USER_PROFILE_EN_DICTIONARY } from './userProfileEn';
 import { WATCH_STREAMINGS_EN_DICTIONARY } from './watchStreamingsEn';
 
 export const EN_DICTIONARY = {
@@ -82,6 +83,7 @@ export const EN_DICTIONARY = {
   ...SUBSCRIPTIONS_EN_DICTIONARY,
   ...WATCH_STREAMINGS_EN_DICTIONARY,
   ...SERIES_AVAILABILITY_EN_DICTIONARY,
+  ...USER_PROFILE_EN_DICTIONARY,
 };
 
 export type TranslationDictionary = typeof EN_DICTIONARY;

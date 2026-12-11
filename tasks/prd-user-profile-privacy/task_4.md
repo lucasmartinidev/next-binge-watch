@@ -24,11 +24,11 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/userProfile.ts` mirroring the backend profile and patch contracts (`OwnerUserProfile`, `PublicUserProfile`, `UserProfile`, `UpdateUserProfileInput`).
-- [ ] 4.2 Create `frontend/src/services/userProfileApi.ts` (`getOwnProfile`, `getUserProfile`, `updateOwnProfile`) via `apiRequest` and add unit tests in `frontend/src/services/userProfileApi.test.ts` (`UT-04`).
-- [ ] 4.3 Create `frontend/src/i18n/userProfileEn.ts` and `frontend/src/i18n/userProfilePtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.4 Create `frontend/src/components/profile/userProfileUtils.ts` (initials derivation, locale date formatting, `hasVisibleDetails`, client-side form validation) with unit tests in `frontend/src/components/profile/userProfileUtils.test.ts` (`UT-05`).
-- [ ] 4.5 Create `frontend/src/hooks/useUserProfile.ts` (handling route `:username` changes cleanly, `404` `notFound` flag, error states, and `updateProfile` sync) with unit tests in `frontend/src/hooks/useUserProfile.test.tsx`.
+- [x] 4.1 Create `frontend/src/types/userProfile.ts` mirroring the backend profile and patch contracts (`OwnerUserProfile`, `PublicUserProfile`, `UserProfile`, `UpdateUserProfileInput`).
+- [x] 4.2 Create `frontend/src/services/userProfileApi.ts` (`getOwnProfile`, `getUserProfile`, `updateOwnProfile`) via `apiRequest` and add unit tests in `frontend/src/services/userProfileApi.test.ts` (`UT-04`).
+- [x] 4.3 Create `frontend/src/i18n/userProfileEn.ts` and `frontend/src/i18n/userProfilePtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.4 Create `frontend/src/components/profile/userProfileUtils.ts` (initials derivation, locale date formatting, `hasVisibleDetails`, client-side form validation) with unit tests in `frontend/src/components/profile/userProfileUtils.test.ts` (`UT-05`).
+- [x] 4.5 Create `frontend/src/hooks/useUserProfile.ts` (handling route `:username` changes cleanly, `404` `notFound` flag, error states, and `updateProfile` sync) with unit tests in `frontend/src/hooks/useUserProfile.test.tsx`.
 
 ## Implementation details
 
@@ -45,8 +45,8 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-04 - `userProfileApi` sends authenticated requests with locale and normalizes error envelopes
-- [ ] UT-05 - `userProfileUtils` derives initials, formats dates, validates form inputs, and detects all-private profiles
+- [x] UT-04 - `userProfileApi` sends authenticated requests with locale and normalizes error envelopes
+- [x] UT-05 - `userProfileUtils` derives initials, formats dates, validates form inputs, and detects all-private profiles
 
 ### Integration tests (if applicable)
 

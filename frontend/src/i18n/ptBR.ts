@@ -5,6 +5,7 @@ import { LIST_PT_BR_DICTIONARY } from './listPtBR';
 import { SERIES_AVAILABILITY_PT_BR_DICTIONARY } from './seriesAvailabilityPtBR';
 import { STREAMING_SERVICES_PT_BR_DICTIONARY } from './streamingServicesPtBR';
 import { SUBSCRIPTIONS_PT_BR_DICTIONARY } from './subscriptionsPtBR';
+import { USER_PROFILE_PT_BR_DICTIONARY } from './userProfilePtBR';
 import { WATCH_STREAMINGS_PT_BR_DICTIONARY } from './watchStreamingsPtBR';
 
 export const PT_BR_DICTIONARY: TranslationDictionary = {
@@ -83,4 +84,5 @@ export const PT_BR_DICTIONARY: TranslationDictionary = {
   ...SUBSCRIPTIONS_PT_BR_DICTIONARY,
   ...WATCH_STREAMINGS_PT_BR_DICTIONARY,
   ...SERIES_AVAILABILITY_PT_BR_DICTIONARY,
+  ...USER_PROFILE_PT_BR_DICTIONARY,
 };
