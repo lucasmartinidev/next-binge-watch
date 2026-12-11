@@ -9,6 +9,7 @@ import { SubscriptionRepository } from './data/subscriptionRepository';
 import { TtlCache } from './data/ttlCache';
 import { TvmazeClient } from './data/tvmazeClient';
 import { UserListRepository } from './data/userListRepository';
+import { UserProfileRepository } from './data/userProfileRepository';
 import { UserRepository } from './data/userRepository';
 import { WatchedEpisodeRepository } from './data/watchedEpisodeRepository';
 import { WatchStreamingRepository } from './data/watchStreamingRepository';
@@ -26,6 +27,7 @@ import { createSeriesAvailabilityRouter } from './routes/seriesAvailabilityRoute
 import { createSeriesRouter } from './routes/seriesRoutes';
 import { createStreamingServiceRouter } from './routes/streamingServiceRoutes';
 import { createSubscriptionRouter } from './routes/subscriptionRoutes';
+import { createUserProfileRouter } from './routes/userProfileRoutes';
 import { createUserRouter } from './routes/userRoutes';
 import { createWatchStreamingRouter } from './routes/watchStreamingRoutes';
 import { createWatchlistRouter } from './routes/watchlistRoutes';
@@ -44,6 +46,7 @@ import { StreamingServiceService } from './services/streamingServiceService';
 import { SubscriptionService } from './services/subscriptionService';
 import { UserListService } from './services/userListService';
 import { UserManagementService } from './services/userManagementService';
+import { UserProfileService } from './services/userProfileService';
 import { WatchStreamingService } from './services/watchStreamingService';
 import { WatchlistService } from './services/watchlistService';
 
@@ -81,6 +84,7 @@ export function registerApiRouters(app: Express, deps: AppDependencies): void {
   const userListService = new UserListService({ userListRepo, membershipRepo, watchlistService, watchedEpisodeRepo, tvmaze: tvmazeClient, membershipService });
   app.use('/api', createAuthRouter({ authService, sessionTtlDays, isProduction: deps.auth?.isProduction ?? false }));
   app.use('/api', createUserRouter(new UserManagementService({ userRepo, sessionRepo, passwordService })));
+  app.use('/api', createUserProfileRouter(new UserProfileService({ store: new UserProfileRepository(deps.db) })));
   app.use('/api', createSearchRouter(new SearchService(tvmazeClient, watchlistRepo, membershipService)));
   app.use('/api', createSeriesRouter(new SeriesService(tvmazeClient, watchlistRepo, watchedEpisodeRepo).withMembershipService(membershipService).withWatchStreamingService(watchStreamingService).withAvailabilityService(seriesAvailabilityService)));
   app.use('/api', createPersonRouter(new PersonService(tvmazeClient, membershipService)));

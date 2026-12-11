@@ -23,11 +23,11 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/userProfileQueries.ts` and `backend/src/data/userProfileRowMapper.ts` with parameterized SQL queries and pure mappers for profile rows, watching stats, and active subscriptions (non-billing projection).
-- [ ] 3.2 Create `backend/src/data/userProfileRepository.ts` implementing `UserProfileStore` (`findByUserId`, `findByLowerUsername`, `updateForUser`, `getWatchingStats`, `listActiveSubscriptions`).
-- [ ] 3.3 Create `backend/src/services/userProfileService.ts` orchestrating `getOwnProfile`, `getProfileByUsername`, and `updateOwnProfile` with injectable `ViewerRelationshipResolver`, conditional stats/subscriptions queries, and structured audit logging, plus unit tests in `backend/src/services/userProfileService.test.ts` (`UT-03`).
-- [ ] 3.4 Create `backend/src/routes/userProfileRoutes.ts` (`GET /api/profile`, `PATCH /api/profile`, `GET /api/profiles/:username` with `requireAuth`) and wire it in `backend/src/registerApiRouters.ts`.
-- [ ] 3.5 Add Supertest + PostgreSQL integration tests in `backend/src/routes/userProfileRoutes.test.ts` covering authentication, validation, persistence, live stats/subscriptions aggregation, privacy filtering, anti-leakage, and inactive/unknown `404` (`IT-03`, `IT-04`), then run `npm test` and `npm run build` in `backend/`.
+- [x] 3.1 Create `backend/src/data/userProfileQueries.ts` and `backend/src/data/userProfileRowMapper.ts` with parameterized SQL queries and pure mappers for profile rows, watching stats, and active subscriptions (non-billing projection).
+- [x] 3.2 Create `backend/src/data/userProfileRepository.ts` implementing `UserProfileStore` (`findByUserId`, `findByLowerUsername`, `updateForUser`, `getWatchingStats`, `listActiveSubscriptions`).
+- [x] 3.3 Create `backend/src/services/userProfileService.ts` orchestrating `getOwnProfile`, `getProfileByUsername`, and `updateOwnProfile` with injectable `ViewerRelationshipResolver`, conditional stats/subscriptions queries, and structured audit logging, plus unit tests in `backend/src/services/userProfileService.test.ts` (`UT-03`).
+- [x] 3.4 Create `backend/src/routes/userProfileRoutes.ts` (`GET /api/profile`, `PATCH /api/profile`, `GET /api/profiles/:username` with `requireAuth`) and wire it in `backend/src/registerApiRouters.ts`.
+- [x] 3.5 Add Supertest + PostgreSQL integration tests in `backend/src/routes/userProfileRoutes.test.ts` covering authentication, validation, persistence, live stats/subscriptions aggregation, privacy filtering, anti-leakage, and inactive/unknown `404` (`IT-03`, `IT-04`), then run `npm test` and `npm run build` in `backend/`.
 
 ## Implementation details
 
@@ -46,12 +46,12 @@ Follow `techspec.md` sections **System architecture → Component overview (Back
 
 ### Unit tests (if applicable)
 
-- [ ] UT-03 - `UserProfileService` orchestrates own profile, cross-user filtering, lazy stats/subscriptions loading, and inactive/blocked `404`
+- [x] UT-03 - `UserProfileService` orchestrates own profile, cross-user filtering, lazy stats/subscriptions loading, and inactive/blocked `404`
 
 ### Integration tests (if applicable)
 
-- [ ] IT-03 - `GET /api/profile` & `PATCH /api/profile` authentication, persistence, and validation
-- [ ] IT-04 - `GET /api/profiles/:username` case-insensitive lookup, live stats/subscriptions, privacy filtering, and anti-leakage
+- [x] IT-03 - `GET /api/profile` & `PATCH /api/profile` authentication, persistence, and validation
+- [x] IT-04 - `GET /api/profiles/:username` case-insensitive lookup, live stats/subscriptions, privacy filtering, and anti-leakage
 
 ### E2E tests (if applicable)
 
