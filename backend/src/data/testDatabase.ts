@@ -17,7 +17,7 @@ export function getTestDatabaseUrl(): string {
 
 export async function resetTestDatabase(db: DatabaseClient): Promise<string> {
   await db.query(
-    'TRUNCATE TABLE series_streaming_availability, user_series_watch_streamings, user_streaming_subscriptions, user_sessions, streaming_services, custom_list_series, custom_list_people, watched_episodes, watchlist_items, user_lists, user_preferences, users CASCADE',
+    'TRUNCATE TABLE series_streaming_availability, user_series_watch_streamings, user_streaming_subscriptions, user_profiles, user_sessions, streaming_services, custom_list_series, custom_list_people, watched_episodes, watchlist_items, user_lists, user_preferences, users CASCADE',
   );
   await seedStreamingServices(db);
   return seedInitialAdmin(db, TEST_BCRYPT_ROUNDS);

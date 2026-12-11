@@ -1,6 +1,7 @@
 import type { CreateStoredUserInput, StoredUser, UpdateStoredUserPatch } from '../types/user';
 import type { DatabaseClient } from './database';
 import { ensurePrimaryListsForUser } from './initialAdminSeed';
+import { ensureUserProfileForUser } from './userProfileSeed';
 import { mapUserRow, toPublicUser } from './userRowMapper';
 
 export { toPublicUser };
@@ -52,6 +53,7 @@ export class UserRepository {
         [input.id, input.username, input.email, input.clientSalt, input.passwordHash, input.role, now, now],
       );
       await ensurePrimaryListsForUser(client, input.id);
+      await ensureUserProfileForUser(client, input.id);
       await client.query('COMMIT');
       return mapUserRow(inserted.rows[0] as Record<string, unknown>);
     } catch (error: unknown) {

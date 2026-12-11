@@ -23,10 +23,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 1.1 Create `backend/migrations/1764900000000_user-profiles.ts` implementing reversible `up` (table, `ON DELETE CASCADE` FK, `CHECK` constraints, defaults, and `INSERT ... SELECT ... ON CONFLICT DO NOTHING` backfill) and `down` (`dropTable('user_profiles')`).
-- [ ] 1.2 Create `backend/src/data/userProfileSeed.ts` exporting `ensureUserProfileForUser(runner, userId)` and invoke it inside `seedInitialAdmin` (`backend/src/data/initialAdminSeed.ts`) and `UserRepository.createWithPrimaryLists` (`backend/src/data/userRepository.ts`).
-- [ ] 1.3 Update `backend/src/data/testDatabase.ts` to include `user_profiles` in `resetTestDatabase` `TRUNCATE TABLE ... CASCADE`.
-- [ ] 1.4 Add PostgreSQL integration tests in `backend/src/data/migrationUserProfiles.test.ts` covering migration `up`/`down`/re-`up`, backfill defaults, and automatic creation on user creation and initial admin seeding (`IT-01`, `IT-02`).
+- [x] 1.1 Create `backend/migrations/1764900000000_user-profiles.ts` implementing reversible `up` (table, `ON DELETE CASCADE` FK, `CHECK` constraints, defaults, and `INSERT ... SELECT ... ON CONFLICT DO NOTHING` backfill) and `down` (`dropTable('user_profiles')`).
+- [x] 1.2 Create `backend/src/data/userProfileSeed.ts` exporting `ensureUserProfileForUser(runner, userId)` and invoke it inside `seedInitialAdmin` (`backend/src/data/initialAdminSeed.ts`) and `UserRepository.createWithPrimaryLists` (`backend/src/data/userRepository.ts`).
+- [x] 1.3 Update `backend/src/data/testDatabase.ts` to include `user_profiles` in `resetTestDatabase` `TRUNCATE TABLE ... CASCADE`.
+- [x] 1.4 Add PostgreSQL integration tests in `backend/src/data/migrationUserProfiles.test.ts` covering migration `up`/`down`/re-`up`, backfill defaults, and automatic creation on user creation and initial admin seeding (`IT-01`, `IT-02`).
 
 ## Implementation details
 
@@ -44,8 +44,8 @@ Not applicable (schema migration and PostgreSQL seeding behavior are validated v
 
 ### Integration tests (if applicable)
 
-- [ ] IT-01 - Reversible migration `1764900000000_user-profiles` backfill and rollback
-- [ ] IT-02 - Automatic profile creation on `UserManagementService.createUser` and `seedInitialAdmin`
+- [x] IT-01 - Reversible migration `1764900000000_user-profiles` backfill and rollback
+- [x] IT-02 - Automatic profile creation on `UserManagementService.createUser` and `seedInitialAdmin`
 
 ### E2E tests (if applicable)
 

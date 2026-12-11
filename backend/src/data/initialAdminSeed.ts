@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { loadAuthConfig } from '../config/authConfig';
 import { getPrimaryListCopy, PRIMARY_LIST_DEFAULTS } from '../config/listCatalog';
 import type { DatabaseClient } from './database';
+import { ensureUserProfileForUser } from './userProfileSeed';
 
 type QueryRunner = Pick<DatabaseClient, 'query'>;
 const DEFAULT_BCRYPT_ROUNDS = 10;
@@ -28,6 +29,7 @@ export async function seedInitialAdmin(runner: QueryRunner, rounds = DEFAULT_BCR
   if (existing.rows[0]) {
     const userId = String(existing.rows[0].id);
     await ensurePrimaryListsForUser(runner, userId);
+    await ensureUserProfileForUser(runner, userId);
     return userId;
   }
   const userId = randomUUID();
@@ -40,5 +42,6 @@ export async function seedInitialAdmin(runner: QueryRunner, rounds = DEFAULT_BCR
     [userId, initialAdmin.username, initialAdmin.email.toLowerCase(), clientSalt, passwordHash, initialAdmin.role],
   );
   await ensurePrimaryListsForUser(runner, userId);
+  await ensureUserProfileForUser(runner, userId);
   return userId;
 }
