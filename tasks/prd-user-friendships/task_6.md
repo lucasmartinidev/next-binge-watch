@@ -22,9 +22,9 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/helpers/friendshipHelper.ts` with clean helpers for seeding/cleaning E2E friendship test users and verifying responsive bilingual rendering.
-- [ ] 6.2 Create `e2e/user-friendships.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04`.
-- [ ] 6.3 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and execute `cd e2e && npx playwright test user-friendships.spec.ts` plus the full Playwright regression suite to confirm zero regressions.
+- [x] 6.1 Create `e2e/helpers/friendshipHelper.ts` with clean helpers for seeding/cleaning E2E friendship test users and verifying responsive bilingual rendering.
+- [x] 6.2 Create `e2e/user-friendships.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04`.
+- [x] 6.3 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and execute `cd e2e && npx playwright test user-friendships.spec.ts` plus the full Playwright regression suite to confirm zero regressions.
 
 ## Implementation details
 
@@ -52,10 +52,10 @@ Not applicable (covered in Tasks 1.0 and 3.0).
 
 ### E2E tests (if applicable)
 
-- [ ] E2E-01 - Exact username lookup (vs partial/inactive) and friend invite with optional message + cancel/decline + header badge
-- [ ] E2E-02 - Accept friend request activates live `friends`-only profile sections; unfriend revokes access
-- [ ] E2E-03 - Block removes friendship/requests, enforces `404` isolation on blocked user, and unblock restores `none`
-- [ ] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` mobile & `1280px+` desktop) `/friends` hub and `/u/:username` actions
+- [x] E2E-01 - Exact username lookup (vs partial/inactive) and friend invite with optional message + cancel/decline + header badge
+- [x] E2E-02 - Accept friend request activates live `friends`-only profile sections; unfriend revokes access
+- [x] E2E-03 - Block removes friendship/requests, enforces `404` isolation on blocked user, and unblock restores `none`
+- [x] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` mobile & `1280px+` desktop) `/friends` hub and `/u/:username` actions
 
 ## Relevant files
 
