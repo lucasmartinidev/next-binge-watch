@@ -4,6 +4,7 @@ import {
   formatMemberSince,
   getProfileInitials,
   hasVisibleProfileDetails,
+  resolveProfileErrorTarget,
   validateProfileFormFields,
 } from './userProfileUtils';
 
@@ -49,5 +50,8 @@ describe('userProfileUtils (UT-05)', () => {
     expect(validateProfileFormFields({ displayName: 'a'.repeat(61), bio: '', country: '' })).toBe('profileErrorDisplayNameTooLong');
     expect(validateProfileFormFields({ displayName: '', bio: 'b'.repeat(281), country: '' })).toBe('profileErrorBioTooLong');
     expect(validateProfileFormFields({ displayName: '', bio: '', country: 'BRA' })).toBe('profileErrorInvalidCountry');
+    expect(resolveProfileErrorTarget('profileErrorDisplayNameTooLong')).toBe('displayName');
+    expect(resolveProfileErrorTarget('profileErrorBioTooLong')).toBe('bio');
+    expect(resolveProfileErrorTarget('profileErrorInvalidCountry')).toBe('country');
   });
 });

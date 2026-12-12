@@ -4,19 +4,21 @@ import type { ProfileVisibility, ProfileVisibilityKey, ProfileVisibilitySettings
 type VisibilitySelectProps = {
   id: string;
   label: string;
+  ariaLabel?: string;
   value: ProfileVisibility;
   onChange: (value: ProfileVisibility) => void;
 };
 
-export function VisibilitySelect({ id, label, value, onChange }: VisibilitySelectProps) {
+export function VisibilitySelect({ id, label, ariaLabel, value, onChange }: VisibilitySelectProps) {
   const { t } = useI18n();
   return (
-    <div className="flex items-center justify-between gap-2">
+    <div className="flex shrink-0 items-center justify-between gap-2">
       <label htmlFor={id} className="text-xs font-medium text-ds-muted">
         {label}
       </label>
       <select
         id={id}
+        aria-label={ariaLabel}
         value={value}
         onChange={(event) => onChange(event.target.value as ProfileVisibility)}
         className="min-h-[36px] rounded-control border border-ds-border bg-ds-elevated px-2.5 py-1 text-xs font-semibold text-ds-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"
@@ -44,7 +46,9 @@ export function ProfileSectionPrivacyFields({ baseId, email, visibility, onChang
         {t('profileSectionsGroupHeading')}
       </legend>
       <div className="rounded-control border border-ds-border/60 bg-ds-surface/70 px-3 py-2 text-xs">
-        <p className="font-semibold text-ds-text">{t('profileEmailPrivateLabel')}: <span className="font-normal text-ds-muted">{email}</span></p>
+        <p className="font-semibold text-ds-text">
+          {t('profileEmailPrivateLabel')}: <span className="break-all font-normal text-ds-muted">{email}</span>
+        </p>
         <p className="mt-0.5 text-ds-muted">{t('profileEmailPrivateHint')}</p>
       </div>
       <VisibilitySelect id={`${baseId}-vis-memberSince`} label={t('profileMemberSinceLabel')} value={visibility.memberSince} onChange={(val) => onChangeVisibility('memberSince', val)} />

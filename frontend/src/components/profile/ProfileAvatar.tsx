@@ -7,17 +7,20 @@ type ProfileAvatarProps = {
   displayName: string | null;
   username: string;
   avatarColor: ProfileAvatarColor | null;
+  size?: 'sm' | 'lg';
 };
 
-export function ProfileAvatar({ displayName, username, avatarColor }: ProfileAvatarProps) {
+export function ProfileAvatar({ displayName, username, avatarColor, size = 'lg' }: ProfileAvatarProps) {
+  const boxClass = size === 'sm' ? 'h-11 w-11 text-sm' : 'h-20 w-20 text-2xl';
+  const iconClass = size === 'sm' ? 'h-5 w-5' : 'h-9 w-9';
   if (avatarColor === null) {
     return (
       <div
         aria-hidden="true"
         data-testid="profile-avatar-neutral"
-        className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-ds-border bg-ds-elevated text-ds-muted"
+        className={`flex shrink-0 items-center justify-center rounded-full border border-ds-border bg-ds-elevated text-ds-muted ${boxClass}`}
       >
-        <User className="h-9 w-9" />
+        <User className={iconClass} />
       </div>
     );
   }
@@ -26,8 +29,8 @@ export function ProfileAvatar({ displayName, username, avatarColor }: ProfileAva
   return (
     <div
       aria-hidden="true"
-      data-testid="profile-avatar-colored"
-      className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 font-display text-2xl font-bold ${palette.pill}`}
+      data-testid={size === 'sm' ? 'profile-avatar-preview' : 'profile-avatar-colored'}
+      className={`flex shrink-0 items-center justify-center rounded-full border-2 font-display font-bold ${boxClass} ${palette.pill}`}
     >
       {initials}
     </div>

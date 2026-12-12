@@ -38,6 +38,14 @@ export type ProfileFormValidationKey =
   | 'profileErrorBioTooLong'
   | 'profileErrorInvalidCountry';
 
+export type ProfileErrorTarget = 'displayName' | 'bio' | 'country' | 'form' | null;
+
+export function resolveProfileErrorTarget(key: ProfileFormValidationKey): ProfileErrorTarget {
+  if (key === 'profileErrorDisplayNameTooLong') return 'displayName';
+  if (key === 'profileErrorBioTooLong') return 'bio';
+  return 'country';
+}
+
 export function validateProfileFormFields(input: {
   displayName: string;
   bio: string;
