@@ -2,7 +2,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Database migration for friendships, pending requests, and user blocks
+- [x] 1.0 Database migration for friendships, pending requests, and user blocks
 - [ ] 2.0 Backend friendship types, i18n messages, validation, and profile visibility evolution
 - [ ] 3.0 Backend friendship repository, relationship resolver, service, and HTTP routes
 - [ ] 4.0 Frontend friendship types, API client, i18n, summary context, hooks, and header badge
