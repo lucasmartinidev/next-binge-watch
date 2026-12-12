@@ -22,8 +22,8 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/user-friend-circles.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04`.
-- [ ] 6.2 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and run `cd e2e && npx playwright test user-friend-circles.spec.ts` plus full regression suite.
+- [x] 6.1 Create `e2e/user-friend-circles.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04`.
+- [x] 6.2 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and run `cd e2e && npx playwright test user-friend-circles.spec.ts` plus full regression suite.
 
 ## Implementation details
 
@@ -51,10 +51,10 @@ Not applicable (covered in Tasks 1.0 and 3.0).
 
 ### E2E tests (if applicable)
 
-- [ ] E2E-01 - Circle CRUD, duplicate validation, many-to-many assignment, and zero-collateral delete
-- [ ] E2E-02 - My Friends circle filtering (`All`, circle chip, `Uncategorized`) combined with text search
-- [ ] E2E-03 - Strict owner-only privacy isolation and automatic cleanup on Unfriend/Block
-- [ ] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` & `1280px+`) Circles tab and modals
+- [x] E2E-01 - Circle CRUD, duplicate validation, many-to-many assignment, and zero-collateral delete
+- [x] E2E-02 - My Friends circle filtering (`All`, circle chip, `Uncategorized`) combined with text search
+- [x] E2E-03 - Strict owner-only privacy isolation and automatic cleanup on Unfriend/Block
+- [x] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` & `1280px+`) Circles tab and modals
 
 ## Relevant files
 
