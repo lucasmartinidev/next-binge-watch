@@ -22,10 +22,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/friendCircleQueries.ts`, `backend/src/data/friendCircleRowMapper.ts`, and `backend/src/data/friendCircleRepository.ts` (including `createCircleCleanupHook()`).
-- [ ] 3.2 Create `backend/src/services/friendCircleService.ts` with unit tests in `backend/src/services/friendCircleService.test.ts` (`UT-02`).
-- [ ] 3.3 Create `backend/src/routes/friendCircleRoutes.ts` (`requireAuth`) and wire `FriendCircleService`, `createFriendCircleRouter`, and `createCircleCleanupHook()` into `backend/src/registerApiRouters.ts`.
-- [ ] 3.4 Add Supertest + PostgreSQL integration tests in `backend/src/routes/friendCircleRoutes.test.ts` covering `IT-02` and `IT-03`, then run `npm test` and `npm run build` in `backend/`.
+- [x] 3.1 Create `backend/src/data/friendCircleQueries.ts`, `backend/src/data/friendCircleRowMapper.ts`, and `backend/src/data/friendCircleRepository.ts` (including `createCircleCleanupHook()`).
+- [x] 3.2 Create `backend/src/services/friendCircleService.ts` with unit tests in `backend/src/services/friendCircleService.test.ts` (`UT-02`).
+- [x] 3.3 Create `backend/src/routes/friendCircleRoutes.ts` (`requireAuth`) and wire `FriendCircleService`, `createFriendCircleRouter`, and `createCircleCleanupHook()` into `backend/src/registerApiRouters.ts`.
+- [x] 3.4 Add Supertest + PostgreSQL integration tests in `backend/src/routes/friendCircleRoutes.test.ts` covering `IT-02` and `IT-03`, then run `npm test` and `npm run build` in `backend/`.
 
 ## Implementation details
 
@@ -43,12 +43,12 @@ Follow `techspec.md` sections **System architecture → Component overview (Back
 
 ### Unit tests (if applicable)
 
-- [ ] UT-02 - `FriendCircleService` enforces per-owner uniqueness, friend-only membership, owner-only `404` isolation, and zero-collateral deletion
+- [x] UT-02 - `FriendCircleService` enforces per-owner uniqueness, friend-only membership, owner-only `404` isolation, and zero-collateral deletion
 
 ### Integration tests (if applicable)
 
-- [ ] IT-02 - Circle CRUD, many-to-many assignment, cross-owner `404` privacy isolation, and zero-collateral delete
-- [ ] IT-03 - Transactional circle cleanup on Unfriend and Block
+- [x] IT-02 - Circle CRUD, many-to-many assignment, cross-owner `404` privacy isolation, and zero-collateral delete
+- [x] IT-03 - Transactional circle cleanup on Unfriend and Block
 
 ### E2E tests (if applicable)
 
