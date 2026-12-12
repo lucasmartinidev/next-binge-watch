@@ -22,10 +22,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 5.1 Create `CircleFormModal.tsx`, `CircleMembersModal.tsx`, and `FriendCirclesAssignModal.tsx` under `frontend/src/components/friends/`.
-- [ ] 5.2 Create `CircleFilterBar.tsx` and `CirclesPanel.tsx` under `frontend/src/components/friends/`.
-- [ ] 5.3 Update `FriendsTabBar.tsx`, `MyFriendsPanel.tsx`, and `frontend/src/views/FriendsView.tsx` to integrate the **Circles** tab, **My Friends** circle filtering + quick assignment, and automatic circle reload on Unfriend/Block.
-- [ ] 5.4 Expand `frontend/src/views/FriendsView.test.tsx` (`UT-05`) and run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
+- [x] 5.1 Create `CircleFormModal.tsx`, `CircleMembersModal.tsx`, and `FriendCirclesAssignModal.tsx` under `frontend/src/components/friends/`.
+- [x] 5.2 Create `CircleFilterBar.tsx` and `CirclesPanel.tsx` under `frontend/src/components/friends/`.
+- [x] 5.3 Update `FriendsTabBar.tsx`, `MyFriendsPanel.tsx`, and `frontend/src/views/FriendsView.tsx` to integrate the **Circles** tab, **My Friends** circle filtering + quick assignment, and automatic circle reload on Unfriend/Block.
+- [x] 5.4 Expand `frontend/src/views/FriendsView.test.tsx` (`UT-05`) and run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
 
 ## Implementation details
 
@@ -43,7 +43,7 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-05 - `CirclesPanel`, `CircleFilterBar`, modals, and `FriendsView` integration component tests
+- [x] UT-05 - `CirclesPanel`, `CircleFilterBar`, modals, and `FriendsView` integration component tests
 
 ### Integration tests (if applicable)
 

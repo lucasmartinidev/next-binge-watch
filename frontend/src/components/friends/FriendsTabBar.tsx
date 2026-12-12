@@ -1,19 +1,21 @@
 import { useI18n } from '@/hooks/useI18n';
 
-export type FriendsTabId = 'friends' | 'requests' | 'add' | 'blocked';
+export type FriendsTabId = 'friends' | 'circles' | 'requests' | 'add' | 'blocked';
 
 type FriendsTabBarProps = {
   activeTab: FriendsTabId;
   friendsCount: number;
+  circlesCount: number;
   incomingCount: number;
   blockedCount: number;
   onSelect: (tab: FriendsTabId) => void;
 };
 
-export function FriendsTabBar({ activeTab, friendsCount, incomingCount, blockedCount, onSelect }: FriendsTabBarProps) {
+export function FriendsTabBar({ activeTab, friendsCount, circlesCount, incomingCount, blockedCount, onSelect }: FriendsTabBarProps) {
   const { t } = useI18n();
   const tabs: Array<{ id: FriendsTabId; label: string; count?: number }> = [
     { id: 'friends', label: t('friendsTabList'), count: friendsCount },
+    { id: 'circles', label: t('friendsTabCircles'), count: circlesCount },
     { id: 'requests', label: t('friendsTabRequests'), count: incomingCount },
     { id: 'add', label: t('friendsTabAdd') },
     { id: 'blocked', label: t('friendsTabBlocked'), count: blockedCount },

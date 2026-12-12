@@ -3,8 +3,18 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '@/i18n/I18nContext';
+import * as friendCircleApi from '@/services/friendCircleApi';
 import * as friendshipApi from '@/services/friendshipApi';
 import { FriendsView } from './FriendsView';
+
+vi.mock('@/services/friendCircleApi', () => ({
+  listCircles: vi.fn(),
+  createCircle: vi.fn(),
+  updateCircle: vi.fn(),
+  deleteCircle: vi.fn(),
+  setCircleMembers: vi.fn(),
+  setFriendCircles: vi.fn(),
+}));
 
 vi.mock('@/services/friendshipApi', () => ({
   listFriends: vi.fn(),
@@ -44,6 +54,9 @@ describe('FriendsView (UT-06)', () => {
     });
     vi.mocked(friendshipApi.listBlockedUsers).mockResolvedValue([
       { userId: 'u5', username: 'spammer', blockedAt: '2026-12-09T00:00:00.000Z' },
+    ]);
+    vi.mocked(friendCircleApi.listCircles).mockResolvedValue([
+      { id: 'c1', name: 'English Class', color: 'violet', description: null, memberCount: 1, memberUserIds: ['u2'], members: [{ userId: 'u2', username: 'alice', displayName: 'Alice', avatarColor: 'violet' }], createdAt: '2026-12-01T00:00:00.000Z', updatedAt: '2026-12-01T00:00:00.000Z' },
     ]);
   });
 
@@ -85,5 +98,27 @@ describe('FriendsView (UT-06)', () => {
     await user.type(screen.getByLabelText('Optional note'), 'Classmate');
     await user.click(screen.getByRole('button', { name: 'Send Request' }));
     await waitFor(() => expect(friendshipApi.sendFriendRequest).toHaveBeenCalledWith({ targetUserId: 'u6', message: 'Classmate' }, 'en'));
+  });
+
+  it('UT-05: supports Circles tab CRUD, My Friends circle filter chips, and FriendCirclesAssignModal', async () => {
+    const user = userEvent.setup();
+    vi.mocked(friendCircleApi.createCircle).mockResolvedValue({
+      id: 'c2', name: 'Family', color: 'cyan', description: null, memberCount: 0, memberUserIds: [], members: [], createdAt: '2026-12-12T00:00:00Z', updatedAt: '2026-12-12T00:00:00Z',
+    });
+    vi.mocked(friendCircleApi.setFriendCircles).mockResolvedValue([]);
+    renderFriends();
+    expect(await screen.findByText('Alice')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Uncategorized' }));
+    expect(screen.queryByText('Alice')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'All' }));
+    expect(screen.getByText('Alice')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Circles' }));
+    await user.click(screen.getByRole('button', { name: 'Save Circles' }));
+    await waitFor(() => expect(friendCircleApi.setFriendCircles).toHaveBeenCalledWith('u2', ['c1'], 'en'));
+    await user.click(screen.getByRole('tab', { name: /Circles/i }));
+    await user.click(screen.getByRole('button', { name: 'New Circle' }));
+    await user.type(screen.getByLabelText('Circle Name'), 'Family');
+    await user.click(screen.getByRole('button', { name: 'Save Circle' }));
+    await waitFor(() => expect(friendCircleApi.createCircle).toHaveBeenCalledWith({ name: 'Family', color: 'cyan', description: null }, 'en'));
   });
 });
