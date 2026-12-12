@@ -1,5 +1,6 @@
 import { AUTH_EN_DICTIONARY } from './authEn';
 import { COLLABORATIONS_EN_DICTIONARY } from './collaborationsEn';
+import { FRIEND_CIRCLE_EN_DICTIONARY } from './friendCircleEn';
 import { FRIENDSHIP_EN_DICTIONARY } from './friendshipEn';
 import { LIST_EN_DICTIONARY } from './listEn';
 import { SERIES_AVAILABILITY_EN_DICTIONARY } from './seriesAvailabilityEn';
@@ -86,6 +87,7 @@ export const EN_DICTIONARY = {
   ...SERIES_AVAILABILITY_EN_DICTIONARY,
   ...USER_PROFILE_EN_DICTIONARY,
   ...FRIENDSHIP_EN_DICTIONARY,
+  ...FRIEND_CIRCLE_EN_DICTIONARY,
 };
 
 export type TranslationDictionary = typeof EN_DICTIONARY;

@@ -23,10 +23,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/friendCircle.ts` and `frontend/src/services/friendCircleApi.ts` with unit tests in `frontend/src/services/friendCircleApi.test.ts` (`UT-03`).
-- [ ] 4.2 Create `frontend/src/i18n/friendCircleEn.ts` and `frontend/src/i18n/friendCirclePtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.3 Create `frontend/src/hooks/useFriendCircles.ts` managing owner circles and CRUD/membership mutations.
-- [ ] 4.4 Create `frontend/src/components/friends/CircleFriendPicker.tsx` with unit tests in `frontend/src/components/friends/CircleFriendPicker.test.tsx` (`UT-04`).
+- [x] 4.1 Create `frontend/src/types/friendCircle.ts` and `frontend/src/services/friendCircleApi.ts` with unit tests in `frontend/src/services/friendCircleApi.test.ts` (`UT-03`).
+- [x] 4.2 Create `frontend/src/i18n/friendCircleEn.ts` and `frontend/src/i18n/friendCirclePtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.3 Create `frontend/src/hooks/useFriendCircles.ts` managing owner circles and CRUD/membership mutations.
+- [x] 4.4 Create `frontend/src/components/friends/CircleFriendPicker.tsx` with unit tests in `frontend/src/components/friends/CircleFriendPicker.test.tsx` (`UT-04`).
 
 ## Implementation details
 
@@ -43,8 +43,8 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-03 - `friendCircleApi` sends authenticated requests with locale and normalizes error envelopes
-- [ ] UT-04 - `CircleFriendPicker` filters by circle, bulk-selects/deselects circle members into deduplicated individual IDs, and preserves snapshot semantics
+- [x] UT-03 - `friendCircleApi` sends authenticated requests with locale and normalizes error envelopes
+- [x] UT-04 - `CircleFriendPicker` filters by circle, bulk-selects/deselects circle members into deduplicated individual IDs, and preserves snapshot semantics
 
 ### Integration tests (if applicable)
 

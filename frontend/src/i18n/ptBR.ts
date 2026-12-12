@@ -1,6 +1,7 @@
 import type { TranslationDictionary } from './en';
 import { AUTH_PT_BR_DICTIONARY } from './authPtBR';
 import { COLLABORATIONS_PT_BR_DICTIONARY } from './collaborationsPtBR';
+import { FRIEND_CIRCLE_PT_BR_DICTIONARY } from './friendCirclePtBR';
 import { FRIENDSHIP_PT_BR_DICTIONARY } from './friendshipPtBR';
 import { LIST_PT_BR_DICTIONARY } from './listPtBR';
 import { SERIES_AVAILABILITY_PT_BR_DICTIONARY } from './seriesAvailabilityPtBR';
@@ -87,4 +88,5 @@ export const PT_BR_DICTIONARY: TranslationDictionary = {
   ...SERIES_AVAILABILITY_PT_BR_DICTIONARY,
   ...USER_PROFILE_PT_BR_DICTIONARY,
   ...FRIENDSHIP_PT_BR_DICTIONARY,
+  ...FRIEND_CIRCLE_PT_BR_DICTIONARY,
 };
