@@ -20,6 +20,7 @@ function makePublicProfile(overrides: Partial<PublicUserProfile> = {}): PublicUs
     memberSince: null,
     stats: null,
     subscriptions: null,
+    relationship: { status: 'none', requestId: null, message: null, createdAt: null },
     ...overrides,
   };
 }

@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { AuthContext } from '@/hooks/authContextValue';
+import { FriendshipSummaryProvider } from '@/hooks/FriendshipSummaryContext';
 import { I18nProvider } from '@/i18n/I18nContext';
+import * as friendshipApi from '@/services/friendshipApi';
 import { AccountMenu } from './AccountMenu';
 import { ErrorState } from '../common/ErrorState';
 import { ApiStatusBadge } from './ApiStatusBadge';
@@ -93,5 +95,31 @@ describe('Layout and common components (UT-13)', () => {
       </AuthContext.Provider>,
     );
     expect(screen.getByRole('link', { name: 'My Profile' })).toHaveAttribute('href', '/u/lucas');
+  });
+
+  it('UT-05: renders Friends nav link with discreet pending badge and aria-label without polling', async () => {
+    localStorage.clear();
+    const spy = vi.spyOn(friendshipApi, 'getFriendshipSummary').mockResolvedValue({ pendingIncomingCount: 2, friendsCount: 1 });
+    render(
+      <AuthContext.Provider
+        value={{
+          user: { id: 'u1', username: 'lucas', email: 'l@e.com', role: 'USER', isActive: true, createdAt: '2026-01-01T00:00:00.000Z' },
+          isAuthenticated: true, loading: false, login: vi.fn(), loginAsDev: vi.fn(), logout: vi.fn(), refreshSession: vi.fn(),
+        }}
+      >
+        <I18nProvider>
+          <MemoryRouter>
+            <FriendshipSummaryProvider>
+              <Header />
+            </FriendshipSummaryProvider>
+          </MemoryRouter>
+        </I18nProvider>
+      </AuthContext.Provider>,
+    );
+    const friendsLink = await screen.findByRole('link', { name: /Friends \(2 pending requests\)/i });
+    expect(friendsLink).toHaveAttribute('href', '/friends');
+    expect(friendsLink).toHaveTextContent('2');
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
   });
 });

@@ -2,6 +2,7 @@ import { Tv } from 'lucide-react';
 import { useEffect, useRef, type RefObject } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { useFriendshipSummary } from '@/hooks/useFriendshipSummary';
 import { useI18n } from '@/hooks/useI18n';
 import { AccountMenu } from './AccountMenu';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -30,6 +31,23 @@ function navLinkClass({ isActive }: { isActive: boolean }): string {
   }`;
 }
 
+function FriendsNavLink() {
+  const { t } = useI18n();
+  const { summary } = useFriendshipSummary();
+  const count = summary.pendingIncomingCount;
+  const label = count > 0 ? t('navFriendsPendingBadge').replace('{count}', String(count)) : t('navFriends');
+  return (
+    <NavLink to="/friends" className={navLinkClass} aria-label={label}>
+      <span>{t('navFriends')}</span>
+      {count > 0 ? (
+        <span className="ml-1.5 inline-flex min-w-[20px] items-center justify-center rounded-full bg-ds-accent-2 px-1.5 py-0.5 text-[11px] font-bold leading-none text-ds-text">
+          {count}
+        </span>
+      ) : null}
+    </NavLink>
+  );
+}
+
 function PrimaryLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
   const { t } = useI18n();
   return (
@@ -38,6 +56,7 @@ function PrimaryLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
       {isAuthenticated ? <NavLink to="/watchlist" className={navLinkClass}>{t('navWatchlist')}</NavLink> : null}
       {isAuthenticated ? <NavLink to="/collaborations" className={navLinkClass}>{t('navCollaborations')}</NavLink> : null}
       {isAuthenticated ? <NavLink to="/subscriptions" className={navLinkClass}>{t('navSubscriptions')}</NavLink> : null}
+      {isAuthenticated ? <FriendsNavLink /> : null}
     </div>
   );
 }

@@ -29,6 +29,7 @@ const OWNER_PROFILE: OwnerUserProfile = {
 const PRIVATE_PUBLIC_PROFILE: PublicUserProfile = {
   userId: 'u2', username: 'alice', isOwner: false, displayName: null, avatarColor: null,
   bio: null, country: null, memberSince: null, stats: null, subscriptions: null,
+  relationship: { status: 'none', requestId: null, message: null, createdAt: null },
 };
 
 function renderProfileRoute(path = '/u/lucas') {

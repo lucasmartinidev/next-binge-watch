@@ -24,11 +24,11 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/friendship.ts` and update `frontend/src/types/userProfile.ts` to include `relationship: ProfileRelationshipSummary` on `PublicUserProfile`.
-- [ ] 4.2 Create `frontend/src/services/friendshipApi.ts` covering all friendship, request, lookup, summary, and block endpoints via `apiRequest`, with unit tests in `frontend/src/services/friendshipApi.test.ts` (`UT-04`).
-- [ ] 4.3 Create `frontend/src/i18n/friendshipEn.ts` and `frontend/src/i18n/friendshipPtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.4 Create `frontend/src/hooks/friendshipSummaryContextValue.ts`, `frontend/src/hooks/FriendshipSummaryContext.tsx` (fetching `getFriendshipSummary` on auth/route change and exposing `refreshSummary`, with zero `setInterval`), `frontend/src/hooks/useFriendshipSummary.ts`, `frontend/src/hooks/useFriendsHub.ts`, and `frontend/src/hooks/useUsernameLookup.ts`.
-- [ ] 4.5 Update `frontend/src/components/layout/Header.tsx` to render the authenticated **Friends** link with discreet pending-request badge and descriptive `aria-label`, and add unit tests in `frontend/src/components/layout/layoutAndCommon.test.tsx` (`UT-05`).
+- [x] 4.1 Create `frontend/src/types/friendship.ts` and update `frontend/src/types/userProfile.ts` to include `relationship: ProfileRelationshipSummary` on `PublicUserProfile`.
+- [x] 4.2 Create `frontend/src/services/friendshipApi.ts` covering all friendship, request, lookup, summary, and block endpoints via `apiRequest`, with unit tests in `frontend/src/services/friendshipApi.test.ts` (`UT-04`).
+- [x] 4.3 Create `frontend/src/i18n/friendshipEn.ts` and `frontend/src/i18n/friendshipPtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.4 Create `frontend/src/hooks/friendshipSummaryContextValue.ts`, `frontend/src/hooks/FriendshipSummaryContext.tsx` (fetching `getFriendshipSummary` on auth/route change and exposing `refreshSummary`, with zero `setInterval`), `frontend/src/hooks/useFriendshipSummary.ts`, `frontend/src/hooks/useFriendsHub.ts`, and `frontend/src/hooks/useUsernameLookup.ts`.
+- [x] 4.5 Update `frontend/src/components/layout/Header.tsx` to render the authenticated **Friends** link with discreet pending-request badge and descriptive `aria-label`, and add unit tests in `frontend/src/components/layout/layoutAndCommon.test.tsx` (`UT-05`).
 
 ## Implementation details
 
@@ -46,8 +46,8 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-04 - `friendshipApi` sends authenticated requests with locale and normalizes error envelopes
-- [ ] UT-05 - `FriendshipSummaryContext` & `Header` render discreet pending badge on login/navigation and update on refresh without background polling
+- [x] UT-04 - `friendshipApi` sends authenticated requests with locale and normalizes error envelopes
+- [x] UT-05 - `FriendshipSummaryContext` & `Header` render discreet pending badge on login/navigation and update on refresh without background polling
 
 ### Integration tests (if applicable)
 
