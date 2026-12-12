@@ -60,22 +60,40 @@ describe('UserProfileService (UT-03)', () => {
 
   it('loads stats and subscriptions when visible to friend or authenticated viewer', async () => {
     const record = makeRecord({ visibility: { ...makeRecord().visibility, stats: 'friends', subscriptions: 'public' } });
-    const resolver: ViewerRelationshipResolver = { resolve: vi.fn().mockResolvedValue('friend') };
+    const friendRel = { status: 'friends' as const, requestId: null, message: null, createdAt: '2026-12-01T00:00:00.000Z' };
+    const resolver: ViewerRelationshipResolver = {
+      resolve: vi.fn().mockResolvedValue({ kind: 'friend', relationship: friendRel }),
+    };
     const { store, service } = makeDeps(record, resolver);
     const result = await service.getProfileByUsername({ viewerUserId: 'u2', username: 'lucas' });
     expect(result.isOwner).toBe(false);
     expect(result.stats?.totalSeries).toBe(3);
+    if (!result.isOwner) expect(result.relationship).toEqual(friendRel);
     expect(store.getWatchingStats).toHaveBeenCalledTimes(1);
     expect(store.listActiveSubscriptions).toHaveBeenCalledTimes(1);
   });
 
-  it('returns identical NOT_FOUND for blank username, missing user, inactive user, or blocked relationship', async () => {
+  it('returns minimal null-fields profile for blocked_by_me without querying stats or subscriptions', async () => {
+    const blockedRel = { status: 'blocked_by_me' as const, requestId: null, message: null, createdAt: '2026-12-01T00:00:00.000Z' };
+    const record = makeRecord({ visibility: { ...makeRecord().visibility, stats: 'public', subscriptions: 'public' } });
+    const { store, service } = makeDeps(record, {
+      resolve: vi.fn().mockResolvedValue({ kind: 'blocked_by_me', relationship: blockedRel }),
+    });
+    const result = await service.getProfileByUsername({ viewerUserId: 'u2', username: 'lucas' });
+    expect(result).toMatchObject({ isOwner: false, displayName: null, avatarColor: null, stats: null, subscriptions: null, relationship: blockedRel });
+    expect(store.getWatchingStats).not.toHaveBeenCalled();
+    expect(store.listActiveSubscriptions).not.toHaveBeenCalled();
+  });
+
+  it('returns identical NOT_FOUND for blank username, missing user, inactive user, or blocked_by_target relationship', async () => {
     const empty = makeDeps(null).service;
     await expect(empty.getProfileByUsername({ viewerUserId: 'u2', username: '  ' })).rejects.toThrow(AppError);
     await expect(empty.getProfileByUsername({ viewerUserId: 'u2', username: 'ghost' })).rejects.toMatchObject({ messageKey: 'profile.notFound' });
     const inactive = makeDeps(makeRecord({ isActive: false })).service;
     await expect(inactive.getProfileByUsername({ viewerUserId: 'u2', username: 'lucas' })).rejects.toMatchObject({ messageKey: 'profile.notFound' });
-    const blocked = makeDeps(makeRecord(), { resolve: vi.fn().mockResolvedValue('blocked') }).service;
+    const blocked = makeDeps(makeRecord(), {
+      resolve: vi.fn().mockResolvedValue({ kind: 'blocked_by_target', relationship: null }),
+    }).service;
     await expect(blocked.getProfileByUsername({ viewerUserId: 'u2', username: 'lucas' })).rejects.toMatchObject({ messageKey: 'profile.notFound' });
   });
 

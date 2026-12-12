@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { StoredUserProfileRecord } from '../types/userProfile';
 import {
+  buildBlockedPublicProfile,
   buildOwnerProfile,
   buildPublicProfile,
   canViewField,
+  DEFAULT_RELATIONSHIP_SUMMARY,
   DEFAULT_VIEWER_RELATIONSHIP_RESOLVER,
 } from './userProfileVisibility';
 
@@ -41,16 +43,26 @@ describe('userProfileVisibility (UT-02)', () => {
     expect(canViewField('friends', 'friend')).toBe(true);
     expect(canViewField('friends', 'authenticated')).toBe(false);
     expect(canViewField('public', 'authenticated')).toBe(true);
-    expect(canViewField('public', 'blocked')).toBe(false);
+    expect(canViewField('public', 'blocked_by_me')).toBe(false);
+    expect(canViewField('public', 'blocked_by_target')).toBe(false);
   });
 
   it('resolves default relationship as owner for self and authenticated otherwise', async () => {
-    await expect(DEFAULT_VIEWER_RELATIONSHIP_RESOLVER.resolve('user-a', 'user-a')).resolves.toBe('owner');
-    await expect(DEFAULT_VIEWER_RELATIONSHIP_RESOLVER.resolve('user-b', 'user-a')).resolves.toBe('authenticated');
+    await expect(DEFAULT_VIEWER_RELATIONSHIP_RESOLVER.resolve('user-a', 'user-a')).resolves.toEqual({
+      kind: 'owner',
+      relationship: null,
+    });
+    await expect(DEFAULT_VIEWER_RELATIONSHIP_RESOLVER.resolve('user-b', 'user-a')).resolves.toEqual({
+      kind: 'authenticated',
+      relationship: DEFAULT_RELATIONSHIP_SUMMARY,
+    });
   });
 
   it('builds PublicUserProfile without email, visibility, or hidden fields for non-friends and reveals friends fields for friends', () => {
-    const forAuth = buildPublicProfile(SAMPLE_RECORD, SAMPLE_EXTRAS, 'authenticated');
+    const forAuth = buildPublicProfile(SAMPLE_RECORD, SAMPLE_EXTRAS, {
+      kind: 'authenticated',
+      relationship: DEFAULT_RELATIONSHIP_SUMMARY,
+    });
     expect(forAuth).toEqual({
       userId: 'user-a',
       username: 'alice',
@@ -62,19 +74,41 @@ describe('userProfileVisibility (UT-02)', () => {
       memberSince: null,
       stats: SAMPLE_EXTRAS.stats,
       subscriptions: null,
+      relationship: DEFAULT_RELATIONSHIP_SUMMARY,
     });
     expect('email' in forAuth).toBe(false);
     expect('visibility' in forAuth).toBe(false);
-    const forFriend = buildPublicProfile(SAMPLE_RECORD, SAMPLE_EXTRAS, 'friend');
+    const friendRel = { status: 'friends' as const, requestId: null, message: null, createdAt: '2026-12-01T00:00:00.000Z' };
+    const forFriend = buildPublicProfile(SAMPLE_RECORD, SAMPLE_EXTRAS, { kind: 'friend', relationship: friendRel });
     expect(forFriend.bio).toBe('Mystery fan');
     expect(forFriend.country).toBe('BR');
     expect(forFriend.subscriptions).toEqual(SAMPLE_EXTRAS.subscriptions);
     expect(forFriend.memberSince).toBeNull();
+    expect(forFriend.relationship).toEqual(friendRel);
   });
 
-  it('omits avatarColor when avatar visibility is private and builds full OwnerUserProfile for owner', () => {
+  it('omits avatarColor when avatar visibility is private, builds blocked minimal profile, and builds full OwnerUserProfile', () => {
     const privateRecord = { ...SAMPLE_RECORD, visibility: { ...SAMPLE_RECORD.visibility, avatar: 'private' as const } };
-    expect(buildPublicProfile(privateRecord, { stats: null, subscriptions: null }, 'authenticated').avatarColor).toBeNull();
+    expect(
+      buildPublicProfile(privateRecord, { stats: null, subscriptions: null }, {
+        kind: 'authenticated',
+        relationship: DEFAULT_RELATIONSHIP_SUMMARY,
+      }).avatarColor,
+    ).toBeNull();
+    const blockedRel = { status: 'blocked_by_me' as const, requestId: null, message: null, createdAt: '2026-12-01T00:00:00.000Z' };
+    expect(buildBlockedPublicProfile(SAMPLE_RECORD, blockedRel)).toEqual({
+      userId: 'user-a',
+      username: 'alice',
+      isOwner: false,
+      displayName: null,
+      avatarColor: null,
+      bio: null,
+      country: null,
+      memberSince: null,
+      stats: null,
+      subscriptions: null,
+      relationship: blockedRel,
+    });
     const ownerProfile = buildOwnerProfile(SAMPLE_RECORD, SAMPLE_EXTRAS);
     expect(ownerProfile.isOwner).toBe(true);
     expect(ownerProfile.email).toBe('alice@example.com');

@@ -1,6 +1,7 @@
 import { logger } from '../config/logger';
 import type { UserProfileStore } from '../data/userProfileRepository';
 import { AppError } from '../types/error';
+import type { ProfileRelationshipSummary } from '../types/friendship';
 import type {
   OwnerUserProfile,
   StoredUserProfileRecord,
@@ -10,9 +11,11 @@ import type {
 } from '../types/userProfile';
 import { normalizeUsernameLookup, validateProfileUpdate } from './userProfileValidation';
 import {
+  buildBlockedPublicProfile,
   buildOwnerProfile,
   buildPublicProfile,
   canViewField,
+  DEFAULT_RELATIONSHIP_SUMMARY,
   DEFAULT_VIEWER_RELATIONSHIP_RESOLVER,
 } from './userProfileVisibility';
 
@@ -24,6 +27,13 @@ export type GetProfileByUsernameInput = {
 export type UserProfileServiceDeps = {
   store: UserProfileStore;
   relationshipResolver?: ViewerRelationshipResolver;
+};
+
+const FALLBACK_BLOCKED_RELATIONSHIP: ProfileRelationshipSummary = {
+  status: 'blocked_by_me',
+  requestId: null,
+  message: null,
+  createdAt: null,
 };
 
 export class UserProfileService {
@@ -50,14 +60,17 @@ export class UserProfileService {
     if (!record || !record.isActive) {
       throw new AppError('NOT_FOUND', 'profile.notFound');
     }
-    const relationship = await this.relationshipResolver.resolve(input.viewerUserId, record.userId);
-    if (relationship === 'blocked') {
+    const resolved = await this.relationshipResolver.resolve(input.viewerUserId, record.userId);
+    if (resolved.kind === 'blocked_by_target') {
       throw new AppError('NOT_FOUND', 'profile.notFound');
     }
-    if (relationship === 'owner') {
+    if (resolved.kind === 'owner') {
       return this.loadOwnerProfile(record);
     }
-    return this.loadPublicProfile(record, relationship);
+    if (resolved.kind === 'blocked_by_me') {
+      return buildBlockedPublicProfile(record, resolved.relationship ?? FALLBACK_BLOCKED_RELATIONSHIP);
+    }
+    return this.loadPublicProfile(record, resolved.kind, resolved.relationship ?? DEFAULT_RELATIONSHIP_SUMMARY);
   }
 
   async updateOwnProfile(userId: string, input: UpdateUserProfileInput): Promise<OwnerUserProfile> {
@@ -80,14 +93,15 @@ export class UserProfileService {
 
   private async loadPublicProfile(
     record: StoredUserProfileRecord,
-    relationship: 'friend' | 'authenticated',
+    kind: 'friend' | 'authenticated',
+    relationship: ProfileRelationshipSummary,
   ): Promise<UserProfile> {
-    const showStats = canViewField(record.visibility.stats, relationship);
-    const showSubscriptions = canViewField(record.visibility.subscriptions, relationship);
+    const showStats = canViewField(record.visibility.stats, kind);
+    const showSubscriptions = canViewField(record.visibility.subscriptions, kind);
     const [stats, subscriptions] = await Promise.all([
       showStats ? this.deps.store.getWatchingStats(record.userId) : Promise.resolve(null),
       showSubscriptions ? this.deps.store.listActiveSubscriptions(record.userId) : Promise.resolve(null),
     ]);
-    return buildPublicProfile(record, { stats, subscriptions }, relationship);
+    return buildPublicProfile(record, { stats, subscriptions }, { kind, relationship });
   }
 }

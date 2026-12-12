@@ -1,4 +1,5 @@
 import type { MessageKey } from '../types/error';
+import { PT_BR_FRIENDSHIP_MESSAGES } from './friendshipMessages';
 import { PT_BR_SERIES_AVAILABILITY_MESSAGES } from './seriesAvailabilityMessages';
 import { PT_BR_USER_PROFILE_MESSAGES } from './userProfileMessages';
 import { PT_BR_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
@@ -86,6 +87,7 @@ export const PT_BR_MESSAGES: Record<MessageKey, string> = {
     'Use a ação de inativar informando uma data de término para encerrar uma assinatura ativa.',
   'subscriptions.alreadyActive': 'Você já possui uma assinatura ativa para este serviço de streaming.',
   'subscriptions.alreadyInactive': 'Esta assinatura já está inativa.',
+  ...PT_BR_FRIENDSHIP_MESSAGES,
   ...PT_BR_SERIES_AVAILABILITY_MESSAGES,
   ...PT_BR_USER_PROFILE_MESSAGES,
   ...PT_BR_WATCH_STREAMING_MESSAGES,

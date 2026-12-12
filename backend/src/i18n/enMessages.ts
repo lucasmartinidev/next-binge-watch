@@ -1,4 +1,5 @@
 import type { MessageKey } from '../types/error';
+import { EN_FRIENDSHIP_MESSAGES } from './friendshipMessages';
 import { EN_SERIES_AVAILABILITY_MESSAGES } from './seriesAvailabilityMessages';
 import { EN_USER_PROFILE_MESSAGES } from './userProfileMessages';
 import { EN_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
@@ -84,6 +85,7 @@ export const EN_MESSAGES: Record<MessageKey, string> = {
   'subscriptions.useInactivateEndpoint': 'Use the inactivate action with an end date to end an active subscription.',
   'subscriptions.alreadyActive': 'You already have an active subscription for this streaming service.',
   'subscriptions.alreadyInactive': 'This subscription is already inactive.',
+  ...EN_FRIENDSHIP_MESSAGES,
   ...EN_SERIES_AVAILABILITY_MESSAGES,
   ...EN_USER_PROFILE_MESSAGES,
   ...EN_WATCH_STREAMING_MESSAGES,

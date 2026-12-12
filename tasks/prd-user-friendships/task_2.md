@@ -24,11 +24,11 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/types/friendship.ts` defining `ProfileRelationshipStatus`, `ProfileRelationshipSummary`, `FriendUserPreview`, `FriendItem`, `FriendRequestItem`, `FriendRequestList`, `BlockedUserItem`, `UsernameLookupResult`, `FriendshipSummary`, `SendFriendRequestInput`, and `RelationshipCleanupHook`.
-- [ ] 2.2 Update `backend/src/types/userProfile.ts` to define `ViewerRelationshipKind` (`owner` | `friend` | `authenticated` | `blocked_by_me` | `blocked_by_target`), `ResolvedViewerRelationship`, updated `ViewerRelationshipResolver`, and `relationship: ProfileRelationshipSummary` on `PublicUserProfile`.
-- [ ] 2.3 Create `backend/src/i18n/friendshipMessages.ts` and register `FriendshipMessageKey` and `en`/`pt-BR` dictionaries in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
-- [ ] 2.4 Create `backend/src/services/friendshipValidation.ts` with unit tests in `backend/src/services/friendshipValidation.test.ts` (`UT-01`).
-- [ ] 2.5 Update `backend/src/services/userProfileVisibility.ts`, `backend/src/services/userProfileService.ts`, and their unit tests (`userProfileVisibility.test.ts`, `userProfileService.test.ts`) to support `friends`, `blocked_by_me` (skipping stats/subscriptions queries), and `blocked_by_target` (`404`) (`UT-03`).
+- [x] 2.1 Create `backend/src/types/friendship.ts` defining `ProfileRelationshipStatus`, `ProfileRelationshipSummary`, `FriendUserPreview`, `FriendItem`, `FriendRequestItem`, `FriendRequestList`, `BlockedUserItem`, `UsernameLookupResult`, `FriendshipSummary`, `SendFriendRequestInput`, and `RelationshipCleanupHook`.
+- [x] 2.2 Update `backend/src/types/userProfile.ts` to define `ViewerRelationshipKind` (`owner` | `friend` | `authenticated` | `blocked_by_me` | `blocked_by_target`), `ResolvedViewerRelationship`, updated `ViewerRelationshipResolver`, and `relationship: ProfileRelationshipSummary` on `PublicUserProfile`.
+- [x] 2.3 Create `backend/src/i18n/friendshipMessages.ts` and register `FriendshipMessageKey` and `en`/`pt-BR` dictionaries in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
+- [x] 2.4 Create `backend/src/services/friendshipValidation.ts` with unit tests in `backend/src/services/friendshipValidation.test.ts` (`UT-01`).
+- [x] 2.5 Update `backend/src/services/userProfileVisibility.ts`, `backend/src/services/userProfileService.ts`, and their unit tests (`userProfileVisibility.test.ts`, `userProfileService.test.ts`) to support `friends`, `blocked_by_me` (skipping stats/subscriptions queries), and `blocked_by_target` (`404`) (`UT-03`).
 
 ## Implementation details
 
@@ -46,8 +46,8 @@ Follow `techspec.md` sections **Implementation design → Primary interfaces**, 
 
 ### Unit tests (if applicable)
 
-- [ ] UT-01 - `friendshipValidation` validates exact username lookup, UUIDs, and optional 200-char message
-- [ ] UT-03 - `userProfileVisibility` & `UserProfileService` with `FriendshipRelationshipResolver` enforce `friends`, `blocked_by_me`, and `blocked_by_target`
+- [x] UT-01 - `friendshipValidation` validates exact username lookup, UUIDs, and optional 200-char message
+- [x] UT-03 - `userProfileVisibility` & `UserProfileService` with `FriendshipRelationshipResolver` enforce `friends`, `blocked_by_me`, and `blocked_by_target`
 
 ### Integration tests (if applicable)
 

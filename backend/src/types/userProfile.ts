@@ -1,3 +1,5 @@
+import type { ProfileRelationshipSummary } from './friendship';
+
 export type ProfileVisibility = 'private' | 'friends' | 'public';
 
 export type ProfileAvatarColor = 'cyan' | 'violet' | 'pink' | 'amber' | 'emerald' | 'orange' | 'sky' | 'yellow';
@@ -73,6 +75,7 @@ export type PublicUserProfile = {
   memberSince: string | null;
   stats: UserProfileStats | null;
   subscriptions: ProfileSubscriptionItem[] | null;
+  relationship: ProfileRelationshipSummary;
 };
 
 export type UserProfile = OwnerUserProfile | PublicUserProfile;
@@ -85,16 +88,10 @@ export type UpdateUserProfileInput = {
   visibility?: Partial<ProfileVisibilitySettings>;
 };
 
-export type StoredUserProfilePatch = {
-  displayName?: string | null;
-  bio?: string | null;
-  avatarColor?: ProfileAvatarColor;
-  country?: string | null;
-  visibility?: Partial<ProfileVisibilitySettings>;
-};
+export type StoredUserProfilePatch = UpdateUserProfileInput;
 
-export type ViewerRelationship = 'owner' | 'friend' | 'authenticated' | 'blocked';
-
+export type ViewerRelationshipKind = 'owner' | 'friend' | 'authenticated' | 'blocked_by_me' | 'blocked_by_target';
+export type ResolvedViewerRelationship = { kind: ViewerRelationshipKind; relationship: ProfileRelationshipSummary | null };
 export type ViewerRelationshipResolver = {
-  resolve(viewerUserId: string, targetUserId: string): Promise<ViewerRelationship>;
+  resolve(viewerUserId: string, targetUserId: string): Promise<ResolvedViewerRelationship>;
 };
