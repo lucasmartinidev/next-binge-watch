@@ -1,21 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, signInApiAsAdmin } from './helpers/authHelper';
-import {
-  assertFriendsPtBrResponsive,
-  cleanupFriendshipE2eUsers,
-  FRIEND_E2E_PASSWORD,
-  seedFriendshipUsers,
-  sendInviteViaUi,
-  signOutAndLogin,
-} from './helpers/friendshipHelper';
+import { assertFriendsPtBrResponsive, cleanupFriendshipE2eUsers, FRIEND_E2E_PASSWORD, seedFriendshipUsers, sendInviteViaUi, signOutAndLogin } from './helpers/friendshipHelper';
 
-test.beforeEach(async ({ request }) => {
-  await cleanupFriendshipE2eUsers(request);
-});
-
-test.afterAll(async ({ request }) => {
-  await cleanupFriendshipE2eUsers(request);
-});
+test.beforeEach(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
+test.afterAll(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
 
 test('E2E-01: exact username lookup (vs partial/inactive), invite note, badge, decline, and cancel', async ({ page, request }) => {
   const ids = await seedFriendshipUsers(page, ['fr-e2e-alice', 'fr-e2e-bob', 'fr-e2e-off']);

@@ -4,27 +4,12 @@ import type { FriendshipStore } from '../data/friendshipRepository';
 import { AppError } from '../types/error';
 import type {
   BlockedUserItem, FriendItem, FriendRequestItem, FriendRequestList, FriendshipSummary,
-  ProfileRelationshipStatus, RelationshipCleanupHook, StoredLookupCandidate, UsernameLookupResult,
+  RelationshipCleanupHook, UsernameLookupResult,
 } from '../types/friendship';
-import type { ViewerRelationshipKind } from '../types/userProfile';
-import { normalizeExactUsernameLookup, validateRequestId, validateSendRequestInput, validateUserId } from './friendshipValidation';
-import { canViewField } from './userProfileVisibility';
-
-type ConflictKey = 'friendships.userBlockedByMe' | 'friendships.alreadyFriends' | 'friendships.requestAlreadySent' | 'friendships.incomingRequestExists';
-
-const CONFLICT_BY_STATUS: Partial<Record<ProfileRelationshipStatus, ConflictKey>> = {
-  blocked_by_me: 'friendships.userBlockedByMe',
-  friends: 'friendships.alreadyFriends',
-  pending_outgoing: 'friendships.requestAlreadySent',
-  pending_incoming: 'friendships.incomingRequestExists',
-};
-
-function buildLookupPreview(candidate: StoredLookupCandidate, kind: ViewerRelationshipKind) {
-  return {
-    displayName: canViewField(candidate.visibilityDisplayName, kind) ? candidate.displayName : null,
-    avatarColor: canViewField(candidate.visibilityAvatar, kind) ? candidate.avatarColor : null,
-  };
-}
+import {
+  buildLookupPreview, FRIENDSHIP_CONFLICT_BY_STATUS, normalizeExactUsernameLookup,
+  validateRequestId, validateSendRequestInput, validateUserId,
+} from './friendshipValidation';
 
 export class FriendshipService {
   private readonly cleanupHooks: RelationshipCleanupHook[];
@@ -34,19 +19,17 @@ export class FriendshipService {
   async getSummary(userId: string): Promise<FriendshipSummary> { return this.deps.store.getSummary(userId); }
   async listFriends(userId: string): Promise<FriendItem[]> { return this.deps.store.listFriends(userId); }
   async listBlocked(userId: string): Promise<BlockedUserItem[]> { return this.deps.store.listBlockedUsers(userId); }
+  async listRequests(userId: string): Promise<FriendRequestList> {
+    const [incoming, sent] = await Promise.all([this.deps.store.listIncomingRequests(userId), this.deps.store.listSentRequests(userId)]);
+    return { incoming, sent };
+  }
 
   async lookupByUsername(viewerUserId: string, rawUsername: string): Promise<UsernameLookupResult> {
     const candidate = await this.deps.store.findActiveUserPreviewByLowerUsername(normalizeExactUsernameLookup(rawUsername));
     if (!candidate) throw new AppError('NOT_FOUND', 'friendships.userNotFound');
     const resolved = await this.deps.store.resolveRelationship(viewerUserId, candidate.userId);
     if (resolved.kind === 'blocked_by_target') throw new AppError('NOT_FOUND', 'friendships.userNotFound');
-    const preview = buildLookupPreview(candidate, resolved.kind);
-    return { userId: candidate.userId, username: candidate.username, ...preview, isSelf: resolved.kind === 'owner', relationship: resolved.relationship };
-  }
-
-  async listRequests(userId: string): Promise<FriendRequestList> {
-    const [incoming, sent] = await Promise.all([this.deps.store.listIncomingRequests(userId), this.deps.store.listSentRequests(userId)]);
-    return { incoming, sent };
+    return { userId: candidate.userId, username: candidate.username, ...buildLookupPreview(candidate, resolved.kind), isSelf: resolved.kind === 'owner', relationship: resolved.relationship };
   }
 
   async sendRequest(senderId: string, body: unknown): Promise<FriendRequestItem> {
@@ -55,7 +38,7 @@ export class FriendshipService {
     if (!target) throw new AppError('NOT_FOUND', 'friendships.userNotFound');
     const resolved = await this.deps.store.resolveRelationship(senderId, targetUserId);
     if (resolved.kind === 'blocked_by_target') throw new AppError('NOT_FOUND', 'friendships.userNotFound');
-    const conflictKey = resolved.relationship ? CONFLICT_BY_STATUS[resolved.relationship.status] : undefined;
+    const conflictKey = resolved.relationship ? FRIENDSHIP_CONFLICT_BY_STATUS[resolved.relationship.status] : undefined;
     if (conflictKey) throw new AppError('CONFLICT', conflictKey);
     const created = await this.createRequestSafely({ id: randomUUID(), senderId, recipientId: targetUserId, message });
     logger.info('Friend request sent', { senderId, recipientId: targetUserId, requestId: created.id });
@@ -63,9 +46,7 @@ export class FriendshipService {
   }
 
   private async createRequestSafely(input: { id: string; senderId: string; recipientId: string; message: string | null }) {
-    try {
-      return await this.deps.store.createRequest(input);
-    } catch (error: unknown) {
+    try { return await this.deps.store.createRequest(input); } catch (error: unknown) {
       if ((error as { code?: string })?.code === '23505') throw new AppError('CONFLICT', 'friendships.requestAlreadySent');
       throw error;
     }

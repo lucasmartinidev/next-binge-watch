@@ -3,31 +3,16 @@ import type { UserProfileStore } from '../data/userProfileRepository';
 import { AppError } from '../types/error';
 import type { ProfileRelationshipSummary } from '../types/friendship';
 import type {
-  OwnerUserProfile,
-  StoredUserProfileRecord,
-  UpdateUserProfileInput,
-  UserProfile,
-  ViewerRelationshipResolver,
+  OwnerUserProfile, StoredUserProfileRecord, UpdateUserProfileInput, UserProfile, ViewerRelationshipResolver,
 } from '../types/userProfile';
 import { normalizeUsernameLookup, validateProfileUpdate } from './userProfileValidation';
 import {
-  buildBlockedPublicProfile,
-  buildOwnerProfile,
-  buildPublicProfile,
-  canViewField,
-  DEFAULT_RELATIONSHIP_SUMMARY,
-  DEFAULT_VIEWER_RELATIONSHIP_RESOLVER,
+  buildBlockedPublicProfile, buildOwnerProfile, buildPublicProfile, canViewField,
+  DEFAULT_RELATIONSHIP_SUMMARY, DEFAULT_VIEWER_RELATIONSHIP_RESOLVER,
 } from './userProfileVisibility';
 
-export type GetProfileByUsernameInput = {
-  viewerUserId: string;
-  username: string;
-};
-
-export type UserProfileServiceDeps = {
-  store: UserProfileStore;
-  relationshipResolver?: ViewerRelationshipResolver;
-};
+export type GetProfileByUsernameInput = { viewerUserId: string; username: string };
+export type UserProfileServiceDeps = { store: UserProfileStore; relationshipResolver?: ViewerRelationshipResolver };
 
 const FALLBACK_BLOCKED_RELATIONSHIP: ProfileRelationshipSummary = {
   status: 'blocked_by_me',
@@ -45,28 +30,18 @@ export class UserProfileService {
 
   async getOwnProfile(userId: string): Promise<OwnerUserProfile> {
     const record = await this.deps.store.findByUserId(userId);
-    if (!record || !record.isActive) {
-      throw new AppError('NOT_FOUND', 'profile.notFound');
-    }
+    if (!record || !record.isActive) throw new AppError('NOT_FOUND', 'profile.notFound');
     return this.loadOwnerProfile(record);
   }
 
   async getProfileByUsername(input: GetProfileByUsernameInput): Promise<UserProfile> {
     const lowerUsername = normalizeUsernameLookup(input.username);
-    if (!lowerUsername) {
-      throw new AppError('NOT_FOUND', 'profile.notFound');
-    }
+    if (!lowerUsername) throw new AppError('NOT_FOUND', 'profile.notFound');
     const record = await this.deps.store.findByLowerUsername(lowerUsername);
-    if (!record || !record.isActive) {
-      throw new AppError('NOT_FOUND', 'profile.notFound');
-    }
+    if (!record || !record.isActive) throw new AppError('NOT_FOUND', 'profile.notFound');
     const resolved = await this.relationshipResolver.resolve(input.viewerUserId, record.userId);
-    if (resolved.kind === 'blocked_by_target') {
-      throw new AppError('NOT_FOUND', 'profile.notFound');
-    }
-    if (resolved.kind === 'owner') {
-      return this.loadOwnerProfile(record);
-    }
+    if (resolved.kind === 'blocked_by_target') throw new AppError('NOT_FOUND', 'profile.notFound');
+    if (resolved.kind === 'owner') return this.loadOwnerProfile(record);
     if (resolved.kind === 'blocked_by_me') {
       return buildBlockedPublicProfile(record, resolved.relationship ?? FALLBACK_BLOCKED_RELATIONSHIP);
     }
@@ -76,9 +51,7 @@ export class UserProfileService {
   async updateOwnProfile(userId: string, input: UpdateUserProfileInput): Promise<OwnerUserProfile> {
     const patch = validateProfileUpdate(input);
     const updated = await this.deps.store.updateForUser(userId, patch);
-    if (!updated || !updated.isActive) {
-      throw new AppError('NOT_FOUND', 'profile.notFound');
-    }
+    if (!updated || !updated.isActive) throw new AppError('NOT_FOUND', 'profile.notFound');
     logger.info('User updated profile', { userId, updatedFields: Object.keys(patch) });
     return this.loadOwnerProfile(updated);
   }

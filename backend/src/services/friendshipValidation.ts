@@ -1,7 +1,25 @@
 import { AppError } from '../types/error';
+import type { ProfileRelationshipStatus, StoredLookupCandidate } from '../types/friendship';
+import type { ViewerRelationshipKind } from '../types/userProfile';
+import { canViewField } from './userProfileVisibility';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const MAX_INVITE_MESSAGE_LENGTH = 200;
+
+type ConflictKey = 'friendships.userBlockedByMe' | 'friendships.alreadyFriends' | 'friendships.requestAlreadySent' | 'friendships.incomingRequestExists';
+export const FRIENDSHIP_CONFLICT_BY_STATUS: Partial<Record<ProfileRelationshipStatus, ConflictKey>> = {
+  blocked_by_me: 'friendships.userBlockedByMe',
+  friends: 'friendships.alreadyFriends',
+  pending_outgoing: 'friendships.requestAlreadySent',
+  pending_incoming: 'friendships.incomingRequestExists',
+};
+
+export function buildLookupPreview(candidate: StoredLookupCandidate, kind: ViewerRelationshipKind) {
+  return {
+    displayName: canViewField(candidate.visibilityDisplayName, kind) ? candidate.displayName : null,
+    avatarColor: canViewField(candidate.visibilityAvatar, kind) ? candidate.avatarColor : null,
+  };
+}
 
 export function normalizeExactUsernameLookup(raw: unknown): string {
   if (typeof raw !== 'string') {

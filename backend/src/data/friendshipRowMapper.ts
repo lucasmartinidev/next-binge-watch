@@ -1,11 +1,5 @@
 import type {
-  BlockedUserItem,
-  FriendItem,
-  FriendRequestItem,
-  ProfileRelationshipSummary,
-  StoredFriendRequestRow,
-  StoredFriendRow,
-  StoredLookupCandidate,
+  BlockedUserItem, FriendItem, FriendRequestItem, ProfileRelationshipSummary, StoredLookupCandidate,
 } from '../types/friendship';
 import type { ProfileAvatarColor, ProfileVisibility, ResolvedViewerRelationship } from '../types/userProfile';
 
@@ -14,8 +8,7 @@ function toIso(value: unknown): string {
 }
 
 function toNullableIso(value: unknown): string | null {
-  if (value === null || value === undefined) return null;
-  return toIso(value);
+  return value === null || value === undefined ? null : toIso(value);
 }
 
 function canSeePreviewField(visibility: ProfileVisibility, isFriend: boolean): boolean {
@@ -23,16 +16,19 @@ function canSeePreviewField(visibility: ProfileVisibility, isFriend: boolean): b
   return visibility === 'friends' && isFriend;
 }
 
-export function mapLookupCandidate(row: Record<string, unknown>): StoredLookupCandidate {
+function extractPreviewBase(row: Record<string, unknown>) {
   return {
     userId: String(row.user_id),
     username: String(row.username),
-    isActive: Boolean(row.is_active),
     displayName: typeof row.display_name === 'string' ? row.display_name : null,
     avatarColor: (row.avatar_color as ProfileAvatarColor | null) ?? 'cyan',
     visibilityDisplayName: (row.visibility_display_name as ProfileVisibility | null) ?? 'public',
     visibilityAvatar: (row.visibility_avatar as ProfileVisibility | null) ?? 'public',
   };
+}
+
+export function mapLookupCandidate(row: Record<string, unknown>): StoredLookupCandidate {
+  return { ...extractPreviewBase(row), isActive: Boolean(row.is_active) };
 }
 
 export function mapResolvedRelationship(viewerUserId: string, row: Record<string, unknown>): ResolvedViewerRelationship {
@@ -58,56 +54,32 @@ export function mapResolvedRelationship(viewerUserId: string, row: Record<string
 }
 
 export function mapFriendItem(row: Record<string, unknown>): FriendItem {
-  const mapped: StoredFriendRow = {
-    userId: String(row.user_id),
-    username: String(row.username),
-    displayName: typeof row.display_name === 'string' ? row.display_name : null,
-    avatarColor: (row.avatar_color as ProfileAvatarColor | null) ?? 'cyan',
-    visibilityDisplayName: (row.visibility_display_name as ProfileVisibility | null) ?? 'public',
-    visibilityAvatar: (row.visibility_avatar as ProfileVisibility | null) ?? 'public',
-    friendsSince: toIso(row.friends_since),
-  };
+  const base = extractPreviewBase(row);
   return {
-    userId: mapped.userId,
-    username: mapped.username,
-    displayName: canSeePreviewField(mapped.visibilityDisplayName, true) ? mapped.displayName : null,
-    avatarColor: canSeePreviewField(mapped.visibilityAvatar, true) ? mapped.avatarColor : null,
-    friendsSince: mapped.friendsSince,
+    userId: base.userId,
+    username: base.username,
+    displayName: canSeePreviewField(base.visibilityDisplayName, true) ? base.displayName : null,
+    avatarColor: canSeePreviewField(base.visibilityAvatar, true) ? base.avatarColor : null,
+    friendsSince: toIso(row.friends_since),
   };
 }
 
 export function mapFriendRequestItem(row: Record<string, unknown>): FriendRequestItem {
-  const mapped: StoredFriendRequestRow = {
+  const base = extractPreviewBase(row);
+  return {
     id: String(row.id),
     direction: row.direction === 'sent' ? 'sent' : 'incoming',
+    user: {
+      userId: base.userId,
+      username: base.username,
+      displayName: canSeePreviewField(base.visibilityDisplayName, false) ? base.displayName : null,
+      avatarColor: canSeePreviewField(base.visibilityAvatar, false) ? base.avatarColor : null,
+    },
     message: typeof row.message === 'string' ? row.message : null,
     createdAt: toIso(row.created_at),
-    userId: String(row.user_id),
-    username: String(row.username),
-    displayName: typeof row.display_name === 'string' ? row.display_name : null,
-    avatarColor: (row.avatar_color as ProfileAvatarColor | null) ?? 'cyan',
-    visibilityDisplayName: (row.visibility_display_name as ProfileVisibility | null) ?? 'public',
-    visibilityAvatar: (row.visibility_avatar as ProfileVisibility | null) ?? 'public',
-    friendsSince: '',
-  };
-  return {
-    id: mapped.id,
-    direction: mapped.direction,
-    user: {
-      userId: mapped.userId,
-      username: mapped.username,
-      displayName: canSeePreviewField(mapped.visibilityDisplayName, false) ? mapped.displayName : null,
-      avatarColor: canSeePreviewField(mapped.visibilityAvatar, false) ? mapped.avatarColor : null,
-    },
-    message: mapped.message,
-    createdAt: mapped.createdAt,
   };
 }
 
 export function mapBlockedUserItem(row: Record<string, unknown>): BlockedUserItem {
-  return {
-    userId: String(row.user_id),
-    username: String(row.username),
-    blockedAt: toIso(row.blocked_at),
-  };
+  return { userId: String(row.user_id), username: String(row.username), blockedAt: toIso(row.blocked_at) };
 }
