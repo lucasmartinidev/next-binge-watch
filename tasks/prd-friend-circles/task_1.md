@@ -22,9 +22,9 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 1.1 Create `backend/migrations/1765100000000_friend-circles.ts` implementing reversible `up` (`friend_circles`, `friend_circle_members`, `idx_friend_circles_owner_lower_name`, and lookup indexes) and `down`.
-- [ ] 1.2 Update `backend/src/data/testDatabase.ts` to include `friend_circle_members` and `friend_circles` in `resetTestDatabase`.
-- [ ] 1.3 Add PostgreSQL integration tests in `backend/src/data/migrationFriendCircles.test.ts` validating `up`/`down`/re-`up`, per-owner case-insensitive uniqueness, and `CHECK` constraints (`IT-01`).
+- [x] 1.1 Create `backend/migrations/1765100000000_friend-circles.ts` implementing reversible `up` (`friend_circles`, `friend_circle_members`, `idx_friend_circles_owner_lower_name`, and lookup indexes) and `down`.
+- [x] 1.2 Update `backend/src/data/testDatabase.ts` to include `friend_circle_members` and `friend_circles` in `resetTestDatabase`.
+- [x] 1.3 Add PostgreSQL integration tests in `backend/src/data/migrationFriendCircles.test.ts` validating `up`/`down`/re-`up`, per-owner case-insensitive uniqueness, and `CHECK` constraints (`IT-01`).
 
 ## Implementation details
 
@@ -42,7 +42,7 @@ Not applicable (database schema and constraints are verified via integration tes
 
 ### Integration tests (if applicable)
 
-- [ ] IT-01 - Reversible migration `1765100000000_friend-circles` constraints and rollback
+- [x] IT-01 - Reversible migration `1765100000000_friend-circles` constraints and rollback
 
 ### E2E tests (if applicable)
 
