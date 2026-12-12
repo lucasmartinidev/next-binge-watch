@@ -26,23 +26,23 @@ const OWNER_PROFILE: OwnerUserProfile = {
   updatedAt: '2026-12-01T00:00:00.000Z',
 };
 
+const PRIVATE_PUBLIC_PROFILE: PublicUserProfile = {
+  userId: 'u2', username: 'alice', isOwner: false, displayName: null, avatarColor: null,
+  bio: null, country: null, memberSince: null, stats: null, subscriptions: null,
+};
+
 function renderProfileRoute(path = '/u/lucas') {
   return render(
     <I18nProvider>
       <MemoryRouter initialEntries={[path]}>
-        <Routes>
-          <Route path="/u/:username" element={<UserProfileView />} />
-        </Routes>
+        <Routes><Route path="/u/:username" element={<UserProfileView />} /></Routes>
       </MemoryRouter>
     </I18nProvider>,
   );
 }
 
 describe('UserProfileView (UT-06)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    localStorage.clear();
-  });
+  beforeEach(() => { vi.clearAllMocks(); localStorage.clear(); });
 
   it('renders h1 fallback, owner placeholders, live avatar preview, contextual visibility names, and saves edits', async () => {
     const user = userEvent.setup();
@@ -82,19 +82,7 @@ describe('UserProfileView (UT-06)', () => {
   });
 
   it('renders h1 on all-private non-owner profile with neutral avatar fallback and 404 state', async () => {
-    const privatePublic: PublicUserProfile = {
-      userId: 'u2',
-      username: 'alice',
-      isOwner: false,
-      displayName: null,
-      avatarColor: null,
-      bio: null,
-      country: null,
-      memberSince: null,
-      stats: null,
-      subscriptions: null,
-    };
-    vi.mocked(getUserProfile).mockResolvedValueOnce(privatePublic);
+    vi.mocked(getUserProfile).mockResolvedValueOnce(PRIVATE_PUBLIC_PROFILE);
     renderProfileRoute('/u/alice');
     expect(await screen.findByRole('heading', { level: 1, name: '@alice' })).toBeInTheDocument();
     expect(screen.getByTestId('profile-avatar-neutral')).toBeInTheDocument();

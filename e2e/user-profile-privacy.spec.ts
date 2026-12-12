@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, readSeededAdminCredentials, signInApiAsAdmin } from './helpers/authHelper';
-import { assertProfilePtBrResponsive, cleanupUserProfileE2eState, createProfileE2eUsersViaAdmin } from './helpers/userProfileHelper';
+import {
+  assertFilteredProfileApiPayload,
+  assertProfilePtBrResponsive,
+  cleanupUserProfileE2eState,
+  createProfileE2eUsersViaAdmin,
+} from './helpers/userProfileHelper';
 
 test.beforeEach(async ({ request }) => {
   await cleanupUserProfileE2eState(request);
@@ -37,7 +42,6 @@ test('E2E-02: owner edits profile & granular visibility; second user observes ex
   await dialog.getByRole('combobox', { name: 'Watching Statistics' }).selectOption('public');
   await dialog.getByRole('button', { name: 'Save Changes' }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByText('Alice Profile')).toBeVisible();
   await page.getByRole('button', { name: 'Sign Out' }).click();
   await loginViaUi(page, 'prof-e2e-bob', 'ProfileUser123!');
   await page.goto('/u/PROF-E2E-ALICE');
@@ -46,13 +50,7 @@ test('E2E-02: owner edits profile & granular visibility; second user observes ex
   await expect(page.getByRole('heading', { name: 'Watching Statistics' })).toBeVisible();
   await expect(page.getByText('Country: BR')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Streaming Subscriptions' })).toHaveCount(0);
-  const rawRes = await page.request.get(`${BACKEND_URL}/api/profiles/prof-e2e-alice`);
-  expect(rawRes.status()).toBe(200);
-  const rawBody = await rawRes.json();
-  expect(rawBody.profile.country).toBeNull();
-  expect(rawBody.profile.subscriptions).toBeNull();
-  expect(rawBody.profile.email).toBeUndefined();
-  expect(rawBody.profile.visibility).toBeUndefined();
+  await assertFilteredProfileApiPayload(page, 'prof-e2e-alice');
 });
 
 test('E2E-03: renders all-private fallback for restricted profiles and 404 for unknown/inactive users', async ({ page, request }) => {

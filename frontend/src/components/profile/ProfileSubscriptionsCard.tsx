@@ -9,6 +9,27 @@ type ProfileSubscriptionsCardProps = {
   visibility?: ProfileVisibility;
 };
 
+function ProfileSubscriptionRow({ sub }: { sub: ProfileSubscriptionItem }) {
+  const { t } = useI18n();
+  return (
+    <li className="flex items-center justify-between gap-3 rounded-control border border-ds-border/80 bg-ds-elevated/70 p-3">
+      <div className="flex min-w-0 items-center gap-3">
+        <StreamingServiceLogo name={sub.streamingService.name} logoUrl={sub.streamingService.logoUrl} size="sm" />
+        <span className="truncate text-sm font-semibold text-ds-text">{sub.streamingService.name}</span>
+      </div>
+      <a
+        href={sub.streamingService.websiteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${sub.streamingService.name} - ${t('profileSubscriptionOpenSite')}`}
+        className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-control border border-ds-border px-2.5 py-1 text-xs font-semibold text-ds-accent hover:border-ds-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"
+      >
+        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
+    </li>
+  );
+}
+
 export function ProfileSubscriptionsCard({ subscriptions, visibility }: ProfileSubscriptionsCardProps) {
   const { t } = useI18n();
   return (
@@ -24,23 +45,7 @@ export function ProfileSubscriptionsCard({ subscriptions, visibility }: ProfileS
         <p className="text-sm text-ds-muted">{t('profileSubscriptionsEmpty')}</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {subscriptions.map((sub) => (
-            <li key={sub.id} className="flex items-center justify-between gap-3 rounded-control border border-ds-border/80 bg-ds-elevated/70 p-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <StreamingServiceLogo name={sub.streamingService.name} logoUrl={sub.streamingService.logoUrl} size="sm" />
-                <span className="truncate text-sm font-semibold text-ds-text">{sub.streamingService.name}</span>
-              </div>
-              <a
-                href={sub.streamingService.websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${sub.streamingService.name} - ${t('profileSubscriptionOpenSite')}`}
-                className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-control border border-ds-border px-2.5 py-1 text-xs font-semibold text-ds-accent hover:border-ds-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"
-              >
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
+          {subscriptions.map((sub) => <ProfileSubscriptionRow key={sub.id} sub={sub} />)}
         </ul>
       )}
     </section>

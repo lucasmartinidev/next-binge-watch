@@ -16,6 +16,26 @@ export type UseUserProfileState = {
   updateProfile: (input: UpdateUserProfileInput) => Promise<void>;
 };
 
+type LoadCallbacks = {
+  onLoaded: (profile: UserProfile) => void;
+  onNotFound: () => void;
+  onError: (message: string) => void;
+  onDone: () => void;
+};
+
+function fetchUserProfileIntoState(username: string, locale: Locale, cb: LoadCallbacks): () => void {
+  const controller = new AbortController();
+  getUserProfile(username, locale, controller.signal)
+    .then((loaded) => { if (!controller.signal.aborted) cb.onLoaded(loaded); })
+    .catch((err: unknown) => {
+      if (controller.signal.aborted) return;
+      if (err instanceof ApiClientError && err.status === HTTP_NOT_FOUND) { cb.onNotFound(); return; }
+      cb.onError(err instanceof Error ? err.message : '');
+    })
+    .finally(() => { if (!controller.signal.aborted) cb.onDone(); });
+  return () => controller.abort();
+}
+
 export function useUserProfile(username: string, locale: Locale): UseUserProfileState {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -23,43 +43,21 @@ export function useUserProfile(username: string, locale: Locale): UseUserProfile
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [reloadTick, setReloadTick] = useState(0);
-
   useEffect(() => {
-    const controller = new AbortController();
     setLoading(true);
     setNotFound(false);
     setError(null);
-    getUserProfile(username, locale, controller.signal)
-      .then((loaded) => {
-        if (controller.signal.aborted) return;
-        setProfile(loaded);
-      })
-      .catch((err: unknown) => {
-        if (controller.signal.aborted) return;
-        if (err instanceof ApiClientError && err.status === HTTP_NOT_FOUND) {
-          setProfile(null);
-          setNotFound(true);
-          return;
-        }
-        setError(err instanceof Error ? err.message : 'Failed to load profile.');
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
+    return fetchUserProfileIntoState(username, locale, {
+      onLoaded: setProfile,
+      onNotFound: () => { setProfile(null); setNotFound(true); },
+      onError: (message) => setError(message || null),
+      onDone: () => setLoading(false),
+    });
   }, [username, locale, reloadTick]);
-
   const reload = useCallback(() => setReloadTick((n) => n + 1), []);
-
   const updateProfile = useCallback(async (input: UpdateUserProfileInput) => {
     setSaving(true);
-    try {
-      const updated = await updateOwnProfile(input, locale);
-      setProfile(updated);
-    } finally {
-      setSaving(false);
-    }
+    try { setProfile(await updateOwnProfile(input, locale)); } finally { setSaving(false); }
   }, [locale]);
-
   return { profile, loading, notFound, error, saving, reload, updateProfile };
 }

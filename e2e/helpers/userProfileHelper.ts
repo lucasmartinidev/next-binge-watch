@@ -35,6 +35,17 @@ export async function createProfileE2eUsersViaAdmin(
   return map;
 }
 
+export async function assertFilteredProfileApiPayload(page: Page, username: string): Promise<void> {
+  const rawRes = await page.request.get(`${BACKEND_URL}/api/profiles/${username}`);
+  expect(rawRes.status()).toBe(200);
+  const rawBody = await rawRes.json();
+  expect(rawBody.profile.country).toBeNull();
+  expect(rawBody.profile.subscriptions).toBeNull();
+  expect(rawBody.profile.email).toBeUndefined();
+  expect(rawBody.profile.visibility).toBeUndefined();
+  expect(rawBody.profile.updatedAt).toBeUndefined();
+}
+
 export async function assertProfilePtBrResponsive(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'PT-BR', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Editar Perfil e Privacidade' })).toBeVisible();

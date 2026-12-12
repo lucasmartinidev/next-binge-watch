@@ -1,7 +1,7 @@
 import { Calendar, Globe2, Pencil } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useI18n } from '@/hooks/useI18n';
-import type { UserProfile } from '@/types/userProfile';
+import type { ProfileVisibility, UserProfile } from '@/types/userProfile';
 import { ProfileAvatar } from './ProfileAvatar';
 import { ProfileVisibilityBadge } from './ProfileVisibilityBadge';
 import { formatMemberSince } from './userProfileUtils';
@@ -29,12 +29,7 @@ function ProfileIdentityTitle({ profile }: { profile: UserProfile }) {
   return (
     <>
       <h1 id="profile-username-heading" className="break-words font-display text-2xl font-bold text-ds-accent">@{profile.username}</h1>
-      {vis ? (
-        <div className="flex flex-wrap items-center gap-2 text-xs text-ds-muted">
-          <span>{t('profileDisplayNameEmpty')}</span>
-          <ProfileVisibilityBadge visibility={vis.displayName} />
-        </div>
-      ) : null}
+      {vis ? <div className="flex flex-wrap items-center gap-2 text-xs text-ds-muted"><span>{t('profileDisplayNameEmpty')}</span><ProfileVisibilityBadge visibility={vis.displayName} /></div> : null}
     </>
   );
 }
@@ -58,6 +53,18 @@ function ProfileMetaRow({ profile }: { profile: UserProfile }) {
           {vis ? <ProfileVisibilityBadge visibility={vis.memberSince} /> : null}
         </span>
       ) : null}
+    </div>
+  );
+}
+
+function ProfileBioSection({ bio, visibility }: { bio: string | null; visibility?: ProfileVisibility }) {
+  const { t } = useI18n();
+  return (
+    <div className="mt-4 flex flex-wrap items-start justify-between gap-2 border-t border-ds-border/60 pt-4">
+      <p className="min-w-0 flex-1 break-words text-sm text-ds-text/90">
+        {bio ?? <span className="text-ds-muted">{t('profileBioEmpty')}</span>}
+      </p>
+      {visibility ? <ProfileVisibilityBadge visibility={visibility} /> : null}
     </div>
   );
 }
@@ -87,14 +94,7 @@ export function ProfileHeaderCard({ profile, onEdit, actionSlot }: ProfileHeader
           ) : actionSlot}
         </div>
       </div>
-      {profile.bio || vis ? (
-        <div className="mt-4 flex flex-wrap items-start justify-between gap-2 border-t border-ds-border/60 pt-4">
-          <p className="min-w-0 flex-1 break-words text-sm text-ds-text/90">
-            {profile.bio ?? <span className="text-ds-muted">{t('profileBioEmpty')}</span>}
-          </p>
-          {vis ? <ProfileVisibilityBadge visibility={vis.bio} /> : null}
-        </div>
-      ) : null}
+      {profile.bio || vis ? <ProfileBioSection bio={profile.bio} visibility={vis?.bio} /> : null}
     </section>
   );
 }
