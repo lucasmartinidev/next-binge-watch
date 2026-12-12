@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { ProfileRelationshipActions } from '@/components/friends/ProfileRelationshipActions';
 import { ProfileEditModal } from '@/components/profile/ProfileEditModal';
 import { ProfileHeaderCard } from '@/components/profile/ProfileHeaderCard';
 import { ProfileStatsCard } from '@/components/profile/ProfileStatsCard';
@@ -21,11 +22,14 @@ export function UserProfileView() {
   if (notFound) return <ProfileNotFoundState />;
   if (error || !profile) return <ProfileErrorState error={error} onRetry={reload} />;
   const vis = profile.isOwner ? profile.visibility : null;
-  const showPrivateFallback = !profile.isOwner && !hasVisibleProfileDetails(profile);
+  const isBlockedByMe = !profile.isOwner && profile.relationship.status === 'blocked_by_me';
+  const showPrivateFallback = !profile.isOwner && !isBlockedByMe && !hasVisibleProfileDetails(profile);
+  const actionSlot = !profile.isOwner ? <ProfileRelationshipActions userId={profile.userId} username={profile.username} relationship={profile.relationship} onChanged={reload} /> : undefined;
   return (
     <div className="space-y-6">
       {savedNotice ? <div role="status" className="rounded-control border border-emerald-400/40 bg-emerald-500/15 px-4 py-2.5 text-sm font-medium text-emerald-200">{t('profileSavedNotice')}</div> : null}
-      <ProfileHeaderCard profile={profile} onEdit={() => { setSavedNotice(false); setEditing(true); }} />
+      <ProfileHeaderCard profile={profile} onEdit={() => { setSavedNotice(false); setEditing(true); }} actionSlot={actionSlot} />
+      {isBlockedByMe ? <p role="status" className="rounded-card border border-ds-border bg-ds-surface p-5 text-sm text-ds-muted">{t('friendsBlockedNotice').replace('{username}', profile.username)}</p> : null}
       {showPrivateFallback ? <ProfilePrivateNotice /> : null}
       {profile.stats ? <ProfileStatsCard stats={profile.stats} visibility={vis?.stats} /> : null}
       {profile.subscriptions ? <ProfileSubscriptionsCard subscriptions={profile.subscriptions} visibility={vis?.subscriptions} /> : null}

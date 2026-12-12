@@ -24,10 +24,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 5.1 Create `frontend/src/components/friends/FriendInviteModal.tsx` (accessible dialog with focus trap, Escape dismissal, `0/200` character counter, and localized error alert) and `frontend/src/components/friends/ProfileRelationshipActions.tsx` (contextual controls + `ConfirmDialog` for Unfriend and Block).
-- [ ] 5.2 Create `FriendsTabBar.tsx`, `MyFriendsPanel.tsx`, `FriendRequestsPanel.tsx`, `AddFriendPanel.tsx`, and `BlockedUsersPanel.tsx` under `frontend/src/components/friends/` reusing `ProfileAvatar` and `ConfirmDialog`.
-- [ ] 5.3 Create `frontend/src/views/FriendsView.tsx`, wire `<Route path="/friends" element={<ProtectedRoute><FriendsView /></ProtectedRoute>} />` and `FriendshipSummaryProvider` in `frontend/src/App.tsx`, and integrate `ProfileRelationshipActions` + `blocked_by_me` notice into `frontend/src/views/UserProfileView.tsx`.
-- [ ] 5.4 Add component tests in `frontend/src/views/FriendsView.test.tsx` and update `frontend/src/views/UserProfileView.test.tsx` (`UT-06`), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
+- [x] 5.1 Create `frontend/src/components/friends/FriendInviteModal.tsx` (accessible dialog with focus trap, Escape dismissal, `0/200` character counter, and localized error alert) and `frontend/src/components/friends/ProfileRelationshipActions.tsx` (contextual controls + `ConfirmDialog` for Unfriend and Block).
+- [x] 5.2 Create `FriendsTabBar.tsx`, `MyFriendsPanel.tsx`, `FriendRequestsPanel.tsx`, `AddFriendPanel.tsx`, and `BlockedUsersPanel.tsx` under `frontend/src/components/friends/` reusing `ProfileAvatar` and `ConfirmDialog`.
+- [x] 5.3 Create `frontend/src/views/FriendsView.tsx`, wire `<Route path="/friends" element={<ProtectedRoute><FriendsView /></ProtectedRoute>} />` and `FriendshipSummaryProvider` in `frontend/src/App.tsx`, and integrate `ProfileRelationshipActions` + `blocked_by_me` notice into `frontend/src/views/UserProfileView.tsx`.
+- [x] 5.4 Add component tests in `frontend/src/views/FriendsView.test.tsx` and update `frontend/src/views/UserProfileView.test.tsx` (`UT-06`), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
 
 ## Implementation details
 
@@ -47,7 +47,7 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-06 - `FriendsView` tabs, `FriendInviteModal`, and `ProfileRelationshipActions` component tests
+- [x] UT-06 - `FriendsView` tabs, `FriendInviteModal`, and `ProfileRelationshipActions` component tests
 
 ### Integration tests (if applicable)
 

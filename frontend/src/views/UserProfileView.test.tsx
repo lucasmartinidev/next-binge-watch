@@ -92,4 +92,15 @@ describe('UserProfileView (UT-06)', () => {
     renderProfileRoute('/u/missing');
     expect(await screen.findByText('User not found')).toBeInTheDocument();
   });
+
+  it('renders contextual relationship actions and blocked_by_me notice on non-owner profiles', async () => {
+    vi.mocked(getUserProfile).mockResolvedValueOnce({
+      ...PRIVATE_PUBLIC_PROFILE,
+      relationship: { status: 'blocked_by_me', requestId: null, message: null, createdAt: '2026-12-12T00:00:00.000Z' },
+    });
+    renderProfileRoute('/u/alice');
+    expect(await screen.findByText(/You blocked @alice/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Unblock' })).toBeInTheDocument();
+    expect(screen.queryByText('This user keeps their profile details private.')).not.toBeInTheDocument();
+  });
 });
