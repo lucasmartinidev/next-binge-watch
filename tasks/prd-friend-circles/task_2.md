@@ -23,9 +23,9 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/types/friendCircle.ts` defining circle summary, member preview, and CRUD/membership input types.
-- [ ] 2.2 Create `backend/src/i18n/friendCircleMessages.ts` and register `FriendCircleMessageKey` and translations in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
-- [ ] 2.3 Create `backend/src/services/friendCircleValidation.ts` with unit tests in `backend/src/services/friendCircleValidation.test.ts` (`UT-01`).
+- [x] 2.1 Create `backend/src/types/friendCircle.ts` defining circle summary, member preview, and CRUD/membership input types.
+- [x] 2.2 Create `backend/src/i18n/friendCircleMessages.ts` and register `FriendCircleMessageKey` and translations in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
+- [x] 2.3 Create `backend/src/services/friendCircleValidation.ts` with unit tests in `backend/src/services/friendCircleValidation.test.ts` (`UT-01`).
 
 ## Implementation details
 
@@ -40,7 +40,7 @@ Follow `techspec.md` sections **Implementation design → Data models**, **Error
 
 ### Unit tests (if applicable)
 
-- [ ] UT-01 - `friendCircleValidation` validates circle name (1–50), color palette, optional description (<=140), and deduplicated UUID arrays
+- [x] UT-01 - `friendCircleValidation` validates circle name (1–50), color palette, optional description (<=140), and deduplicated UUID arrays
 
 ### Integration tests (if applicable)
 
