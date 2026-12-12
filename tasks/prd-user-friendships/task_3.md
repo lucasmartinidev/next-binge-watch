@@ -24,11 +24,11 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/friendshipQueries.ts` and `backend/src/data/friendshipRowMapper.ts` with parameterized SQL queries and pure mappers (applying Delivery 1 visibility rules to friend/request previews and omitting profile fields for blocked entries).
-- [ ] 3.2 Create `backend/src/data/friendshipRepository.ts` implementing `FriendshipStore` with atomic PostgreSQL transactions for `acceptRequest`, `unfriend` (invoking `RelationshipCleanupHook[]`), and `blockUser` (inserting block, deleting friendships and requests in both directions, and invoking `RelationshipCleanupHook[]`).
-- [ ] 3.3 Create `backend/src/services/friendshipRelationshipResolver.ts` and `backend/src/services/friendshipService.ts` enforcing all business rules, anti-enumeration `404`s, conflict handling (`23505` -> `409`), and non-PII structured audit logs, with unit tests in `backend/src/services/friendshipService.test.ts` (`UT-02`).
-- [ ] 3.4 Create `backend/src/routes/friendshipRoutes.ts` (`requireAuth` on all routes) and wire `FriendshipRepository`, `FriendshipRelationshipResolver`, `FriendshipService`, and `createFriendshipRouter` in `backend/src/registerApiRouters.ts`.
-- [ ] 3.5 Add Supertest + PostgreSQL integration tests in `backend/src/routes/friendshipRoutes.test.ts` (and update `backend/src/routes/userProfileRoutes.test.ts` for `relationship` on `PublicUserProfile`) covering `IT-02`, `IT-03`, and `IT-04`, then run `npm test` and `npm run build` in `backend/`.
+- [x] 3.1 Create `backend/src/data/friendshipQueries.ts` and `backend/src/data/friendshipRowMapper.ts` with parameterized SQL queries and pure mappers (applying Delivery 1 visibility rules to friend/request previews and omitting profile fields for blocked entries).
+- [x] 3.2 Create `backend/src/data/friendshipRepository.ts` implementing `FriendshipStore` with atomic PostgreSQL transactions for `acceptRequest`, `unfriend` (invoking `RelationshipCleanupHook[]`), and `blockUser` (inserting block, deleting friendships and requests in both directions, and invoking `RelationshipCleanupHook[]`).
+- [x] 3.3 Create `backend/src/services/friendshipRelationshipResolver.ts` and `backend/src/services/friendshipService.ts` enforcing all business rules, anti-enumeration `404`s, conflict handling (`23505` -> `409`), and non-PII structured audit logs, with unit tests in `backend/src/services/friendshipService.test.ts` (`UT-02`).
+- [x] 3.4 Create `backend/src/routes/friendshipRoutes.ts` (`requireAuth` on all routes) and wire `FriendshipRepository`, `FriendshipRelationshipResolver`, `FriendshipService`, and `createFriendshipRouter` in `backend/src/registerApiRouters.ts`.
+- [x] 3.5 Add Supertest + PostgreSQL integration tests in `backend/src/routes/friendshipRoutes.test.ts` (and update `backend/src/routes/userProfileRoutes.test.ts` for `relationship` on `PublicUserProfile`) covering `IT-02`, `IT-03`, and `IT-04`, then run `npm test` and `npm run build` in `backend/`.
 
 ## Implementation details
 
@@ -47,13 +47,13 @@ Follow `techspec.md` sections **System architecture → Component overview (Back
 
 ### Unit tests (if applicable)
 
-- [ ] UT-02 - `FriendshipService` enforces lookup rules, invite state transitions, unfriend, block/unblock, and cleanup hooks
+- [x] UT-02 - `FriendshipService` enforces lookup rules, invite state transitions, unfriend, block/unblock, and cleanup hooks
 
 ### Integration tests (if applicable)
 
-- [ ] IT-02 - Exact username lookup (`GET /api/friendships/lookup`) and anti-enumeration `404`
-- [ ] IT-03 - Full invite lifecycle (`POST/GET/accept/decline/cancel`) & `GET /api/friendships/summary` badge counts
-- [ ] IT-04 - Unfriend, transactional block/unblock, profile isolation, and `RelationshipCleanupHook` invocation
+- [x] IT-02 - Exact username lookup (`GET /api/friendships/lookup`) and anti-enumeration `404`
+- [x] IT-03 - Full invite lifecycle (`POST/GET/accept/decline/cancel`) & `GET /api/friendships/summary` badge counts
+- [x] IT-04 - Unfriend, transactional block/unblock, profile isolation, and `RelationshipCleanupHook` invocation
 
 ### E2E tests (if applicable)
 
