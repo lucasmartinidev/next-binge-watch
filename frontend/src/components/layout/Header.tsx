@@ -57,6 +57,7 @@ function PrimaryLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
       {isAuthenticated ? <NavLink to="/collaborations" className={navLinkClass}>{t('navCollaborations')}</NavLink> : null}
       {isAuthenticated ? <NavLink to="/subscriptions" className={navLinkClass}>{t('navSubscriptions')}</NavLink> : null}
       {isAuthenticated ? <FriendsNavLink /> : null}
+      {isAuthenticated ? <NavLink to="/shared" className={navLinkClass}>{t('navSharedWithMe')}</NavLink> : null}
     </div>
   );
 }

@@ -22,11 +22,11 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 5.1 Create `ListVisibilityBadge.tsx` and `ListShareModal.tsx` under `frontend/src/components/lists/` (integrating `CircleFriendPicker` and copy-link button with `aria-live="polite"` feedback).
-- [ ] 5.2 Create `frontend/src/components/profile/ProfileListsSection.tsx` and mount it in `frontend/src/views/UserProfileView.tsx`; add visibility badge and Share button triggers to `WatchlistView.tsx` and `ListDetailView.tsx`.
-- [ ] 5.3 Create `SharedTabBar.tsx`, `SharedListsPanel.tsx`, `SharedSeriesCard.tsx`, and `SharedPersonCard.tsx` under `frontend/src/components/shared/`, plus `SharedWithMeView.tsx` and `SharedListDetailView.tsx` under `frontend/src/views/`.
-- [ ] 5.4 Register protected `/shared` and `/u/:username/lists/:listId` routes in `frontend/src/App.tsx` and add **Shared with Me** navigation link in `frontend/src/components/layout/Header.tsx`.
-- [ ] 5.5 Add component tests in `frontend/src/views/SharedListDetailView.test.tsx` and `frontend/src/views/SharedWithMeView.test.tsx` (`UT-04`), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
+- [x] 5.1 Create `ListVisibilityBadge.tsx` and `ListShareModal.tsx` under `frontend/src/components/lists/` (integrating `CircleFriendPicker` and copy-link button with `aria-live="polite"` feedback).
+- [x] 5.2 Create `frontend/src/components/profile/ProfileListsSection.tsx` and mount it in `frontend/src/views/UserProfileView.tsx`; add visibility badge and Share button triggers to `WatchlistView.tsx` and `ListDetailView.tsx`.
+- [x] 5.3 Create `SharedTabBar.tsx`, `SharedListsPanel.tsx`, `SharedSeriesCard.tsx`, and `SharedPersonCard.tsx` under `frontend/src/components/shared/`, plus `SharedWithMeView.tsx` and `SharedListDetailView.tsx` under `frontend/src/views/`.
+- [x] 5.4 Register protected `/shared` and `/u/:username/lists/:listId` routes in `frontend/src/App.tsx` and add **Shared with Me** navigation link in `frontend/src/components/layout/Header.tsx`.
+- [x] 5.5 Add component tests in `frontend/src/views/SharedListDetailView.test.tsx` and `frontend/src/views/SharedWithMeView.test.tsx` (`UT-04`), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
 
 ## Implementation details
 
@@ -45,7 +45,7 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-04 - `ListShareModal`, `ProfileListsSection`, `SharedListDetailView`, and `SharedWithMeView` component tests
+- [x] UT-04 - `ListShareModal`, `ProfileListsSection`, `SharedListDetailView`, and `SharedWithMeView` component tests
 
 ### Integration tests (if applicable)
 

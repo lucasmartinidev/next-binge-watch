@@ -16,6 +16,7 @@ export const SHARED_LIST_PT_BR_DICTIONARY: typeof SHARED_LIST_EN_DICTIONARY = {
   listShareRecipientsLabel: 'Quem pode ver',
   listShareSave: 'Salvar compartilhamento',
   listShareSaving: 'Salvando...',
+  listShareCancel: 'Cancelar',
   listShareSaved: 'Configurações de compartilhamento atualizadas.',
   listShareCopyLink: 'Copiar link',
   listShareCopiedLink: 'Link copiado',

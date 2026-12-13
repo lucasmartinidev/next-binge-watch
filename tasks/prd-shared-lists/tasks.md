@@ -6,5 +6,5 @@
 - [x] 2.0 Backend shared-list types, i18n messages, and validation
 - [x] 3.0 Backend list-share repository, read-only projection, cleanup hook, service, and routes
 - [x] 4.0 Frontend shared-list types, API client, i18n, and hooks
-- [ ] 5.0 Frontend ListShareModal, ProfileListsSection, SharedListDetailView, and /shared Lists hub
+- [x] 5.0 Frontend ListShareModal, ProfileListsSection, SharedListDetailView, and /shared Lists hub
 - [ ] 6.0 Playwright E2E tests for list visibility and read-only sharing

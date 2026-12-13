@@ -17,6 +17,8 @@ import { LoginView } from './views/LoginView';
 import { NotFoundView } from './views/NotFoundView';
 import { PersonProfileView } from './views/PersonProfileView';
 import { SeriesProfileView } from './views/SeriesProfileView';
+import { SharedListDetailView } from './views/SharedListDetailView';
+import { SharedWithMeView } from './views/SharedWithMeView';
 import { SubscriptionsView } from './views/SubscriptionsView';
 import { UserProfileView } from './views/UserProfileView';
 import { WatchlistView } from './views/WatchlistView';
@@ -36,7 +38,9 @@ export function AppRoutes() {
       <Route path="/collaborations" element={<ProtectedRoute><CollaborationsView /></ProtectedRoute>} />
       <Route path="/subscriptions" element={<ProtectedRoute><SubscriptionsView /></ProtectedRoute>} />
       <Route path="/friends" element={<ProtectedRoute><FriendsView /></ProtectedRoute>} />
+      <Route path="/shared" element={<ProtectedRoute><SharedWithMeView /></ProtectedRoute>} />
       <Route path="/u/:username" element={<ProtectedRoute><UserProfileView /></ProtectedRoute>} />
+      <Route path="/u/:username/lists/:listId" element={<ProtectedRoute><SharedListDetailView /></ProtectedRoute>} />
       <Route path="*" element={<NotFoundView />} />
     </Routes>
   );

@@ -34,9 +34,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">53.33% </span>
+                <span class="strong">51.51% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>16/30</span>
+                <span class='fraction'>17/33</span>
             </div>
         
             
@@ -48,16 +48,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">38.46% </span>
+                <span class="strong">33.33% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>5/13</span>
+                <span class='fraction'>5/15</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">64% </span>
+                <span class="strong">62.96% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>16/25</span>
+                <span class='fraction'>17/27</span>
             </div>
         
             
@@ -157,7 +157,11 @@
 <a name='L81'></a><a href='#L81'>81</a>
 <a name='L82'></a><a href='#L82'>82</a>
 <a name='L83'></a><a href='#L83'>83</a>
-<a name='L84'></a><a href='#L84'>84</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -218,6 +222,7 @@
 <span class="cline-any cline-yes">25x</span>
 <span class="cline-any cline-yes">25x</span>
 <span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -237,6 +242,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -247,6 +253,7 @@ import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
 import { ListFormModal } from '@/components/lists/ListFormModal';
 import { ListHubFilters } from '@/components/lists/ListHubFilters';
+import { ListShareModal } from '@/components/lists/ListShareModal';
 import { ListSummaryCard } from '@/components/lists/ListSummaryCard';
 import type { ListFormMode } from '@/hooks/useListFormState';
 import { useI18n } from '@/hooks/useI18n';
@@ -255,7 +262,7 @@ import type { CreateListPayload, ListEntityType, UpdateListPayload, UserListSumm
 &nbsp;
 type FormModalState = { mode: ListFormMode; list: UserListSummary | null } | null;
 &nbsp;
-function PrimaryListsGrid({ lists, onCustomize }: { lists: UserListSummary[]; onCustomize: (l: UserListSummary) =&gt; void }) {
+function PrimaryListsGrid({ lists, onCustomize, onShare }: { lists: UserListSummary[]; onCustomize: (l: UserListSummary) =&gt; void; onShare: (l: UserListSummary) =&gt; void }) {
   const { t } = useI18n();
   if (lists.length === 0) {
     return null;
@@ -264,13 +271,13 @@ function PrimaryListsGrid({ lists, onCustomize }: { lists: UserListSummary[]; on
     &lt;section aria-labelledby="primary-lists-heading" className="space-y-3"&gt;
       &lt;h2 id="primary-lists-heading" className="font-display text-lg font-bold text-white"&gt;{t('listsPrimarySectionTitle')}&lt;/h2&gt;
       &lt;div className="grid gap-3.5 sm:grid-cols-3"&gt;
-        {lists.map((list) =&gt; &lt;ListSummaryCard key={list.id} list={list} onCustomize={onCustomize} /&gt;)}
+        {lists.map((list) =&gt; &lt;ListSummaryCard key={list.id} list={list} onCustomize={onCustomize} onShare={onShare} /&gt;)}
       &lt;/div&gt;
     &lt;/section&gt;
   );
 }
 &nbsp;
-function CustomListsSection(props: { lists: UserListSummary[]; typeFilter: ListEntityType | 'all'; tagFilter: string; availableTags: string[]; onType: (t: ListEntityType | 'all') =&gt; void; onTag: (tag: string) =&gt; void; onCreate: () =&gt; void; onEdit: (l: UserListSummary) =&gt; void; onDelete: (l: UserListSummary) =&gt; void }) {
+function CustomListsSection(props: { lists: UserListSummary[]; typeFilter: ListEntityType | 'all'; tagFilter: string; availableTags: string[]; onType: (t: ListEntityType | 'all') =&gt; void; onTag: (tag: string) =&gt; void; onCreate: () =&gt; void; onEdit: (l: UserListSummary) =&gt; void; onDelete: (l: UserListSummary) =&gt; void; onShare: (l: UserListSummary) =&gt; void }) {
   const { t } = useI18n();
   return (
     &lt;section aria-labelledby="custom-lists-heading" className="space-y-3"&gt;
@@ -286,7 +293,7 @@ function CustomListsSection(props: { lists: UserListSummary[]; typeFilter: ListE
       &lt;/div&gt;
       {props.lists.length === 0 ? &lt;p className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-[var(--ds-muted)]"&gt;{t('listsCustomEmpty')}&lt;/p&gt; : (
         &lt;div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"&gt;
-          {props.lists.map((list) =&gt; &lt;ListSummaryCard key={list.id} list={list} onEdit={props.onEdit} onDelete={props.onDelete} /&gt;)}
+          {props.lists.map((list) =&gt; &lt;ListSummaryCard key={list.id} list={list} onEdit={props.onEdit} onDelete={props.onDelete} onShare={props.onShare} /&gt;)}
         &lt;/div&gt;
       )}
     &lt;/section&gt;
@@ -298,6 +305,7 @@ export function MyListsHubSection({ onListsChanged }: { onListsChanged?: () =&gt
   const [typeFilter, setTypeFilter] = useState&lt;ListEntityType | 'all'&gt;('all');
   const [tagFilter, setTagFilter] = useState('');
   const [formState, setFormState] = useState&lt;FormModalState&gt;(null);
+  const [shareTarget, setShareTarget] = useState&lt;UserListSummary | null&gt;(null);
   const [deleteTarget, setDeleteTarget] = useState&lt;UserListSummary | null&gt;(null);
   const listsHook = useLists({ type: typeFilter, tag: tagFilter });
   const handleFormSubmit = <span class="fstat-no" title="function not covered" >async (p</span>ayload: CreateListPayload | UpdateListPayload) =&gt; {
@@ -314,11 +322,12 @@ export function MyListsHubSection({ onListsChanged }: { onListsChanged?: () =&gt
       {!listsHook.loading &amp;&amp; listsHook.error ? <span class="branch-0 cbranch-no" title="branch not covered" >&lt;ErrorState message={listsHook.error} onRetry={listsHook.retry} /&gt; : n</span>ull}
       {!listsHook.loading &amp;&amp; !listsHook.error ? (
         &lt;&gt;
-          &lt;PrimaryListsGrid lists={listsHook.primaryLists} onCustomize={<span class="fstat-no" title="function not covered" >(l</span>ist) =&gt; <span class="cstat-no" title="statement not covered" >setFormState({ mode: 'customize-primary', list })} /</span>&gt;
-          &lt;CustomListsSection lists={listsHook.customLists} typeFilter={typeFilter} tagFilter={tagFilter} availableTags={listsHook.availableTags} onType={setTypeFilter} onTag={setTagFilter} onCreate={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etFormState({ mode: 'create', list: null })} o</span>nEdit={<span class="fstat-no" title="function not covered" >(l</span>ist) =&gt; <span class="cstat-no" title="statement not covered" >setFormState({ mode: 'edit', list })} o</span>nDelete={setDeleteTarget} /&gt;
+          &lt;PrimaryListsGrid lists={listsHook.primaryLists} onCustomize={<span class="fstat-no" title="function not covered" >(l</span>ist) =&gt; <span class="cstat-no" title="statement not covered" >setFormState({ mode: 'customize-primary', list })} o</span>nShare={setShareTarget} /&gt;
+          &lt;CustomListsSection lists={listsHook.customLists} typeFilter={typeFilter} tagFilter={tagFilter} availableTags={listsHook.availableTags} onType={setTypeFilter} onTag={setTagFilter} onCreate={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etFormState({ mode: 'create', list: null })} o</span>nEdit={<span class="fstat-no" title="function not covered" >(l</span>ist) =&gt; <span class="cstat-no" title="statement not covered" >setFormState({ mode: 'edit', list })} o</span>nDelete={setDeleteTarget} onShare={setShareTarget} /&gt;
         &lt;/&gt;
       ) : null}
       &lt;ListFormModal isOpen={formState !== null} mode={formState?.mode ?? 'create'} initialList={formState?.list} onClose={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etFormState(null)} o</span>nSubmit={handleFormSubmit} /&gt;
+      &lt;ListShareModal isOpen={shareTarget !== null} list={shareTarget} onClose={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etShareTarget(null)} o</span>nSaved={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid listsHook.retry()} /</span>&gt;
       &lt;ConfirmDialog isOpen={deleteTarget !== null} title={t('listDeleteConfirmTitle').replace('{name}', deleteTarget?.name ?? '')} description={t('listDeleteConfirmBody')} onCancel={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etDeleteTarget(null)} o</span>nConfirm={<span class="fstat-no" title="function not covered" >() =&gt; {</span> <span class="cstat-no" title="statement not covered" >if (deleteTarget) { <span class="cstat-no" title="statement not covered" >void listsHook.deleteExistingList(deleteTarget.id).then(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >o</span>nListsChanged?.())</span>; <span class="cstat-no" title="statement not covered" >s</span>etDeleteTarget(null); }</span> }</span>} /&gt;
     &lt;/div&gt;
   );
@@ -330,7 +339,7 @@ export function MyListsHubSection({ onListsChanged }: { onListsChanged?: () =&gt
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-13T01:21:21.905Z
+                at 2026-12-13T01:25:42.743Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

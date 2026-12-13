@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">95.45% </span>
+                <span class="strong">85.18% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>21/22</span>
+                <span class='fraction'>23/27</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">96.87% </span>
+                <span class="strong">97.36% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>31/32</span>
+                <span class='fraction'>37/38</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">57.14% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>4/4</span>
+                <span class='fraction'>4/7</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">90% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>16/16</span>
+                <span class='fraction'>18/20</span>
             </div>
         
             
@@ -113,7 +113,15 @@
 <a name='L37'></a><a href='#L37'>37</a>
 <a name='L38'></a><a href='#L38'>38</a>
 <a name='L39'></a><a href='#L39'>39</a>
-<a name='L40'></a><a href='#L40'>40</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -127,20 +135,26 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
@@ -148,29 +162,37 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ProfileRelationshipActions } from '@/components/friends/ProfileRelationshipActions';
+import { ListShareModal } from '@/components/lists/ListShareModal';
 import { ProfileEditModal } from '@/components/profile/ProfileEditModal';
 import { ProfileHeaderCard } from '@/components/profile/ProfileHeaderCard';
+import { ProfileListsSection } from '@/components/profile/ProfileListsSection';
 import { ProfileStatsCard } from '@/components/profile/ProfileStatsCard';
 import { ProfileErrorState, ProfileNotFoundState, ProfilePrivateNotice } from '@/components/profile/ProfileStatusStates';
 import { ProfileSubscriptionsCard } from '@/components/profile/ProfileSubscriptionsCard';
 import { hasVisibleProfileDetails } from '@/components/profile/userProfileUtils';
 import { useI18n } from '@/hooks/useI18n';
+import { useProfileLists } from '@/hooks/useProfileLists';
 import { useUserProfile } from '@/hooks/useUserProfile';
+import type { ProfileVisibleListItem } from '@/types/sharedList';
 import type { UpdateUserProfileInput } from '@/types/userProfile';
 &nbsp;
 export function UserProfileView() {
   const { username = '' } = useParams();
   const { t, locale } = useI18n();
   const { profile, loading, notFound, error, saving, reload, updateProfile } = useUserProfile(username, locale);
+  const profileLists = useProfileLists(profile?.username);
   const [editing, setEditing] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [shareList, setShareList] = useState&lt;ProfileVisibleListItem | null&gt;(null);
   const handleSave = async (input: UpdateUserProfileInput) =&gt; { await updateProfile(input); setSavedNotice(true); };
   if (loading) return &lt;p role="status" className="py-12 text-center text-sm text-ds-muted"&gt;{t('loading')}&lt;/p&gt;;
   if (notFound) return &lt;ProfileNotFoundState /&gt;;
@@ -187,7 +209,9 @@ export function UserProfileView() {
       {showPrivateFallback ? &lt;ProfilePrivateNotice /&gt; : null}
       {profile.stats ? &lt;ProfileStatsCard stats={profile.stats} visibility={vis?.stats} /&gt; : null}
       {profile.subscriptions ? &lt;ProfileSubscriptionsCard subscriptions={profile.subscriptions} visibility={vis?.subscriptions} /&gt; : null}
+      {!isBlockedByMe ? &lt;ProfileListsSection username={profile.username} isOwner={profile.isOwner} lists={profileLists.lists} loading={profileLists.loading} error={profileLists.error} onRetry={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid profileLists.reload()} o</span>nShareList={profile.isOwner ? setShareList : undefined} /&gt; : null}
       {profile.isOwner &amp;&amp; editing ? &lt;ProfileEditModal profile={profile} saving={saving} onClose={() =&gt; setEditing(false)} onSave={handleSave} /&gt; : null}
+      {profile.isOwner ? &lt;ListShareModal isOpen={shareList !== null} list={shareList} onClose={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etShareList(null)} o</span>nSaved={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid profileLists.reload()} /</span>&gt; : null}
     &lt;/div&gt;
   );
 }
@@ -198,7 +222,7 @@ export function UserProfileView() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-13T01:21:21.905Z
+                at 2026-12-13T01:25:42.743Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
