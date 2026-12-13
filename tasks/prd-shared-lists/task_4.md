@@ -22,10 +22,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 4.1 Update `frontend/src/types/list.ts` and create `frontend/src/types/sharedList.ts`.
-- [ ] 4.2 Create `frontend/src/services/sharedListApi.ts` with unit tests in `frontend/src/services/sharedListApi.test.ts` (`UT-03`).
-- [ ] 4.3 Create `frontend/src/i18n/sharedListEn.ts` and `frontend/src/i18n/sharedListPtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.4 Create `useListSharing.ts`, `useProfileLists.ts`, `useSharedListDetail.ts`, and `useSharedWithMeLists.ts` under `frontend/src/hooks/`.
+- [x] 4.1 Update `frontend/src/types/list.ts` and create `frontend/src/types/sharedList.ts`.
+- [x] 4.2 Create `frontend/src/services/sharedListApi.ts` with unit tests in `frontend/src/services/sharedListApi.test.ts` (`UT-03`).
+- [x] 4.3 Create `frontend/src/i18n/sharedListEn.ts` and `frontend/src/i18n/sharedListPtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.4 Create `useListSharing.ts`, `useProfileLists.ts`, `useSharedListDetail.ts`, and `useSharedWithMeLists.ts` under `frontend/src/hooks/`.
 
 ## Implementation details
 
@@ -42,7 +42,7 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-03 - `sharedListApi` sends authenticated requests with locale and normalizes error envelopes
+- [x] UT-03 - `sharedListApi` sends authenticated requests with locale and normalizes error envelopes
 
 ### Integration tests (if applicable)
 
