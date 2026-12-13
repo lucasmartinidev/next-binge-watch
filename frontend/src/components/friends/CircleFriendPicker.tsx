@@ -23,9 +23,7 @@ function SelectedChips({ friends, selectedSet, disabled, onRemove }: { friends: 
       {chosen.map((f) => (
         <span key={f.userId} className="inline-flex items-center gap-1.5 rounded-full border border-ds-accent/40 bg-ds-accent/10 px-2.5 py-1 text-xs font-semibold text-ds-text">
           <span>{f.displayName ?? `@${f.username}`}</span>
-          <button type="button" disabled={disabled} onClick={() => onRemove(f.userId)} aria-label={t('circlesPickerRemoveRecipient').replace('{name}', f.displayName ?? `@${f.username}`)} className="rounded-full p-0.5 text-ds-muted hover:text-ds-text disabled:opacity-50">
-            <X className="h-3 w-3" />
-          </button>
+          <button type="button" disabled={disabled} onClick={() => onRemove(f.userId)} aria-label={t('circlesPickerRemoveRecipient').replace('{name}', f.displayName ?? `@${f.username}`)} className="rounded-full p-0.5 text-ds-muted hover:text-ds-text disabled:opacity-50"><X className="h-3 w-3" /></button>
         </span>
       ))}
     </div>
@@ -49,11 +47,7 @@ function CirclePills({ circles, activeCircleId, selectedSet, disabled, onFilter,
           <span>{c.name} ({c.memberCount})</span>
         </button>
       ))}
-      {activeCircle && activeCircle.memberUserIds.length > 0 ? (
-        <button type="button" disabled={disabled} onClick={() => onBulkToggle(activeCircle, activeAllSelected)} className="ml-auto rounded-control border border-ds-accent/50 px-2.5 py-1 text-xs font-semibold text-ds-accent hover:bg-ds-accent/10">
-          {activeAllSelected ? t('circlesPickerDeselectCircle') : t('circlesPickerSelectCircle')}
-        </button>
-      ) : null}
+      {activeCircle && activeCircle.memberUserIds.length > 0 ? <button type="button" disabled={disabled} onClick={() => onBulkToggle(activeCircle, activeAllSelected)} className="ml-auto rounded-control border border-ds-accent/50 px-2.5 py-1 text-xs font-semibold text-ds-accent hover:bg-ds-accent/10">{activeAllSelected ? t('circlesPickerDeselectCircle') : t('circlesPickerSelectCircle')}</button> : null}
     </div>
   );
 }
@@ -66,25 +60,15 @@ export function CircleFriendPicker({ friends, circles, selectedUserIds, onChange
   const activeCircle = circles.find((c) => c.id === activeCircleId) ?? null;
   const circleMemberSet = useMemo(() => (activeCircle ? new Set(activeCircle.memberUserIds) : null), [activeCircle]);
   const needle = query.trim().toLowerCase();
-  const visible = friends.filter((f) => {
-    if (circleMemberSet && !circleMemberSet.has(f.userId)) return false;
-    return !needle || f.username.toLowerCase().includes(needle) || (f.displayName ?? '').toLowerCase().includes(needle);
-  });
+  const visible = friends.filter((f) => (!circleMemberSet || circleMemberSet.has(f.userId)) && (!needle || f.username.toLowerCase().includes(needle) || (f.displayName ?? '').toLowerCase().includes(needle)));
   const toggleOne = (id: string) => onChangeSelectedUserIds(selectedSet.has(id) ? selectedUserIds.filter((x) => x !== id) : [...selectedUserIds, id]);
   const bulkToggle = (circle: FriendCircleSummary, allSelected: boolean) => {
-    if (allSelected) {
-      const removeSet = new Set(circle.memberUserIds);
-      onChangeSelectedUserIds(selectedUserIds.filter((id) => !removeSet.has(id)));
-      return;
-    }
+    if (allSelected) { onChangeSelectedUserIds(selectedUserIds.filter((id) => !new Set(circle.memberUserIds).has(id))); return; }
     onChangeSelectedUserIds([...new Set([...selectedUserIds, ...circle.memberUserIds])]);
   };
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between text-xs font-semibold text-ds-muted">
-        <span>{t('circlesPickerTitle')}</span>
-        <span>{t('circlesPickerSelectedCount').replace('{count}', String(selectedUserIds.length))}</span>
-      </div>
+      <div className="flex items-center justify-between text-xs font-semibold text-ds-muted"><span>{t('circlesPickerTitle')}</span><span>{t('circlesPickerSelectedCount').replace('{count}', String(selectedUserIds.length))}</span></div>
       <SelectedChips friends={friends} selectedSet={selectedSet} disabled={disabled} onRemove={(id) => onChangeSelectedUserIds(selectedUserIds.filter((x) => x !== id))} />
       <CirclePills circles={circles} activeCircleId={activeCircleId} selectedSet={selectedSet} disabled={disabled} onFilter={setActiveCircleId} onBulkToggle={bulkToggle} />
       <input type="search" disabled={disabled} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('circlesPickerSearchPlaceholder')} aria-label={t('circlesPickerSearchPlaceholder')} className="w-full rounded-control border border-ds-border bg-ds-elevated px-3 py-2 text-sm text-ds-text focus:border-ds-accent focus:outline-none" />

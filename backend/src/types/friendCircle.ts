@@ -62,3 +62,17 @@ export type StoredFriendCircleRow = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type CreateStoredCircleInput = { id: string; userId: string; name: string; color: FriendCircleColor; description: string | null };
+export type UpdateStoredCirclePatch = { name?: string; color?: FriendCircleColor; description?: string | null };
+
+export type FriendCircleStore = {
+  listByOwner(ownerUserId: string): Promise<StoredFriendCircleRow[]>;
+  findByIdForOwner(ownerUserId: string, circleId: string): Promise<StoredFriendCircleRow | null>;
+  findByLowerName(ownerUserId: string, lowerName: string, excludeCircleId?: string): Promise<boolean>;
+  create(input: CreateStoredCircleInput): Promise<StoredFriendCircleRow>;
+  update(ownerUserId: string, circleId: string, patch: UpdateStoredCirclePatch): Promise<StoredFriendCircleRow | null>;
+  delete(ownerUserId: string, circleId: string): Promise<boolean>;
+  replaceCircleMembers(ownerUserId: string, circleId: string, friendUserIds: string[]): Promise<StoredFriendCircleRow | null>;
+  replaceFriendCircles(ownerUserId: string, friendUserId: string, circleIds: string[]): Promise<void>;
+};

@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">80% </span>
+                <span class="strong">76.47% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>8/10</span>
+                <span class='fraction'>13/17</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">72.22% </span>
+                <span class="strong">75% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>13/18</span>
+                <span class='fraction'>15/20</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">66.66% </span>
+                <span class="strong">60% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>2/3</span>
+                <span class='fraction'>3/5</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">87.5% </span>
+                <span class="strong">90.9% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>7/8</span>
+                <span class='fraction'>10/11</span>
             </div>
         
             
@@ -72,7 +72,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line medium'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -109,7 +109,13 @@
 <a name='L33'></a><a href='#L33'>33</a>
 <a name='L34'></a><a href='#L34'>34</a>
 <a name='L35'></a><a href='#L35'>35</a>
-<a name='L36'></a><a href='#L36'>36</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -120,14 +126,20 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">22x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -148,9 +160,11 @@
 import { ErrorState } from '@/components/common/ErrorState';
 import { AddFriendPanel } from '@/components/friends/AddFriendPanel';
 import { BlockedUsersPanel } from '@/components/friends/BlockedUsersPanel';
+import { CirclesPanel } from '@/components/friends/CirclesPanel';
 import { FriendRequestsPanel } from '@/components/friends/FriendRequestsPanel';
 import { FriendsTabBar, type FriendsTabId } from '@/components/friends/FriendsTabBar';
 import { MyFriendsPanel } from '@/components/friends/MyFriendsPanel';
+import { useFriendCircles } from '@/hooks/useFriendCircles';
 import { useFriendsHub } from '@/hooks/useFriendsHub';
 import { useI18n } from '@/hooks/useI18n';
 &nbsp;
@@ -158,21 +172,25 @@ export function FriendsView() {
   const { t } = useI18n();
   const [tab, setTab] = useState&lt;FriendsTabId&gt;('friends');
   const hub = useFriendsHub();
+  const circles = useFriendCircles();
   if (hub.loading) return &lt;p role="status" className="py-12 text-center text-sm text-ds-muted"&gt;{t('loading')}&lt;/p&gt;;
   <span class="missing-if-branch" title="if path not taken" >I</span>if (hub.error &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >hub.friends.length === 0 &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >h</span>ub.requests.incoming.length === 0 &amp;&amp; <span class="branch-3 cbranch-no" title="branch not covered" >h</span>ub.requests.sent.length === 0) {</span>
 <span class="cstat-no" title="statement not covered" >    return &lt;ErrorState message={hub.error} onRetry={<span class="fstat-no" title="function not covered" >() =&gt; {</span> <span class="cstat-no" title="statement not covered" >void hub.reload(); }</span>} /&gt;;</span>
   }
+  const unfriendAndSync = async (id: string) =&gt; { await hub.unfriend(id); await circles.reload(); };
+  const blockAndSync = <span class="fstat-no" title="function not covered" >async (i</span>d: string) =&gt; { <span class="cstat-no" title="statement not covered" >await hub.block(id); <span class="cstat-no" title="statement not covered" >a</span>wait circles.reload(); }</span>;
   return (
     &lt;div className="space-y-6"&gt;
       &lt;header className="space-y-1"&gt;
         &lt;h1 className="font-display text-2xl font-bold text-ds-text sm:text-3xl"&gt;{t('friendsTitle')}&lt;/h1&gt;
         &lt;p className="text-sm text-ds-muted"&gt;{t('friendsSubtitle')}&lt;/p&gt;
       &lt;/header&gt;
-      &lt;FriendsTabBar activeTab={tab} friendsCount={hub.friends.length} incomingCount={hub.requests.incoming.length} blockedCount={hub.blocked.length} onSelect={setTab} /&gt;
+      &lt;FriendsTabBar activeTab={tab} friendsCount={hub.friends.length} circlesCount={circles.circles.length} incomingCount={hub.requests.incoming.length} blockedCount={hub.blocked.length} onSelect={setTab} /&gt;
       {hub.error ? <span class="branch-0 cbranch-no" title="branch not covered" >&lt;p role="alert" className="rounded-control border border-rose-400/40 bg-rose-500/10 px-4 py-2 text-sm text-rose-200"&gt;{hub.error}&lt;/p&gt; : n</span>ull}
       &lt;div role="tabpanel"&gt;
-        {tab === 'friends' ? &lt;MyFriendsPanel friends={hub.friends} actingId={hub.actingId} onUnfriend={hub.unfriend} onBlock={hub.block} /&gt; : null}
-        {tab === 'requests' ? &lt;FriendRequestsPanel requests={hub.requests} actingId={hub.actingId} onAccept={hub.accept} onDecline={hub.decline} onCancel={hub.cancel} onBlock={hub.block} /&gt; : null}
+        {tab === 'friends' ? &lt;MyFriendsPanel friends={hub.friends} circles={circles.circles} actingId={hub.actingId} savingCircles={circles.saving} onUnfriend={unfriendAndSync} onBlock={blockAndSync} onSaveFriendCircles={circles.saveFriendCircles} /&gt; : null}
+        {tab === 'circles' ? &lt;CirclesPanel circles={circles.circles} friends={hub.friends} saving={circles.saving} onCreate={circles.create} onUpdate={circles.update} onDelete={circles.remove} onSaveMembers={circles.saveMembers} /&gt; : null}
+        {tab === 'requests' ? &lt;FriendRequestsPanel requests={hub.requests} actingId={hub.actingId} onAccept={hub.accept} onDecline={hub.decline} onCancel={hub.cancel} onBlock={blockAndSync} /&gt; : null}
         {tab === 'add' ? &lt;AddFriendPanel onChanged={() =&gt; hub.reload()} /&gt; : null}
         {tab === 'blocked' ? &lt;BlockedUsersPanel blocked={hub.blocked} actingId={hub.actingId} onUnblock={hub.unblock} /&gt; : null}
       &lt;/div&gt;
@@ -186,7 +204,7 @@ export function FriendsView() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-12T23:15:16.387Z
+                at 2026-12-13T00:33:54.921Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -1,5 +1,5 @@
 import type {
-  FriendCircleColor, FriendCircleMemberPreview, StoredFriendCircleRow,
+  CreateStoredCircleInput, FriendCircleMemberPreview, FriendCircleStore, StoredFriendCircleRow, UpdateStoredCirclePatch,
 } from '../types/friendCircle';
 import type { RelationshipCleanupHook } from '../types/friendship';
 import type { DatabaseClient } from './database';
@@ -9,19 +9,7 @@ import {
 import { mapCircleMemberRow, mapStoredCircle } from './friendCircleRowMapper';
 import { runInTransaction } from './friendshipMutations';
 
-export type CreateStoredCircleInput = { id: string; userId: string; name: string; color: FriendCircleColor; description: string | null };
-export type UpdateStoredCirclePatch = { name?: string; color?: FriendCircleColor; description?: string | null };
-
-export type FriendCircleStore = {
-  listByOwner(ownerUserId: string): Promise<StoredFriendCircleRow[]>;
-  findByIdForOwner(ownerUserId: string, circleId: string): Promise<StoredFriendCircleRow | null>;
-  findByLowerName(ownerUserId: string, lowerName: string, excludeCircleId?: string): Promise<boolean>;
-  create(input: CreateStoredCircleInput): Promise<StoredFriendCircleRow>;
-  update(ownerUserId: string, circleId: string, patch: UpdateStoredCirclePatch): Promise<StoredFriendCircleRow | null>;
-  delete(ownerUserId: string, circleId: string): Promise<boolean>;
-  replaceCircleMembers(ownerUserId: string, circleId: string, friendUserIds: string[]): Promise<StoredFriendCircleRow | null>;
-  replaceFriendCircles(ownerUserId: string, friendUserId: string, circleIds: string[]): Promise<void>;
-};
+export type { FriendCircleStore };
 
 export function createCircleCleanupHook(): RelationshipCleanupHook {
   return async (client, userAId, userBId) => {
@@ -52,8 +40,7 @@ export class FriendCircleRepository implements FriendCircleStore {
   async findByIdForOwner(ownerUserId: string, circleId: string): Promise<StoredFriendCircleRow | null> {
     const res = await this.db.query(SELECT_CIRCLE_BY_ID_AND_OWNER, [circleId, ownerUserId]);
     if (res.rows.length === 0) return null;
-    const membersMap = await this.loadMembersMap([circleId]);
-    return mapStoredCircle(res.rows[0], membersMap);
+    return mapStoredCircle(res.rows[0], await this.loadMembersMap([circleId]));
   }
 
   async findByLowerName(ownerUserId: string, lowerName: string, excludeCircleId?: string): Promise<boolean> {
