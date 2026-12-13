@@ -4,6 +4,7 @@ import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
 import { useI18n } from '@/hooks/useI18n';
 import { LIST_COLOR_STYLES } from '@/styles/listPalette';
+import { ApiClientError } from '@/types/api';
 import type { CreateFriendCircleInput, FriendCircleSummary } from '@/types/friendCircle';
 import type { FriendItem } from '@/types/friendship';
 import { CircleFormModal } from './CircleFormModal';
@@ -13,7 +14,6 @@ type Props = {
   circles: FriendCircleSummary[];
   friends: FriendItem[];
   saving: boolean;
-  error: string | null;
   onCreate: (input: CreateFriendCircleInput) => Promise<unknown>;
   onUpdate: (id: string, input: CreateFriendCircleInput) => Promise<unknown>;
   onDelete: (id: string) => Promise<void>;
@@ -50,16 +50,28 @@ function CircleCard({ circle, onMembers, onEdit, onDelete }: { circle: FriendCir
   );
 }
 
-export function CirclesPanel({ circles, friends, saving, error, onCreate, onUpdate, onDelete, onSaveMembers }: Props) {
+export function CirclesPanel({ circles, friends, saving, onCreate, onUpdate, onDelete, onSaveMembers }: Props) {
   const { t } = useI18n();
   const [formTarget, setFormTarget] = useState<FriendCircleSummary | 'new' | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
   const [membersTarget, setMembersTarget] = useState<FriendCircleSummary | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FriendCircleSummary | null>(null);
+  const openForm = (target: FriendCircleSummary | 'new') => { setFormError(null); setFormTarget(target); };
+  const closeForm = () => { setFormError(null); setFormTarget(null); };
+  const handleSaveCircle = async (input: CreateFriendCircleInput) => {
+    setFormError(null);
+    try {
+      await (formTarget === 'new' ? onCreate(input) : onUpdate((formTarget as FriendCircleSummary).id, input));
+      closeForm();
+    } catch (err: unknown) {
+      setFormError(err instanceof ApiClientError ? err.message : t('genericError'));
+    }
+  };
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-ds-border bg-ds-surface/80 p-4">
         <p className="flex items-center gap-2 text-xs text-ds-muted"><Lock className="h-4 w-4 shrink-0 text-ds-accent" aria-hidden="true" /><span>{t('circlesPrivacyNote')}</span></p>
-        <button type="button" onClick={() => setFormTarget('new')} className="min-h-[40px] rounded-control bg-ds-accent px-4 py-2 text-sm font-semibold text-ds-ink shadow-neon">{t('circlesNewButton')}</button>
+        <button type="button" onClick={() => openForm('new')} className="min-h-[40px] rounded-control bg-ds-accent px-4 py-2 text-sm font-semibold text-ds-ink shadow-neon">{t('circlesNewButton')}</button>
       </div>
       {circles.length === 0 ? (
         <div className="rounded-card border border-ds-border bg-ds-surface p-6 text-center space-y-2">
@@ -68,9 +80,9 @@ export function CirclesPanel({ circles, friends, saving, error, onCreate, onUpda
           <p className="text-xs font-semibold text-ds-accent">{t('circlesExamplesLabel')}</p>
         </div>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2">{circles.map((c) => <CircleCard key={c.id} circle={c} onMembers={() => setMembersTarget(c)} onEdit={() => setFormTarget(c)} onDelete={() => setDeleteTarget(c)} />)}</ul>
+        <ul className="grid gap-3 md:grid-cols-2">{circles.map((c) => <CircleCard key={c.id} circle={c} onMembers={() => setMembersTarget(c)} onEdit={() => openForm(c)} onDelete={() => setDeleteTarget(c)} />)}</ul>
       )}
-      {formTarget !== null ? <CircleFormModal key={formTarget === 'new' ? 'new' : formTarget.id} isOpen circle={formTarget === 'new' ? null : formTarget} busy={saving} error={error} onClose={() => setFormTarget(null)} onSave={async (input) => { await (formTarget === 'new' ? onCreate(input) : onUpdate(formTarget.id, input)); setFormTarget(null); }} /> : null}
+      {formTarget !== null ? <CircleFormModal key={formTarget === 'new' ? 'new' : formTarget.id} isOpen circle={formTarget === 'new' ? null : formTarget} busy={saving} error={formError} onClose={closeForm} onSave={handleSaveCircle} /> : null}
       {membersTarget ? <CircleMembersModal key={membersTarget.id} isOpen circle={membersTarget} friends={friends} busy={saving} onClose={() => setMembersTarget(null)} onSave={async (id, ids) => { await onSaveMembers(id, ids); setMembersTarget(null); }} /> : null}
       <ConfirmDialog isOpen={deleteTarget !== null} title={t('circlesConfirmDeleteTitle')} description={t('circlesConfirmDeleteBody').replace('{name}', deleteTarget?.name ?? '')} confirmLabel={t('circlesDeleteButton')} busy={saving} tone="danger" onCancel={() => setDeleteTarget(null)} onConfirm={() => { if (deleteTarget) void onDelete(deleteTarget.id).then(() => setDeleteTarget(null)); }} />
     </div>

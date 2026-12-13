@@ -31,7 +31,7 @@ export function FriendsView() {
       {hub.error ? <p role="alert" className="rounded-control border border-rose-400/40 bg-rose-500/10 px-4 py-2 text-sm text-rose-200">{hub.error}</p> : null}
       <div role="tabpanel">
         {tab === 'friends' ? <MyFriendsPanel friends={hub.friends} circles={circles.circles} actingId={hub.actingId} savingCircles={circles.saving} onUnfriend={unfriendAndSync} onBlock={blockAndSync} onSaveFriendCircles={circles.saveFriendCircles} /> : null}
-        {tab === 'circles' ? <CirclesPanel circles={circles.circles} friends={hub.friends} saving={circles.saving} error={circles.error} onCreate={circles.create} onUpdate={circles.update} onDelete={circles.remove} onSaveMembers={circles.saveMembers} /> : null}
+        {tab === 'circles' ? <CirclesPanel circles={circles.circles} friends={hub.friends} saving={circles.saving} onCreate={circles.create} onUpdate={circles.update} onDelete={circles.remove} onSaveMembers={circles.saveMembers} /> : null}
         {tab === 'requests' ? <FriendRequestsPanel requests={hub.requests} actingId={hub.actingId} onAccept={hub.accept} onDecline={hub.decline} onCancel={hub.cancel} onBlock={blockAndSync} /> : null}
         {tab === 'add' ? <AddFriendPanel onChanged={() => hub.reload()} /> : null}
         {tab === 'blocked' ? <BlockedUsersPanel blocked={hub.blocked} actingId={hub.actingId} onUnblock={hub.unblock} /> : null}

@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '@/i18n/I18nContext';
 import * as friendCircleApi from '@/services/friendCircleApi';
 import * as friendshipApi from '@/services/friendshipApi';
+import { ApiClientError } from '@/types/api';
 import { FriendsView } from './FriendsView';
 
 vi.mock('@/services/friendCircleApi', () => ({
@@ -120,5 +121,20 @@ describe('FriendsView (UT-06)', () => {
     await user.type(screen.getByLabelText('Circle Name'), 'Family');
     await user.click(screen.getByRole('button', { name: 'Save Circle' }));
     await waitFor(() => expect(friendCircleApi.createCircle).toHaveBeenCalledWith({ name: 'Family', color: 'cyan', description: null }, 'en'));
+  });
+
+  it('BUG-01/BUG-02 regression: handles 409 duplicate circle error without unhandled rejection and clears stale error on reopen', async () => {
+    const user = userEvent.setup();
+    vi.mocked(friendCircleApi.createCircle).mockRejectedValueOnce(new ApiClientError(409, 'CONFLICT', 'You already have a circle with that name.'));
+    renderFriends();
+    await screen.findByText('Alice');
+    await user.click(screen.getByRole('tab', { name: /Circles/i }));
+    await user.click(screen.getByRole('button', { name: 'New Circle' }));
+    await user.type(screen.getByLabelText('Circle Name'), 'english class');
+    await user.click(screen.getByRole('button', { name: 'Save Circle' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('You already have a circle with that name.');
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    await user.click(screen.getByRole('button', { name: 'New Circle' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });
