@@ -22,8 +22,8 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/user-shared-lists.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04`.
-- [ ] 6.2 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and run `cd e2e && npx playwright test user-shared-lists.spec.ts` plus full regression suite.
+- [x] 6.1 Create `e2e/user-shared-lists.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04`.
+- [x] 6.2 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and run `cd e2e && npx playwright test user-shared-lists.spec.ts` plus full regression suite.
 
 ## Implementation details
 
@@ -51,10 +51,10 @@ Not applicable (covered in Tasks 1.0 and 3.0).
 
 ### E2E tests (if applicable)
 
-- [ ] E2E-01 - List visibility defaults, `Selected friends` via circle snapshot, and cross-user profile visibility
-- [ ] E2E-02 - Read-only shared list view, owner progress, quick-add to watchlist, and zero leakage payload check
-- [ ] E2E-03 - `/shared` Lists tab filtering, leave-share, and automatic revocation on Unfriend/Block
-- [ ] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` & `1280px+`) sharing modal, shared detail, and `/shared` hub
+- [x] E2E-01 - List visibility defaults, `Selected friends` via circle snapshot, and cross-user profile visibility
+- [x] E2E-02 - Read-only shared list view, owner progress, quick-add to watchlist, and zero leakage payload check
+- [x] E2E-03 - `/shared` Lists tab filtering, leave-share, and automatic revocation on Unfriend/Block
+- [x] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` & `1280px+`) sharing modal, shared detail, and `/shared` hub
 
 ## Relevant files
 
