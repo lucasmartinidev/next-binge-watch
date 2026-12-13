@@ -82,7 +82,7 @@ export function registerApiRouters(app: Express, deps: AppDependencies): void {
   const userListService = new UserListService({ userListRepo, membershipRepo, watchlistService, watchedEpisodeRepo, tvmaze: tvmazeClient, membershipService });
   app.use('/api', createAuthRouter({ authService, sessionTtlDays, isProduction: deps.auth?.isProduction ?? false }));
   app.use('/api', createUserRouter(new UserManagementService({ userRepo, sessionRepo, passwordService })));
-  mountSocialRouters(app, deps.db);
+  mountSocialRouters(app, deps.db, tvmazeClient);
   app.use('/api', createSearchRouter(new SearchService(tvmazeClient, watchlistRepo, membershipService)));
   app.use('/api', createSeriesRouter(new SeriesService(tvmazeClient, watchlistRepo, watchedEpisodeRepo).withMembershipService(membershipService).withWatchStreamingService(watchStreamingService).withAvailabilityService(seriesAvailabilityService)));
   app.use('/api', createPersonRouter(new PersonService(tvmazeClient, membershipService)));

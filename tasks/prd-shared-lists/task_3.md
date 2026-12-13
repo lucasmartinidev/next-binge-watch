@@ -22,10 +22,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/listShareQueries.ts`, `backend/src/data/listShareRowMapper.ts`, and `backend/src/data/listShareRepository.ts` (including `createListShareCleanupHook()`).
-- [ ] 3.2 Create `backend/src/services/sharedListProjection.ts` and `backend/src/services/sharedListService.ts` with unit tests in `backend/src/services/sharedListService.test.ts` (`UT-02`).
-- [ ] 3.3 Create `backend/src/routes/sharedListRoutes.ts` (`requireAuth`) and wire `SharedListService`, `createSharedListRouter`, and `createListShareCleanupHook()` in `backend/src/registerApiRouters.ts`.
-- [ ] 3.4 Add Supertest + PostgreSQL integration tests in `backend/src/routes/sharedListRoutes.test.ts` covering `IT-02`, `IT-03`, and `IT-04`, then run `npm test` and `npm run build` in `backend/`.
+- [x] 3.1 Create `backend/src/data/listShareQueries.ts`, `backend/src/data/listShareRowMapper.ts`, and `backend/src/data/listShareRepository.ts` (including `createListShareCleanupHook()`).
+- [x] 3.2 Create `backend/src/services/sharedListProjection.ts` and `backend/src/services/sharedListService.ts` with unit tests in `backend/src/services/sharedListService.test.ts` (`UT-02`).
+- [x] 3.3 Create `backend/src/routes/sharedListRoutes.ts` (`requireAuth`) and wire `SharedListService`, `createSharedListRouter`, and `createListShareCleanupHook()` in `backend/src/registerApiRouters.ts`.
+- [x] 3.4 Add Supertest + PostgreSQL integration tests in `backend/src/routes/sharedListRoutes.test.ts` covering `IT-02`, `IT-03`, and `IT-04`, then run `npm test` and `npm run build` in `backend/`.
 
 ## Implementation details
 
@@ -44,13 +44,13 @@ Follow `techspec.md` sections **System architecture → Component overview (Back
 
 ### Unit tests (if applicable)
 
-- [ ] UT-02 - `SharedListService` & `sharedListProjection` enforce FR7 authorization, friend-only recipients, `selected` clear on mode switch, zero leakage (`lists`/`watchStreamings` omitted), and TVmaze graceful fallback
+- [x] UT-02 - `SharedListService` & `sharedListProjection` enforce FR7 authorization, friend-only recipients, `selected` clear on mode switch, zero leakage (`lists`/`watchStreamings` omitted), and TVmaze graceful fallback
 
 ### Integration tests (if applicable)
 
-- [ ] IT-02 - Owner `GET/PUT /api/lists/:listId/sharing` on primary & custom lists, friend validation, and mode-switch cleanup
-- [ ] IT-03 - Cross-user `/api/profiles/:username/lists*` authorization matrix and anti-leakage projection
-- [ ] IT-04 - `/api/shared/lists`, recipient leave-share, and transactional cleanup on Unfriend/Block
+- [x] IT-02 - Owner `GET/PUT /api/lists/:listId/sharing` on primary & custom lists, friend validation, and mode-switch cleanup
+- [x] IT-03 - Cross-user `/api/profiles/:username/lists*` authorization matrix and anti-leakage projection
+- [x] IT-04 - `/api/shared/lists`, recipient leave-share, and transactional cleanup on Unfriend/Block
 
 ### E2E tests (if applicable)
 

@@ -36,7 +36,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>6/6</span>
+                <span class='fraction'>8/8</span>
             </div>
         
             
@@ -57,7 +57,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>6/6</span>
+                <span class='fraction'>8/8</span>
             </div>
         
             
@@ -95,7 +95,15 @@
 <a name='L19'></a><a href='#L19'>19</a>
 <a name='L20'></a><a href='#L20'>20</a>
 <a name='L21'></a><a href='#L21'>21</a>
-<a name='L22'></a><a href='#L22'>22</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -109,33 +117,49 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-yes">43x</span>
-<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { Express } from 'express';
 import type { DatabaseClient } from './data/database';
 import { createCircleCleanupHook, FriendCircleRepository } from './data/friendCircleRepository';
 import { FriendshipRepository } from './data/friendshipRepository';
+import { createListShareCleanupHook, ListShareRepository } from './data/listShareRepository';
+import type { TvmazeClient } from './data/tvmazeClient';
 import { UserProfileRepository } from './data/userProfileRepository';
 import { createFriendCircleRouter } from './routes/friendCircleRoutes';
 import { createFriendshipRouter } from './routes/friendshipRoutes';
+import { createSharedListRouter } from './routes/sharedListRoutes';
 import { createUserProfileRouter } from './routes/userProfileRoutes';
 import { FriendCircleService } from './services/friendCircleService';
 import { FriendshipRelationshipResolver } from './services/friendshipRelationshipResolver';
 import { FriendshipService } from './services/friendshipService';
+import { SharedListService } from './services/sharedListService';
 import { UserProfileService } from './services/userProfileService';
 &nbsp;
-export function mountSocialRouters(app: Express, db: DatabaseClient): void {
+export function mountSocialRouters(app: Express, db: DatabaseClient, tvmaze: TvmazeClient): void {
   const friendshipRepo = new FriendshipRepository(db);
-  const circleRepo = new FriendCircleRepository(db);
+  const profileRepo = new UserProfileRepository(db);
   const relationshipResolver = new FriendshipRelationshipResolver(friendshipRepo);
-  app.use('/api', createUserProfileRouter(new UserProfileService({ store: new UserProfileRepository(db), relationshipResolver })));
-  app.use('/api', createFriendshipRouter(new FriendshipService({ store: friendshipRepo, cleanupHooks: [createCircleCleanupHook()] })));
-  app.use('/api', createFriendCircleRouter(new FriendCircleService({ store: circleRepo, friendshipStore: friendshipRepo })));
+  const cleanupHooks = [createCircleCleanupHook(), createListShareCleanupHook()];
+  app.use('/api', createUserProfileRouter(new UserProfileService({ store: profileRepo, relationshipResolver })));
+  app.use('/api', createFriendshipRouter(new FriendshipService({ store: friendshipRepo, cleanupHooks })));
+  app.use('/api', createFriendCircleRouter(new FriendCircleService({ store: new FriendCircleRepository(db), friendshipStore: friendshipRepo })));
+  app.use('/api', createSharedListRouter(new SharedListService({
+    store: new ListShareRepository(db), friendshipStore: friendshipRepo, profileStore: profileRepo, relationshipResolver, tvmaze,
+  })));
 }
 &nbsp;</pre></td></tr></table></pre>
 
@@ -144,7 +168,7 @@ export function mountSocialRouters(app: Express, db: DatabaseClient): void {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-13T00:33:39.772Z
+                at 2026-12-13T01:17:02.583Z
             </div>
         <script src="../prettify.js"></script>
         <script>
