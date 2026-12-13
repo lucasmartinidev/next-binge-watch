@@ -2,6 +2,7 @@ import type { WatchStatus, WatchlistItem } from './watchlist';
 import type { CreateWatchStreamingInput } from './watchStreaming';
 
 export type ListEntityType = 'series' | 'person';
+export type ListVisibility = 'private' | 'selected' | 'friends' | 'public';
 
 export type ListIconId =
   | 'bookmark'
@@ -43,6 +44,8 @@ export type UserListSummary = {
   color: ListColorId;
   tags: string[];
   itemCount: number;
+  visibility: ListVisibility;
+  sharedWithCount: number;
   updatedAt: string;
 };
 
