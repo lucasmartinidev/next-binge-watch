@@ -1,6 +1,7 @@
 import type { MessageKey } from '../types/error';
 import { EN_FRIEND_CIRCLE_MESSAGES } from './friendCircleMessages';
 import { EN_FRIENDSHIP_MESSAGES } from './friendshipMessages';
+import { EN_SHARED_LIST_MESSAGES } from './sharedListMessages';
 import { EN_SERIES_AVAILABILITY_MESSAGES } from './seriesAvailabilityMessages';
 import { EN_USER_PROFILE_MESSAGES } from './userProfileMessages';
 import { EN_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
@@ -88,6 +89,7 @@ export const EN_MESSAGES: Record<MessageKey, string> = {
   'subscriptions.alreadyInactive': 'This subscription is already inactive.',
   ...EN_FRIEND_CIRCLE_MESSAGES,
   ...EN_FRIENDSHIP_MESSAGES,
+  ...EN_SHARED_LIST_MESSAGES,
   ...EN_SERIES_AVAILABILITY_MESSAGES,
   ...EN_USER_PROFILE_MESSAGES,
   ...EN_WATCH_STREAMING_MESSAGES,

@@ -23,9 +23,9 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 2.1 Update `backend/src/types/list.ts` (`ListVisibility`, `visibility`, `sharedWithCount`) and create `backend/src/types/sharedList.ts`.
-- [ ] 2.2 Create `backend/src/i18n/sharedListMessages.ts` and register `SharedListMessageKey` and translations in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
-- [ ] 2.3 Create `backend/src/services/sharedListValidation.ts` with unit tests in `backend/src/services/sharedListValidation.test.ts` (`UT-01`).
+- [x] 2.1 Update `backend/src/types/list.ts` (`ListVisibility`, `visibility`, `sharedWithCount`) and create `backend/src/types/sharedList.ts`.
+- [x] 2.2 Create `backend/src/i18n/sharedListMessages.ts` and register `SharedListMessageKey` and translations in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
+- [x] 2.3 Create `backend/src/services/sharedListValidation.ts` with unit tests in `backend/src/services/sharedListValidation.test.ts` (`UT-01`).
 
 ## Implementation details
 
@@ -40,7 +40,7 @@ Follow `techspec.md` sections **Implementation design → Data models**, **Error
 
 ### Unit tests (if applicable)
 
-- [ ] UT-01 - `sharedListValidation` validates visibility modes and deduplicated recipient UUID arrays
+- [x] UT-01 - `sharedListValidation` validates visibility modes and deduplicated recipient UUID arrays
 
 ### Integration tests (if applicable)
 
