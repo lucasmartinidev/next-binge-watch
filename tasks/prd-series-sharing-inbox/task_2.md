@@ -23,9 +23,9 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/types/seriesShare.ts` defining input, snapshot, inbox item, summary, and response types.
-- [ ] 2.2 Create `backend/src/i18n/seriesShareMessages.ts` and register `SeriesShareMessageKey` and translations in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
-- [ ] 2.3 Create `backend/src/services/seriesShareValidation.ts` with unit tests in `backend/src/services/seriesShareValidation.test.ts` (`UT-01`).
+- [x] 2.1 Create `backend/src/types/seriesShare.ts` defining input, snapshot, inbox item, summary, and response types.
+- [x] 2.2 Create `backend/src/i18n/seriesShareMessages.ts` and register `SeriesShareMessageKey` and translations in `backend/src/types/messageKey.ts`, `backend/src/i18n/enMessages.ts`, and `backend/src/i18n/ptBrMessages.ts`.
+- [x] 2.3 Create `backend/src/services/seriesShareValidation.ts` with unit tests in `backend/src/services/seriesShareValidation.test.ts` (`UT-01`).
 
 ## Implementation details
 
@@ -39,7 +39,7 @@ Follow `techspec.md` sections **Implementation design → Data models**, **Serie
 
 ### Unit tests (if applicable)
 
-- [ ] UT-01 - `seriesShareValidation` validates positive `seriesId`, `1..50` deduplicated UUID recipients, optional `<= 280` note, and `shareId`
+- [x] UT-01 - `seriesShareValidation` validates positive `seriesId`, `1..50` deduplicated UUID recipients, optional `<= 280` note, and `shareId`
 
 ### Integration tests (if applicable)
 

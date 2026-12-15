@@ -3,6 +3,7 @@ import { EN_FRIEND_CIRCLE_MESSAGES } from './friendCircleMessages';
 import { EN_FRIENDSHIP_MESSAGES } from './friendshipMessages';
 import { EN_SHARED_LIST_MESSAGES } from './sharedListMessages';
 import { EN_SERIES_AVAILABILITY_MESSAGES } from './seriesAvailabilityMessages';
+import { EN_SERIES_SHARE_MESSAGES } from './seriesShareMessages';
 import { EN_USER_PROFILE_MESSAGES } from './userProfileMessages';
 import { EN_WATCH_STREAMING_MESSAGES } from './watchStreamingMessages';
 
@@ -91,6 +92,7 @@ export const EN_MESSAGES: Record<MessageKey, string> = {
   ...EN_FRIENDSHIP_MESSAGES,
   ...EN_SHARED_LIST_MESSAGES,
   ...EN_SERIES_AVAILABILITY_MESSAGES,
+  ...EN_SERIES_SHARE_MESSAGES,
   ...EN_USER_PROFILE_MESSAGES,
   ...EN_WATCH_STREAMING_MESSAGES,
   'upstream.rateLimited': 'Catalog service is temporarily busy. Please try again in a few seconds.',
