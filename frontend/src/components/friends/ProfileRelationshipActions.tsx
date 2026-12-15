@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { useFriendshipSummary } from '@/hooks/useFriendshipSummary';
 import { useI18n } from '@/hooks/useI18n';
+import { useSeriesShareSummary } from '@/hooks/useSeriesShareSummary';
 import { acceptFriendRequest, blockUser, cancelFriendRequest, declineFriendRequest, sendFriendRequest, unblockUser, unfriendUser } from '@/services/friendshipApi';
 import { ApiClientError } from '@/types/api';
 import type { ProfileRelationshipSummary } from '@/types/friendship';
@@ -29,6 +30,7 @@ function ActionButtons({ relationship, busy, onInvite, onConfirm, onRun }: { rel
 export function ProfileRelationshipActions({ userId, username, relationship, onChanged }: Props) {
   const { t, locale } = useI18n();
   const { refreshSummary } = useFriendshipSummary();
+  const { refreshUnreadCount } = useSeriesShareSummary();
   const [busy, setBusy] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [confirmMode, setConfirmMode] = useState<'unfriend' | 'block' | null>(null);
@@ -38,7 +40,7 @@ export function ProfileRelationshipActions({ userId, username, relationship, onC
     setError(null);
     try {
       await fn();
-      await Promise.all([refreshSummary(), onChanged()]);
+      await Promise.all([refreshSummary(), refreshUnreadCount(), onChanged()]);
       setInviteOpen(false);
       setConfirmMode(null);
     } catch (err: unknown) { setError(err instanceof ApiClientError ? err.message : t('genericError')); } finally { setBusy(false); }

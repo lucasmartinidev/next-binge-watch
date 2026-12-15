@@ -22,8 +22,8 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/user-series-sharing-inbox.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04`.
-- [ ] 6.2 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and run `cd e2e && npx playwright test user-series-sharing-inbox.spec.ts` plus the full Playwright regression suite.
+- [x] 6.1 Create `e2e/user-series-sharing-inbox.spec.ts` implementing `E2E-01`, `E2E-02`, `E2E-03`, and `E2E-04`.
+- [x] 6.2 Build `backend/` (`npm run build`), ensure PostgreSQL 18.7 is running, and run `cd e2e && npx playwright test user-series-sharing-inbox.spec.ts` plus the full Playwright regression suite.
 
 ## Implementation details
 
@@ -50,10 +50,10 @@ Not applicable (covered in Tasks 1.0 and 3.0).
 
 ### E2E tests (if applicable)
 
-- [ ] E2E-01 - Share series from `/series/:id` via circle snapshot + note, and re-share deduplication
-- [ ] E2E-02 - Header unread badge, `/shared` Recommended Series filters, **Mark all as seen**, **+ Add to Watchlist**, and **Dismiss**
-- [ ] E2E-03 - Automatic cleanup of recommendations and unread badge on Unfriend/Block
-- [ ] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` & `1280px+`) Share modal and `/shared` two-tab hub
+- [x] E2E-01 - Share series from `/series/:id` via circle snapshot + note, and re-share deduplication
+- [x] E2E-02 - Header unread badge, `/shared` Recommended Series filters, **Mark all as seen**, **+ Add to Watchlist**, and **Dismiss**
+- [x] E2E-03 - Automatic cleanup of recommendations and unread badge on Unfriend/Block
+- [x] E2E-04 - Bilingual (`en` & `pt-BR`) and responsive (`375px` & `1280px+`) Share modal and `/shared` two-tab hub
 
 ## Relevant files
 
