@@ -1,5 +1,6 @@
 import { Send, X } from 'lucide-react';
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { CircleFriendPicker } from '@/components/friends/CircleFriendPicker';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
@@ -73,7 +74,7 @@ export function ShareSeriesModal({ isOpen, series, onClose, onShared }: ShareSer
       setError(err instanceof ApiClientError ? err.message : t('genericError'));
     } finally { setSubmitting(false); }
   };
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm">
       <div role="dialog" aria-modal="true" aria-labelledby="share-series-title" className="max-h-[90vh] w-full max-w-xl space-y-4 overflow-y-auto rounded-card border border-ds-border bg-ds-surface p-5 shadow-2xl">
         <div className="flex items-center justify-between gap-2">
@@ -92,6 +93,7 @@ export function ShareSeriesModal({ isOpen, series, onClose, onShared }: ShareSer
           {friends.length > 0 ? <button type="button" disabled={submitting} onClick={() => void handleSubmit()} className="rounded-control bg-ds-accent px-4 py-1.5 text-xs font-semibold text-ds-ink hover:opacity-90 disabled:opacity-50">{submitting ? t('seriesShareSubmitting') : t('seriesShareSubmit')}</button> : null}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

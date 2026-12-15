@@ -35,6 +35,7 @@ describe('ShareSeriesModal (UT-05)', () => {
     vi.spyOn(friendCircleApi, 'listCircles').mockResolvedValue([]);
     renderModal();
     expect(await screen.findByText('You do not have any accepted friends yet.')).toBeInTheDocument();
+    expect(screen.getByRole('dialog').parentElement?.parentElement).toBe(document.body);
     expect(screen.getByRole('link', { name: 'Go to Friends' })).toHaveAttribute('href', '/friends');
   });
 
