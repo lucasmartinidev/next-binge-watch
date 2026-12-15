@@ -22,10 +22,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/seriesShareQueries.ts`, `backend/src/data/seriesShareRowMapper.ts`, and `backend/src/data/seriesShareRepository.ts` (including `createSeriesShareCleanupHook()`).
-- [ ] 3.2 Create `backend/src/services/seriesShareService.ts` with unit tests in `backend/src/services/seriesShareService.test.ts` (`UT-02`).
-- [ ] 3.3 Create `backend/src/routes/seriesShareRoutes.ts` (`requireAuth`) and wire `SeriesShareService`, `createSeriesShareRouter`, and `createSeriesShareCleanupHook()` in `backend/src/registerApiRouters.ts`.
-- [ ] 3.4 Add Supertest + PostgreSQL integration tests in `backend/src/routes/seriesShareRoutes.test.ts` covering `IT-02` and `IT-03`, then run `npm test` and `npm run build` in `backend/`.
+- [x] 3.1 Create `backend/src/data/seriesShareQueries.ts`, `backend/src/data/seriesShareRowMapper.ts`, and `backend/src/data/seriesShareRepository.ts` (including `createSeriesShareCleanupHook()`).
+- [x] 3.2 Create `backend/src/services/seriesShareService.ts` with unit tests in `backend/src/services/seriesShareService.test.ts` (`UT-02`).
+- [x] 3.3 Create `backend/src/routes/seriesShareRoutes.ts` (`requireAuth`) and wire `SeriesShareService`, `createSeriesShareRouter`, and `createSeriesShareCleanupHook()` in `backend/src/registerApiRouters.ts`.
+- [x] 3.4 Add Supertest + PostgreSQL integration tests in `backend/src/routes/seriesShareRoutes.test.ts` covering `IT-02` and `IT-03`, then run `npm test` and `npm run build` in `backend/`.
 
 ## Implementation details
 
@@ -43,12 +43,12 @@ Follow `techspec.md` sections **System architecture → Component overview (Back
 
 ### Unit tests (if applicable)
 
-- [ ] UT-02 - `SeriesShareService` enforces friend-only recipients, server-side TVmaze snapshot capture, recipient-only `404` mutations, and cleanup hook contract
+- [x] UT-02 - `SeriesShareService` enforces friend-only recipients, server-side TVmaze snapshot capture, recipient-only `404` mutations, and cleanup hook contract
 
 ### Integration tests (if applicable)
 
-- [ ] IT-02 - `POST /api/series-shares` validation, friend-only check, server snapshot capture, and active upsert deduplication
-- [ ] IT-03 - Inbox read (0 TVmaze calls), unread summary, mark-read, read-all, dismiss, foreign `404`, and Unfriend/Block cleanup
+- [x] IT-02 - `POST /api/series-shares` validation, friend-only check, server snapshot capture, and active upsert deduplication
+- [x] IT-03 - Inbox read (0 TVmaze calls), unread summary, mark-read, read-all, dismiss, foreign `404`, and Unfriend/Block cleanup
 
 ### E2E tests (if applicable)
 
