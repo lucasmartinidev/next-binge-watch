@@ -45,7 +45,7 @@ describe('SharedListService & Projection (UT-02)', () => {
     const { store, service } = makeDeps();
     await expect(service.updateListSharing(OWNER, 'l1', { visibility: 'selected', recipientUserIds: [STRANGER] })).rejects.toMatchObject({ messageKey: 'sharedLists.recipientMustBeFriend' });
     await service.updateListSharing(OWNER, 'l1', { visibility: 'friends', recipientUserIds: [FRIEND] });
-    expect(store.updateSharingTransactional).toHaveBeenCalledWith(OWNER, 'l1', 'friends', []);
+    expect(store.updateSharingTransactional).toHaveBeenCalledWith({ ownerUserId: OWNER, listId: 'l1', visibility: 'friends', recipientUserIds: [] });
   });
 
   it('builds zero-leakage SharedSeriesListItem with progress and degrades gracefully when TVmaze fails', async () => {

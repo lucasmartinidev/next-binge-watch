@@ -167,40 +167,7 @@
 <a name='L91'></a><a href='#L91'>91</a>
 <a name='L92'></a><a href='#L92'>92</a>
 <a name='L93'></a><a href='#L93'>93</a>
-<a name='L94'></a><a href='#L94'>94</a>
-<a name='L95'></a><a href='#L95'>95</a>
-<a name='L96'></a><a href='#L96'>96</a>
-<a name='L97'></a><a href='#L97'>97</a>
-<a name='L98'></a><a href='#L98'>98</a>
-<a name='L99'></a><a href='#L99'>99</a>
-<a name='L100'></a><a href='#L100'>100</a>
-<a name='L101'></a><a href='#L101'>101</a>
-<a name='L102'></a><a href='#L102'>102</a>
-<a name='L103'></a><a href='#L103'>103</a>
-<a name='L104'></a><a href='#L104'>104</a>
-<a name='L105'></a><a href='#L105'>105</a>
-<a name='L106'></a><a href='#L106'>106</a>
-<a name='L107'></a><a href='#L107'>107</a>
-<a name='L108'></a><a href='#L108'>108</a>
-<a name='L109'></a><a href='#L109'>109</a>
-<a name='L110'></a><a href='#L110'>110</a>
-<a name='L111'></a><a href='#L111'>111</a>
-<a name='L112'></a><a href='#L112'>112</a>
-<a name='L113'></a><a href='#L113'>113</a>
-<a name='L114'></a><a href='#L114'>114</a>
-<a name='L115'></a><a href='#L115'>115</a>
-<a name='L116'></a><a href='#L116'>116</a>
-<a name='L117'></a><a href='#L117'>117</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L94'></a><a href='#L94'>94</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -250,11 +217,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -267,10 +229,6 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -295,11 +253,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -314,25 +268,15 @@ import type { Locale } from '../types/locale';
 import type { ProfileVisibleListItem, SharedPersonListItem, SharedWithMeListItem } from '../types/sharedList';
 import type { ProfileAvatarColor, ProfileVisibility, ViewerRelationshipKind } from '../types/userProfile';
 import type { WatchStatus } from '../types/watchlist';
+import type { StoredSharedSeriesRow } from './listShareTypes';
 &nbsp;
-export type StoredSharedSeriesRow = {
-  seriesId: number;
-  name: string;
-  localizedName: string | null;
-  imageUrl: string | null;
-  genres: string[];
-  rating: number | null;
-  tvmazeUrl: string;
-  ownerStatus: WatchStatus;
-  ownerWatchedEpisodes: number;
-  viewerStatus: WatchStatus | null;
-};
+export type { StoredSharedSeriesRow } from './listShareTypes';
 &nbsp;
 function toIso(v: unknown): string {
   return v instanceof Date ? v.toISOString() : String(v);
 }
 &nbsp;
-function parseGenres(raw: unknown): string[] {
+function parseStringArray(raw: unknown): string[] {
   <span class="missing-if-branch" title="else path not taken" >E</span>if (Array.isArray(raw)) return raw.map((g) =&gt; String(g));
 <span class="cstat-no" title="statement not covered" >  if (typeof raw === 'string') {</span>
     const parsed: unknown = <span class="cstat-no" title="statement not covered" >JSON.parse(raw);</span>
@@ -359,17 +303,12 @@ export function mapProfileVisibleList(row: Record&lt;string, unknown&gt;, isOwne
   const systemKey = row.system_key ? (String(row.system_key) as WatchStatus) : null;
   const localized = isSystem &amp;&amp; systemKey ? getPrimaryListCopy(systemKey, locale) : null;
   const base: ProfileVisibleListItem = {
-    id: String(row.id),
-    isSystem,
-    systemKey,
+    id: String(row.id), isSystem, systemKey,
     entityType: String(row.entity_type) as ListEntityType,
     name: localized ? localized.name : String(row.name),
     description: localized ? localized.description : (typeof row.description === 'string' ? <span class="branch-0 cbranch-no" title="branch not covered" >row.description : n</span>ull),
-    icon: String(row.icon) as ListIconId,
-    color: String(row.color) as ListColorId,
-    tags: parseGenres(row.tags),
-    itemCount: Number(row.item_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span>,
-    updatedAt: toIso(row.updated_at),
+    icon: String(row.icon) as ListIconId, color: String(row.color) as ListColorId,
+    tags: parseStringArray(row.tags), itemCount: Number(row.item_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span>, updatedAt: toIso(row.updated_at),
   };
   <span class="missing-if-branch" title="if path not taken" >I</span>if (isOwner) {
 <span class="cstat-no" title="statement not covered" >    base.visibility = (row.visibility as ListVisibility | null) ?? 'private';</span>
@@ -383,30 +322,24 @@ export function mapSharedWithMeItem(row: Record&lt;string, unknown&gt;, locale: 
   const systemKey = row.system_key ? (<span class="branch-0 cbranch-no" title="branch not covered" >String(row.system_key) as WatchStatus) : n</span>ull;
   const localized = isSystem &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >systemKey ? <span class="branch-0 cbranch-no" title="branch not covered" >g</span>etPrimaryListCopy(systemKey, locale) : n</span>ull;
   return {
-    listId: String(row.list_id),
-    isSystem,
-    systemKey,
+    listId: String(row.list_id), isSystem, systemKey,
     entityType: String(row.entity_type) as ListEntityType,
     name: localized ? <span class="branch-0 cbranch-no" title="branch not covered" >localized.name : S</span>tring(row.name),
     description: localized ? <span class="branch-0 cbranch-no" title="branch not covered" >localized.description : (t</span>ypeof row.description === 'string' ? <span class="branch-0 cbranch-no" title="branch not covered" >row.description : n</span>ull),
-    icon: String(row.icon) as ListIconId,
-    color: String(row.color) as ListColorId,
-    itemCount: Number(row.item_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span>,
-    sharedAt: toIso(row.shared_at),
+    icon: String(row.icon) as ListIconId, color: String(row.color) as ListColorId,
+    itemCount: Number(row.item_count ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span>, sharedAt: toIso(row.shared_at),
     owner: mapRecipientPreview(row, 'friend'),
   };
 }
 &nbsp;
 export function mapSharedSeriesRow(row: Record&lt;string, unknown&gt;): StoredSharedSeriesRow {
   return {
-    seriesId: Number(row.series_id),
-    name: String(row.name),
+    seriesId: Number(row.series_id), name: String(row.name),
     localizedName: typeof row.localized_name === 'string' ? <span class="branch-0 cbranch-no" title="branch not covered" >row.localized_name : n</span>ull,
     imageUrl: typeof row.image_url === 'string' ? <span class="branch-0 cbranch-no" title="branch not covered" >row.image_url : n</span>ull,
-    genres: parseGenres(row.genres),
+    genres: parseStringArray(row.genres),
     rating: row.rating === null || <span class="branch-1 cbranch-no" title="branch not covered" >row.rating === undefined ? n</span>ull : <span class="branch-1 cbranch-no" title="branch not covered" >Number(row.rating),</span>
-    tvmazeUrl: String(row.tvmaze_url),
-    ownerStatus: String(row.owner_status) as WatchStatus,
+    tvmazeUrl: String(row.tvmaze_url), ownerStatus: String(row.owner_status) as WatchStatus,
     ownerWatchedEpisodes: Number(row.owner_watched_episodes ?? <span class="branch-1 cbranch-no" title="branch not covered" >0)</span>,
     viewerStatus: typeof row.viewer_status === 'string' ? (<span class="branch-0 cbranch-no" title="branch not covered" >row.viewer_status as WatchStatus) : n</span>ull,
   };
@@ -414,12 +347,10 @@ export function mapSharedSeriesRow(row: Record&lt;string, unknown&gt;): StoredSh
 &nbsp;
 export function <span class="fstat-no" title="function not covered" >mapSharedPersonRow(r</span>ow: Record&lt;string, unknown&gt;): SharedPersonListItem {
 <span class="cstat-no" title="statement not covered" >  return {</span>
-    personId: Number(row.person_id),
-    name: String(row.name),
+    personId: Number(row.person_id), name: String(row.name),
     imageUrl: typeof row.image_url === 'string' ? row.image_url : null,
     country: typeof row.country === 'string' ? row.country : null,
-    tvmazeUrl: String(row.tvmaze_url),
-    viewerInCustomLists: Boolean(row.viewer_in_custom_lists),
+    tvmazeUrl: String(row.tvmaze_url), viewerInCustomLists: Boolean(row.viewer_in_custom_lists),
   };
 }
 &nbsp;</pre></td></tr></table></pre>
@@ -429,7 +360,7 @@ export function <span class="fstat-no" title="function not covered" >mapSharedPe
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-13T01:17:02.583Z
+                at 2026-12-15T14:04:27.310Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

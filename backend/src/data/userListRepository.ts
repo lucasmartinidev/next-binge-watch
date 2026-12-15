@@ -92,10 +92,7 @@ export class UserListRepository {
   }
 
   async deleteCustomById(userId: string, listId: string): Promise<boolean> {
-    const result = await this.db.query('DELETE FROM user_lists WHERE id = $1 AND user_id = $2 AND is_system = FALSE', [
-      listId,
-      userId,
-    ]);
+    const result = await this.db.query('DELETE FROM user_lists WHERE id = $1 AND user_id = $2 AND is_system = FALSE', [listId, userId]);
     return (result.rowCount ?? 0) > 0;
   }
 }

@@ -37,7 +37,7 @@ export class SharedListService {
       const friendIds = new Set((await this.deps.friendshipStore.listFriends(ownerUserId)).map((f) => f.userId));
       if (recipientUserIds.some((id) => !friendIds.has(id))) throw new AppError('VALIDATION_ERROR', 'sharedLists.recipientMustBeFriend');
     }
-    const updated = await this.deps.store.updateSharingTransactional(ownerUserId, listId, visibility, recipientUserIds);
+    const updated = await this.deps.store.updateSharingTransactional({ ownerUserId, listId, visibility, recipientUserIds });
     if (!updated) throw new AppError('NOT_FOUND', 'sharedLists.notFound');
     logger.info('List sharing updated', { ownerUserId, listId: updated.listId, visibility, recipientCount: updated.recipients.length });
     return updated;
@@ -55,14 +55,18 @@ export class SharedListService {
   async listProfileVisibleLists(input: { viewerUserId: string; username: string; locale: Locale }): Promise<ProfileVisibleListItem[]> {
     const { record, kind } = await this.resolveTargetProfile(input.viewerUserId, input.username);
     if (kind === 'blocked_by_me') return [];
-    return this.deps.store.listAuthorizedForProfile(record.userId, input.viewerUserId, { isOwner: kind === 'owner', isFriend: kind === 'friend' }, input.locale);
+    return this.deps.store.listAuthorizedForProfile({
+      ownerUserId: record.userId, viewerUserId: input.viewerUserId, isOwner: kind === 'owner', isFriend: kind === 'friend', locale: input.locale,
+    });
   }
 
   async getSharedListDetail(input: { viewerUserId: string; username: string; listId: string; locale: Locale }): Promise<SharedListDetailResponse> {
     const { record, kind } = await this.resolveTargetProfile(input.viewerUserId, input.username);
     if (kind === 'blocked_by_me') throw new AppError('NOT_FOUND', 'sharedLists.notFound');
     const flags = { isOwner: kind === 'owner', isFriend: kind === 'friend' };
-    const authList = await this.deps.store.findAuthorizedList(record.userId, input.viewerUserId, flags, validateListParam(input.listId));
+    const authList = await this.deps.store.findAuthorizedList({
+      ownerUserId: record.userId, viewerUserId: input.viewerUserId, isOwner: flags.isOwner, isFriend: flags.isFriend, listId: validateListParam(input.listId),
+    });
     if (!authList) throw new AppError('NOT_FOUND', 'sharedLists.notFound');
     const header = mapProfileVisibleList(authList.row, false, input.locale);
     const owner = {

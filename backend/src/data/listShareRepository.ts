@@ -8,29 +8,12 @@ import {
   DELETE_MUTUAL_LIST_SHARES, SELECT_OWNER_LIST, SELECT_PROFILE_VISIBLE_LISTS, SELECT_SHARED_CUSTOM_PEOPLE,
   SELECT_SHARED_CUSTOM_SERIES, SELECT_SHARED_PRIMARY_SERIES, SELECT_SHARED_WITH_ME_LISTS, SELECT_SHARE_RECIPIENTS,
 } from './listShareQueries';
-import {
-  mapProfileVisibleList, mapRecipientPreview, mapSharedPersonRow, mapSharedSeriesRow, mapSharedWithMeItem,
-  type StoredSharedSeriesRow,
-} from './listShareRowMapper';
+import { mapProfileVisibleList, mapRecipientPreview, mapSharedPersonRow, mapSharedSeriesRow, mapSharedWithMeItem } from './listShareRowMapper';
+import type {
+  FindAuthorizedListParams, ListShareStore, ProfileAccessParams, StoredAuthorizedList, StoredSharedSeriesRow, UpdateSharingParams,
+} from './listShareTypes';
 
-export type StoredAuthorizedList = {
-  id: string;
-  isSystem: boolean;
-  systemKey: string | null;
-  entityType: 'series' | 'person';
-  row: Record<string, unknown>;
-};
-
-export type ListShareStore = {
-  getSharingConfig(ownerUserId: string, listId: string): Promise<ListSharingConfig | null>;
-  updateSharingTransactional(ownerUserId: string, listId: string, visibility: ListVisibility, recipientUserIds: string[]): Promise<ListSharingConfig | null>;
-  listAuthorizedForProfile(ownerUserId: string, viewerUserId: string, flags: { isOwner: boolean; isFriend: boolean }, locale: Locale): Promise<ProfileVisibleListItem[]>;
-  findAuthorizedList(ownerUserId: string, viewerUserId: string, flags: { isOwner: boolean; isFriend: boolean }, listId: string): Promise<StoredAuthorizedList | null>;
-  listDirectlySharedWithUser(viewerUserId: string, locale: Locale): Promise<SharedWithMeListItem[]>;
-  leaveDirectShare(viewerUserId: string, listId: string): Promise<boolean>;
-  loadSharedSeriesRows(ownerUserId: string, list: StoredAuthorizedList, viewerUserId: string): Promise<StoredSharedSeriesRow[]>;
-  loadSharedPeopleRows(ownerUserId: string, listId: string, viewerUserId: string): Promise<SharedPersonListItem[]>;
-};
+export type { ListShareStore, StoredAuthorizedList, StoredSharedSeriesRow } from './listShareTypes';
 
 export function createListShareCleanupHook(): RelationshipCleanupHook {
   return async (client, userAId, userBId) => {
@@ -53,29 +36,29 @@ export class ListShareRepository implements ListShareStore {
     };
   }
 
-  async updateSharingTransactional(ownerUserId: string, listId: string, visibility: ListVisibility, recipientUserIds: string[]): Promise<ListSharingConfig | null> {
+  async updateSharingTransactional(params: UpdateSharingParams): Promise<ListSharingConfig | null> {
     const resolvedId = await runInTransaction(this.db, async (client) => {
-      const listRes = await client.query(SELECT_OWNER_LIST, [ownerUserId, listId]);
+      const listRes = await client.query(SELECT_OWNER_LIST, [params.ownerUserId, params.listId]);
       if (listRes.rows.length === 0) return null;
       const id = String(listRes.rows[0].id);
-      await client.query('UPDATE user_lists SET visibility = $1, updated_at = NOW() WHERE id = $2', [visibility, id]);
+      await client.query('UPDATE user_lists SET visibility = $1, updated_at = NOW() WHERE id = $2', [params.visibility, id]);
       await client.query('DELETE FROM list_shares WHERE list_id = $1', [id]);
-      if (visibility === 'selected' && recipientUserIds.length > 0) {
-        await client.query('INSERT INTO list_shares (list_id, shared_with_user_id) SELECT $1, UNNEST($2::uuid[]) ON CONFLICT DO NOTHING', [id, recipientUserIds]);
+      if (params.visibility === 'selected' && params.recipientUserIds.length > 0) {
+        await client.query('INSERT INTO list_shares (list_id, shared_with_user_id) SELECT $1, UNNEST($2::uuid[]) ON CONFLICT DO NOTHING', [id, params.recipientUserIds]);
       }
       return id;
     });
-    return resolvedId ? this.getSharingConfig(ownerUserId, resolvedId) : null;
+    return resolvedId ? this.getSharingConfig(params.ownerUserId, resolvedId) : null;
   }
 
-  async listAuthorizedForProfile(ownerUserId: string, viewerUserId: string, flags: { isOwner: boolean; isFriend: boolean }, locale: Locale): Promise<ProfileVisibleListItem[]> {
-    const res = await this.db.query(SELECT_PROFILE_VISIBLE_LISTS, [ownerUserId, flags.isOwner, flags.isFriend, viewerUserId]);
-    return res.rows.map((r) => mapProfileVisibleList(r, flags.isOwner, locale));
+  async listAuthorizedForProfile(params: ProfileAccessParams): Promise<ProfileVisibleListItem[]> {
+    const res = await this.db.query(SELECT_PROFILE_VISIBLE_LISTS, [params.ownerUserId, params.isOwner, params.isFriend, params.viewerUserId]);
+    return res.rows.map((r) => mapProfileVisibleList(r, params.isOwner, params.locale));
   }
 
-  async findAuthorizedList(ownerUserId: string, viewerUserId: string, flags: { isOwner: boolean; isFriend: boolean }, listId: string): Promise<StoredAuthorizedList | null> {
-    const res = await this.db.query(SELECT_PROFILE_VISIBLE_LISTS, [ownerUserId, flags.isOwner, flags.isFriend, viewerUserId]);
-    const match = res.rows.find((r) => String(r.id) === listId || String(r.system_key) === listId);
+  async findAuthorizedList(params: FindAuthorizedListParams): Promise<StoredAuthorizedList | null> {
+    const res = await this.db.query(SELECT_PROFILE_VISIBLE_LISTS, [params.ownerUserId, params.isOwner, params.isFriend, params.viewerUserId]);
+    const match = res.rows.find((r) => String(r.id) === params.listId || String(r.system_key) === params.listId);
     if (!match) return null;
     return {
       id: String(match.id),

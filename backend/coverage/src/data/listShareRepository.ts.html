@@ -165,41 +165,7 @@
 <a name='L89'></a><a href='#L89'>89</a>
 <a name='L90'></a><a href='#L90'>90</a>
 <a name='L91'></a><a href='#L91'>91</a>
-<a name='L92'></a><a href='#L92'>92</a>
-<a name='L93'></a><a href='#L93'>93</a>
-<a name='L94'></a><a href='#L94'>94</a>
-<a name='L95'></a><a href='#L95'>95</a>
-<a name='L96'></a><a href='#L96'>96</a>
-<a name='L97'></a><a href='#L97'>97</a>
-<a name='L98'></a><a href='#L98'>98</a>
-<a name='L99'></a><a href='#L99'>99</a>
-<a name='L100'></a><a href='#L100'>100</a>
-<a name='L101'></a><a href='#L101'>101</a>
-<a name='L102'></a><a href='#L102'>102</a>
-<a name='L103'></a><a href='#L103'>103</a>
-<a name='L104'></a><a href='#L104'>104</a>
-<a name='L105'></a><a href='#L105'>105</a>
-<a name='L106'></a><a href='#L106'>106</a>
-<a name='L107'></a><a href='#L107'>107</a>
-<a name='L108'></a><a href='#L108'>108</a>
-<a name='L109'></a><a href='#L109'>109</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L92'></a><a href='#L92'>92</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -300,29 +266,12 @@ import {
   DELETE_MUTUAL_LIST_SHARES, SELECT_OWNER_LIST, SELECT_PROFILE_VISIBLE_LISTS, SELECT_SHARED_CUSTOM_PEOPLE,
   SELECT_SHARED_CUSTOM_SERIES, SELECT_SHARED_PRIMARY_SERIES, SELECT_SHARED_WITH_ME_LISTS, SELECT_SHARE_RECIPIENTS,
 } from './listShareQueries';
-import {
-  mapProfileVisibleList, mapRecipientPreview, mapSharedPersonRow, mapSharedSeriesRow, mapSharedWithMeItem,
-  type StoredSharedSeriesRow,
-} from './listShareRowMapper';
+import { mapProfileVisibleList, mapRecipientPreview, mapSharedPersonRow, mapSharedSeriesRow, mapSharedWithMeItem } from './listShareRowMapper';
+import type {
+  FindAuthorizedListParams, ListShareStore, ProfileAccessParams, StoredAuthorizedList, StoredSharedSeriesRow, UpdateSharingParams,
+} from './listShareTypes';
 &nbsp;
-export type StoredAuthorizedList = {
-  id: string;
-  isSystem: boolean;
-  systemKey: string | null;
-  entityType: 'series' | 'person';
-  row: Record&lt;string, unknown&gt;;
-};
-&nbsp;
-export type ListShareStore = {
-  getSharingConfig(ownerUserId: string, listId: string): Promise&lt;ListSharingConfig | null&gt;;
-  updateSharingTransactional(ownerUserId: string, listId: string, visibility: ListVisibility, recipientUserIds: string[]): Promise&lt;ListSharingConfig | null&gt;;
-  listAuthorizedForProfile(ownerUserId: string, viewerUserId: string, flags: { isOwner: boolean; isFriend: boolean }, locale: Locale): Promise&lt;ProfileVisibleListItem[]&gt;;
-  findAuthorizedList(ownerUserId: string, viewerUserId: string, flags: { isOwner: boolean; isFriend: boolean }, listId: string): Promise&lt;StoredAuthorizedList | null&gt;;
-  listDirectlySharedWithUser(viewerUserId: string, locale: Locale): Promise&lt;SharedWithMeListItem[]&gt;;
-  leaveDirectShare(viewerUserId: string, listId: string): Promise&lt;boolean&gt;;
-  loadSharedSeriesRows(ownerUserId: string, list: StoredAuthorizedList, viewerUserId: string): Promise&lt;StoredSharedSeriesRow[]&gt;;
-  loadSharedPeopleRows(ownerUserId: string, listId: string, viewerUserId: string): Promise&lt;SharedPersonListItem[]&gt;;
-};
+export type { ListShareStore, StoredAuthorizedList, StoredSharedSeriesRow } from './listShareTypes';
 &nbsp;
 export function createListShareCleanupHook(): RelationshipCleanupHook {
   return async (client, userAId, userBId) =&gt; {
@@ -345,29 +294,29 @@ export class ListShareRepository implements ListShareStore {
     };
   }
 &nbsp;
-  async updateSharingTransactional(ownerUserId: string, listId: string, visibility: ListVisibility, recipientUserIds: string[]): Promise&lt;ListSharingConfig | null&gt; {
+  async updateSharingTransactional(params: UpdateSharingParams): Promise&lt;ListSharingConfig | null&gt; {
     const resolvedId = await runInTransaction(this.db, async (client) =&gt; {
-      const listRes = await client.query(SELECT_OWNER_LIST, [ownerUserId, listId]);
+      const listRes = await client.query(SELECT_OWNER_LIST, [params.ownerUserId, params.listId]);
       <span class="missing-if-branch" title="if path not taken" >I</span>if (listRes.rows.length === 0) <span class="cstat-no" title="statement not covered" >return null;</span>
       const id = String(listRes.rows[0].id);
-      await client.query('UPDATE user_lists SET visibility = $1, updated_at = NOW() WHERE id = $2', [visibility, id]);
+      await client.query('UPDATE user_lists SET visibility = $1, updated_at = NOW() WHERE id = $2', [params.visibility, id]);
       await client.query('DELETE FROM list_shares WHERE list_id = $1', [id]);
-      if (visibility === 'selected' &amp;&amp; recipientUserIds.length &gt; 0) {
-        await client.query('INSERT INTO list_shares (list_id, shared_with_user_id) SELECT $1, UNNEST($2::uuid[]) ON CONFLICT DO NOTHING', [id, recipientUserIds]);
+      if (params.visibility === 'selected' &amp;&amp; params.recipientUserIds.length &gt; 0) {
+        await client.query('INSERT INTO list_shares (list_id, shared_with_user_id) SELECT $1, UNNEST($2::uuid[]) ON CONFLICT DO NOTHING', [id, params.recipientUserIds]);
       }
       return id;
     });
-    return resolvedId ? this.getSharingConfig(ownerUserId, resolvedId) : <span class="branch-1 cbranch-no" title="branch not covered" >null;</span>
+    return resolvedId ? this.getSharingConfig(params.ownerUserId, resolvedId) : <span class="branch-1 cbranch-no" title="branch not covered" >null;</span>
   }
 &nbsp;
-  async listAuthorizedForProfile(ownerUserId: string, viewerUserId: string, flags: { isOwner: boolean; isFriend: boolean }, locale: Locale): Promise&lt;ProfileVisibleListItem[]&gt; {
-    const res = await this.db.query(SELECT_PROFILE_VISIBLE_LISTS, [ownerUserId, flags.isOwner, flags.isFriend, viewerUserId]);
-    return res.rows.map((r) =&gt; mapProfileVisibleList(r, flags.isOwner, locale));
+  async listAuthorizedForProfile(params: ProfileAccessParams): Promise&lt;ProfileVisibleListItem[]&gt; {
+    const res = await this.db.query(SELECT_PROFILE_VISIBLE_LISTS, [params.ownerUserId, params.isOwner, params.isFriend, params.viewerUserId]);
+    return res.rows.map((r) =&gt; mapProfileVisibleList(r, params.isOwner, params.locale));
   }
 &nbsp;
-  async findAuthorizedList(ownerUserId: string, viewerUserId: string, flags: { isOwner: boolean; isFriend: boolean }, listId: string): Promise&lt;StoredAuthorizedList | null&gt; {
-    const res = await this.db.query(SELECT_PROFILE_VISIBLE_LISTS, [ownerUserId, flags.isOwner, flags.isFriend, viewerUserId]);
-    const match = res.rows.find((r) =&gt; String(r.id) === listId || String(r.system_key) === listId);
+  async findAuthorizedList(params: FindAuthorizedListParams): Promise&lt;StoredAuthorizedList | null&gt; {
+    const res = await this.db.query(SELECT_PROFILE_VISIBLE_LISTS, [params.ownerUserId, params.isOwner, params.isFriend, params.viewerUserId]);
+    const match = res.rows.find((r) =&gt; String(r.id) === params.listId || String(r.system_key) === params.listId);
     if (!match) return null;
     return {
       id: String(match.id),
@@ -405,7 +354,7 @@ export class ListShareRepository implements ListShareStore {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-13T01:17:02.583Z
+                at 2026-12-15T14:04:27.310Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

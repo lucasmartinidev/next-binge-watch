@@ -68,11 +68,9 @@ export const PT_BR_MESSAGES: Record<MessageKey, string> = {
   'streamingServices.invalidCountries': 'Os países devem ser uma lista não vazia de códigos ISO de 2 letras válidos.',
   'streamingServices.invalidStatusFilter': 'Filtro de status de serviço de streaming inválido.',
   'streamingServices.invalidUpdate': 'Informe pelo menos um campo válido do serviço de streaming para atualizar.',
-  'streamingServices.inUse':
-    'Este serviço de streaming está vinculado a registros existentes e não pode ser excluído. Desative-o em vez disso.',
+  'streamingServices.inUse': 'Este serviço de streaming está vinculado a registros existentes e não pode ser excluído. Desative-o em vez disso.',
   'subscriptions.notFound': 'Assinatura não encontrada.',
-  'subscriptions.serviceInactive':
-    'Apenas serviços de streaming ativos podem ser selecionados para novas assinaturas.',
+  'subscriptions.serviceInactive': 'Apenas serviços de streaming ativos podem ser selecionados para novas assinaturas.',
   'subscriptions.invalidStartDate': 'A data de início deve ser uma data válida no formato AAAA-MM-DD.',
   'subscriptions.futureStartDate': 'A data de início não pode estar no futuro.',
   'subscriptions.invalidEndDate': 'A data de término deve ser uma data válida no formato AAAA-MM-DD.',
@@ -85,8 +83,7 @@ export const PT_BR_MESSAGES: Record<MessageKey, string> = {
   'subscriptions.invalidStatusFilter': 'O filtro de status da assinatura deve ser all, active ou inactive.',
   'subscriptions.invalidUpdate': 'Informe pelo menos um campo válido da assinatura para atualizar.',
   'subscriptions.cannotReactivate': 'Assinaturas inativas não podem ser reativadas. Crie uma nova assinatura.',
-  'subscriptions.useInactivateEndpoint':
-    'Use a ação de inativar informando uma data de término para encerrar uma assinatura ativa.',
+  'subscriptions.useInactivateEndpoint': 'Use a ação de inativar informando uma data de término para encerrar uma assinatura ativa.',
   'subscriptions.alreadyActive': 'Você já possui uma assinatura ativa para este serviço de streaming.',
   'subscriptions.alreadyInactive': 'Esta assinatura já está inativa.',
   ...PT_BR_FRIEND_CIRCLE_MESSAGES,

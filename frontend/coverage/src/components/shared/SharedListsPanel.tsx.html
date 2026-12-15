@@ -41,9 +41,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">72.72% </span>
+                <span class="strong">76.92% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>8/11</span>
+                <span class='fraction'>10/13</span>
             </div>
         
             
@@ -142,7 +142,11 @@
 <a name='L66'></a><a href='#L66'>66</a>
 <a name='L67'></a><a href='#L67'>67</a>
 <a name='L68'></a><a href='#L68'>68</a>
-<a name='L69'></a><a href='#L69'>69</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -184,28 +188,32 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -264,7 +272,7 @@ export function SharedListsPanel({ lists, leavingId, onRequestLeave }: { lists: 
   return (
     &lt;div className="space-y-4"&gt;
       &lt;div className="flex flex-wrap items-center gap-3"&gt;
-        &lt;input type="search" value={query} onChange={(e) =&gt; setQuery(e.target.value)} placeholder={t('searchPlaceholder')} aria-label={t('searchPlaceholder')} className="min-w-[220px] flex-1 rounded-control border border-ds-border bg-ds-surface px-3 py-2 text-sm text-ds-text focus:border-ds-accent focus:outline-none" /&gt;
+        &lt;input type="search" value={query} onChange={(e) =&gt; setQuery(e.target.value)} placeholder={t('sharedHubSearchPlaceholder')} aria-label={t('sharedHubSearchPlaceholder')} className="min-w-[220px] flex-1 rounded-control border border-ds-border bg-ds-surface px-3 py-2 text-sm text-ds-text focus:border-ds-accent focus:outline-none" /&gt;
         {owners.length &gt; 1 ? (
           &lt;select value={ownerFilter} onChange={<span class="fstat-no" title="function not covered" >(e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setOwnerFilter(e.target.value)} a</span>ria-label={t('navFriends')} className="rounded-control border border-ds-border bg-ds-surface px-3 py-2 text-sm text-ds-text"&gt;
             &lt;option value="all"&gt;{t('scopeAll')}&lt;/option&gt;
@@ -272,9 +280,13 @@ export function SharedListsPanel({ lists, leavingId, onRequestLeave }: { lists: 
           &lt;/select&gt;
         ) : null}
       &lt;/div&gt;
-      &lt;div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"&gt;
-        {filtered.map((item) =&gt; &lt;SharedListCard key={item.listId} item={item} leaving={leavingId === item.listId} onRequestLeave={onRequestLeave} /&gt;)}
-      &lt;/div&gt;
+      {filtered.length === 0 ? (
+        &lt;p role="status" className="rounded-card border border-ds-border bg-ds-surface p-6 text-center text-sm text-ds-muted"&gt;{t('sharedHubNoMatches')}&lt;/p&gt;
+      ) : (
+        &lt;div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"&gt;
+          {filtered.map((item) =&gt; &lt;SharedListCard key={item.listId} item={item} leaving={leavingId === item.listId} onRequestLeave={onRequestLeave} /&gt;)}
+        &lt;/div&gt;
+      )}
     &lt;/div&gt;
   );
 }
@@ -285,7 +297,7 @@ export function SharedListsPanel({ lists, leavingId, onRequestLeave }: { lists: 
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-13T01:25:42.743Z
+                at 2026-12-15T14:04:43.530Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
