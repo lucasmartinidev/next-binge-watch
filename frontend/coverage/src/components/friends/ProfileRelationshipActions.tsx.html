@@ -34,9 +34,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">31.7% </span>
+                <span class="strong">33.33% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>13/41</span>
+                <span class='fraction'>14/42</span>
             </div>
         
             
@@ -55,9 +55,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">46.42% </span>
+                <span class="strong">48.27% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>13/28</span>
+                <span class='fraction'>14/29</span>
             </div>
         
             
@@ -129,7 +129,9 @@
 <a name='L53'></a><a href='#L53'>53</a>
 <a name='L54'></a><a href='#L54'>54</a>
 <a name='L55'></a><a href='#L55'>55</a>
-<a name='L56'></a><a href='#L56'>56</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -138,15 +140,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -158,13 +161,14 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -174,7 +178,7 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -188,6 +192,7 @@
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { useFriendshipSummary } from '@/hooks/useFriendshipSummary';
 import { useI18n } from '@/hooks/useI18n';
+import { useSeriesShareSummary } from '@/hooks/useSeriesShareSummary';
 import { acceptFriendRequest, blockUser, cancelFriendRequest, declineFriendRequest, sendFriendRequest, unblockUser, unfriendUser } from '@/services/friendshipApi';
 import { ApiClientError } from '@/types/api';
 import type { ProfileRelationshipSummary } from '@/types/friendship';
@@ -215,6 +220,7 @@ function ActionButtons({ relationship, busy, onInvite, onConfirm, onRun }: { rel
 export function ProfileRelationshipActions({ userId, username, relationship, onChanged }: Props) {
   const { t, locale } = useI18n();
   const { refreshSummary } = useFriendshipSummary();
+  const { refreshUnreadCount } = useSeriesShareSummary();
   const [busy, setBusy] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [confirmMode, setConfirmMode] = useState&lt;'unfriend' | 'block' | null&gt;(null);
@@ -224,7 +230,7 @@ export function ProfileRelationshipActions({ userId, username, relationship, onC
 <span class="cstat-no" title="statement not covered" >    setError(null);</span>
 <span class="cstat-no" title="statement not covered" >    try {</span>
 <span class="cstat-no" title="statement not covered" >      await fn();</span>
-<span class="cstat-no" title="statement not covered" >      await Promise.all([refreshSummary(), onChanged()]);</span>
+<span class="cstat-no" title="statement not covered" >      await Promise.all([refreshSummary(), refreshUnreadCount(), onChanged()]);</span>
 <span class="cstat-no" title="statement not covered" >      setInviteOpen(false);</span>
 <span class="cstat-no" title="statement not covered" >      setConfirmMode(null);</span>
     } catch (err: unknown) { <span class="cstat-no" title="statement not covered" >setError(err instanceof ApiClientError ? err.message : t('genericError')); }</span> finally { <span class="cstat-no" title="statement not covered" >setBusy(false); }</span>
@@ -246,7 +252,7 @@ export function ProfileRelationshipActions({ userId, username, relationship, onC
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-15T14:49:16.450Z
+                at 2026-12-15T15:56:11.010Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
