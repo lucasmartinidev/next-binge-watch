@@ -22,9 +22,9 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 1.1 Create `backend/migrations/1765300000000_series-shares.ts` implementing reversible `up` (`series_shares`, `idx_series_shares_active_unique`, `idx_series_shares_inbox`) and `down`.
-- [ ] 1.2 Update `backend/src/data/testDatabase.ts` to include `series_shares` in `resetTestDatabase`.
-- [ ] 1.3 Add PostgreSQL integration tests in `backend/src/data/migrationSeriesShares.test.ts` verifying constraints, active partial unique index vs post-dismiss re-insert, and rollback (`IT-01`).
+- [x] 1.1 Create `backend/migrations/1765300000000_series-shares.ts` implementing reversible `up` (`series_shares`, `idx_series_shares_active_unique`, `idx_series_shares_inbox`) and `down`.
+- [x] 1.2 Update `backend/src/data/testDatabase.ts` to include `series_shares` in `resetTestDatabase`.
+- [x] 1.3 Add PostgreSQL integration tests in `backend/src/data/migrationSeriesShares.test.ts` verifying constraints, active partial unique index vs post-dismiss re-insert, and rollback (`IT-01`).
 
 ## Implementation details
 
@@ -43,7 +43,7 @@ Not applicable (schema migration verified via PostgreSQL integration tests).
 
 ### Integration tests (if applicable)
 
-- [ ] IT-01 - Reversible migration `1765300000000_series-shares` constraints, partial unique index, and rollback
+- [x] IT-01 - Reversible migration `1765300000000_series-shares` constraints, partial unique index, and rollback
 
 ### E2E tests (if applicable)
 

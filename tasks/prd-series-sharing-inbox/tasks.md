@@ -2,7 +2,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Database migration for series shares with active deduplication index
+- [x] 1.0 Database migration for series shares with active deduplication index
 - [ ] 2.0 Backend series-share types, i18n messages, and validation
 - [ ] 3.0 Backend series-share repository, cleanup hook, service, and HTTP routes
 - [ ] 4.0 Frontend series-share types, API client, i18n, unread summary context, hooks, and header badge
