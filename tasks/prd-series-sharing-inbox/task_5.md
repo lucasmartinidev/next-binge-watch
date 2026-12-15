@@ -23,9 +23,9 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 5.1 Create `frontend/src/components/series/ShareSeriesModal.tsx` and integrate **Share with Friends** trigger into `SeriesHeader.tsx` and `SeriesProfileView.tsx`.
-- [ ] 5.2 Create `RecommendedSeriesCard.tsx` and `RecommendedSeriesPanel.tsx` under `frontend/src/components/shared/`, update `SharedTabBar.tsx` and `SharedWithMeView.tsx` to host both **Lists** and **Recommended Series**, and wrap `AppRoutes` in `SeriesShareSummaryProvider` inside `frontend/src/App.tsx`.
-- [ ] 5.3 Add component tests in `frontend/src/components/series/ShareSeriesModal.test.tsx` and update `frontend/src/views/SharedWithMeView.test.tsx` (`UT-05`), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
+- [x] 5.1 Create `frontend/src/components/series/ShareSeriesModal.tsx` and integrate **Share with Friends** trigger into `SeriesHeader.tsx` and `SeriesProfileView.tsx`.
+- [x] 5.2 Create `RecommendedSeriesCard.tsx` and `RecommendedSeriesPanel.tsx` under `frontend/src/components/shared/`, update `SharedTabBar.tsx` and `SharedWithMeView.tsx` to host both **Lists** and **Recommended Series**, and wrap `AppRoutes` in `SeriesShareSummaryProvider` inside `frontend/src/App.tsx`.
+- [x] 5.3 Add component tests in `frontend/src/components/series/ShareSeriesModal.test.tsx` and update `frontend/src/views/SharedWithMeView.test.tsx` (`UT-05`), then run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` in `frontend/`.
 
 ## Implementation details
 
@@ -42,7 +42,7 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-05 - `ShareSeriesModal`, `RecommendedSeriesPanel`, and `SharedWithMeView` component tests
+- [x] UT-05 - `ShareSeriesModal`, `RecommendedSeriesPanel`, and `SharedWithMeView` component tests
 
 ### Integration tests (if applicable)
 

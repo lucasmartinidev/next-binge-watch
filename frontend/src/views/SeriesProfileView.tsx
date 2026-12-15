@@ -11,6 +11,7 @@ import { SeasonEpisodeList } from '@/components/series/SeasonEpisodeList';
 import { SeriesAvailabilitySection } from '@/components/series/SeriesAvailabilitySection';
 import { SeriesHeader } from '@/components/series/SeriesHeader';
 import { SeriesWatchStreamingsSection } from '@/components/series/SeriesWatchStreamingsSection';
+import { ShareSeriesModal } from '@/components/series/ShareSeriesModal';
 import { buildCollaborationsHandoffTarget, countDistinctSeriesPeople } from '@/hooks/collaborationNavigation';
 import { useCollaborationSelection } from '@/hooks/useCollaborationSelection';
 import { usePageGenreTheme } from '@/hooks/useGenreTheme';
@@ -31,18 +32,22 @@ type DialogsProps = {
   lists: UserListSummary[];
   manageOpen: boolean;
   untrackOpen: boolean;
+  shareOpen: boolean;
   onCloseManage: () => void;
   onCloseUntrack: () => void;
+  onCloseShare: () => void;
+  onShared: (count: number) => void;
   onSaveLists: (payload: ListMembershipSavePayload) => Promise<void>;
   onConfirmRemove: () => void;
 };
 
 function SeriesProfileDialogs(props: DialogsProps) {
   const { t } = useI18n();
-  const { profile, lists, manageOpen, untrackOpen, onCloseManage, onCloseUntrack, onSaveLists, onConfirmRemove } = props;
+  const { profile, lists, manageOpen, untrackOpen, shareOpen, onCloseManage, onCloseUntrack, onCloseShare, onShared, onSaveLists, onConfirmRemove } = props;
   return (
     <>
       <ListMembershipModal isOpen={manageOpen} entityType="series" entityTitle={profile.localizedName ?? profile.name} allLists={lists} currentListIds={(profile.lists ?? []).map((l) => l.id)} onClose={onCloseManage} onSave={onSaveLists} />
+      <ShareSeriesModal isOpen={shareOpen} series={{ id: profile.id, name: profile.localizedName ?? profile.name }} onClose={onCloseShare} onShared={onShared} />
       <ConfirmDialog isOpen={untrackOpen} title={t('listUntrackConfirmTitle')} description={t('listUntrackConfirmBody')} onCancel={onCloseUntrack} onConfirm={onConfirmRemove} />
     </>
   );
@@ -56,6 +61,8 @@ export function SeriesProfileView() {
   const { profile, loading, error, retry, setWatchStatus, remove, toggleEpisode, toggleSeason } = useSeriesProfile(Number(id));
   const [manageOpen, setManageOpen] = useState(false);
   const [untrackOpen, setUntrackOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareToast, setShareToast] = useState<string | null>(null);
   const [streamingSyncVersion, setStreamingSyncVersion] = useState(0);
   const { lists } = useLists({ enabled: Boolean(profile) && isAuthenticated });
   const selection = useCollaborationSelection(profile ? countDistinctSeriesPeople(profile.cast, profile.crew) : 0, id ?? '');
@@ -67,14 +74,15 @@ export function SeriesProfileView() {
   return (
     <div className="space-y-8">
       {profile.partialData ? <p role="status" className="rounded-control border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-200 backdrop-blur-md">{t('seriesPartialWarning')}</p> : null}
-      <SeriesHeader series={profile} onSelectStatus={(s) => requireSignIn(() => void setWatchStatus(s))} onRemove={() => requireSignIn(() => (profile.lists?.some((l) => !l.isSystem) ? setUntrackOpen(true) : void remove()))} onManageLists={() => requireSignIn(() => setManageOpen(true))} />
+      {shareToast ? <p role="status" className="rounded-control border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-medium text-emerald-200">{shareToast}</p> : null}
+      <SeriesHeader series={profile} onSelectStatus={(s) => requireSignIn(() => void setWatchStatus(s))} onRemove={() => requireSignIn(() => (profile.lists?.some((l) => !l.isSystem) ? setUntrackOpen(true) : void remove()))} onManageLists={() => requireSignIn(() => setManageOpen(true))} onShare={() => requireSignIn(() => { setShareToast(null); setShareOpen(true); })} />
       <SeriesAvailabilitySection seriesId={profile.id} initialEntries={profile.streamingAvailability ?? EMPTY_AVAILABILITY} isAuthenticated={isAuthenticated} />
       <SeriesWatchStreamingsSection seriesId={profile.id} isAuthenticated={isAuthenticated} inWatchlist={profile.tracking.inWatchlist} syncVersion={streamingSyncVersion} />
       {isAuthenticated ? <CollaborationSelectionBar selection={selection} onExplore={handleExplore} /> : null}
       <CastGrid cast={profile.cast} selection={isAuthenticated ? selection : undefined} />
       <CrewGrid crew={profile.crew} selection={isAuthenticated ? selection : undefined} />
       <SeasonEpisodeList seasons={profile.seasons} onToggleEpisode={(epId, w) => requireSignIn(() => void toggleEpisode(epId, w))} onToggleSeason={(sn, w) => requireSignIn(() => void toggleSeason(sn, w))} />
-      <SeriesProfileDialogs profile={profile} lists={lists} manageOpen={manageOpen} untrackOpen={untrackOpen} onCloseManage={() => setManageOpen(false)} onCloseUntrack={() => setUntrackOpen(false)} onSaveLists={handleSaveLists} onConfirmRemove={() => { setUntrackOpen(false); void remove(); }} />
+      <SeriesProfileDialogs profile={profile} lists={lists} manageOpen={manageOpen} untrackOpen={untrackOpen} shareOpen={shareOpen} onCloseManage={() => setManageOpen(false)} onCloseUntrack={() => setUntrackOpen(false)} onCloseShare={() => setShareOpen(false)} onShared={(n) => setShareToast(t('seriesShareSuccess').replace('{count}', String(n)))} onSaveLists={handleSaveLists} onConfirmRemove={() => { setUntrackOpen(false); void remove(); }} />
     </div>
   );
 }

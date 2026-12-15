@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">81.81% </span>
+                <span class="strong">77.77% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>9/11</span>
+                <span class='fraction'>14/18</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">85% </span>
+                <span class="strong">84.61% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>17/20</span>
+                <span class='fraction'>22/26</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">50% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>2/4</span>
+                <span class='fraction'>4/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">77.77% </span>
+                <span class="strong">75% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>7/9</span>
+                <span class='fraction'>12/16</span>
             </div>
         
             
@@ -72,7 +72,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line medium'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -112,7 +112,22 @@
 <a name='L36'></a><a href='#L36'>36</a>
 <a name='L37'></a><a href='#L37'>37</a>
 <a name='L38'></a><a href='#L38'>38</a>
-<a name='L39'></a><a href='#L39'>39</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -124,12 +139,17 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -138,6 +158,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -154,36 +184,51 @@
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
+import { RecommendedSeriesPanel } from '@/components/shared/RecommendedSeriesPanel';
 import { SharedListsPanel } from '@/components/shared/SharedListsPanel';
 import { SharedTabBar, type SharedHubTab } from '@/components/shared/SharedTabBar';
 import { usePageGenreTheme } from '@/hooks/useGenreTheme';
 import { useI18n } from '@/hooks/useI18n';
+import { useSeriesShareInbox } from '@/hooks/useSeriesShareInbox';
 import { useSharedWithMeLists } from '@/hooks/useSharedWithMeLists';
 import type { SharedWithMeListItem } from '@/types/sharedList';
 &nbsp;
 export function SharedWithMeView() {
   const { t } = useI18n();
-  const { lists, loading, leavingId, error, reload, leave } = useSharedWithMeLists();
+  const listsHook = useSharedWithMeLists();
+  const inboxHook = useSeriesShareInbox();
   const [activeTab, setActiveTab] = useState&lt;SharedHubTab&gt;('lists');
   const [leaveTarget, setLeaveTarget] = useState&lt;SharedWithMeListItem | null&gt;(null);
   usePageGenreTheme('default');
+  const isLoading = activeTab === 'lists' ? listsHook.loading : inboxHook.loading;
+  const activeError = activeTab === 'lists' ? listsHook.error : inboxHook.error;
   return (
     &lt;div className="space-y-6"&gt;
       &lt;div className="space-y-1"&gt;
         &lt;h1 className="font-display text-3xl font-bold tracking-tight text-ds-text"&gt;{t('sharedHubTitle')}&lt;/h1&gt;
         &lt;p className="text-sm text-ds-muted"&gt;{t('sharedHubSubtitle')}&lt;/p&gt;
       &lt;/div&gt;
-      &lt;SharedTabBar activeTab={activeTab} listCount={lists.length} onSelect={setActiveTab} /&gt;
-      {loading ? &lt;LoadingState /&gt; : null}
-      {!loading &amp;&amp; error ? <span class="branch-0 cbranch-no" title="branch not covered" >&lt;ErrorState message={error} onRetry={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid reload()} /</span>&gt; : n</span>ull}
-      {!loading &amp;&amp; !error &amp;&amp; activeTab === 'lists' ? &lt;SharedListsPanel lists={lists} leavingId={leavingId} onRequestLeave={setLeaveTarget} /&gt; : null}
-      {!loading &amp;&amp; !error &amp;&amp; activeTab === 'series' ? <span class="branch-0 cbranch-no" title="branch not covered" >&lt;p className="rounded-card border border-ds-border bg-ds-surface p-6 text-center text-sm text-ds-muted"&gt;{t('sharedHubEmptyLists')}&lt;/p&gt; : n</span>ull}
+      &lt;SharedTabBar activeTab={activeTab} listCount={listsHook.lists.length} unreadSeriesCount={inboxHook.unreadCount} onSelect={setActiveTab} /&gt;
+      {isLoading ? &lt;LoadingState /&gt; : null}
+      {!isLoading &amp;&amp; activeError ? <span class="branch-0 cbranch-no" title="branch not covered" >&lt;ErrorState message={activeError} onRetry={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid (activeTab === 'lists' ? listsHook.reload() : inboxHook.reload())} /</span>&gt; : n</span>ull}
+      {!isLoading &amp;&amp; !activeError &amp;&amp; activeTab === 'lists' ? &lt;SharedListsPanel lists={listsHook.lists} leavingId={listsHook.leavingId} onRequestLeave={setLeaveTarget} /&gt; : null}
+      {!isLoading &amp;&amp; !activeError &amp;&amp; activeTab === 'series' ? (
+        &lt;RecommendedSeriesPanel
+          items={inboxHook.items}
+          unreadCount={inboxHook.unreadCount}
+          actingId={inboxHook.actingId}
+          onAddWatchlist={(item) =&gt; void inboxHook.addToWatchlistAndMarkRead(item)}
+          onMarkRead={<span class="fstat-no" title="function not covered" >(i</span>d) =&gt; <span class="cstat-no" title="statement not covered" >void inboxHook.markRead(id)}</span>
+          onMarkAllRead={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid inboxHook.markAllRead()}</span>
+          onDismiss={(id) =&gt; void inboxHook.dismiss(id)}
+        /&gt;
+      ) : null}
       &lt;ConfirmDialog
         isOpen={leaveTarget !== null}
         title={t('sharedHubLeaveConfirmTitle')}
         description={t('sharedHubLeaveConfirmBody').replace('{name}', leaveTarget?.name ?? '')}
         onCancel={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etLeaveTarget(null)}</span>
-        onConfirm={() =&gt; { <span class="missing-if-branch" title="else path not taken" >E</span>if (leaveTarget) { void leave(leaveTarget.listId); setLeaveTarget(null); } }}
+        onConfirm={() =&gt; { <span class="missing-if-branch" title="else path not taken" >E</span>if (leaveTarget) { void listsHook.leave(leaveTarget.listId); setLeaveTarget(null); } }}
       /&gt;
     &lt;/div&gt;
   );
@@ -195,7 +240,7 @@ export function SharedWithMeView() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-15T14:47:19.234Z
+                at 2026-12-15T14:49:16.450Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
