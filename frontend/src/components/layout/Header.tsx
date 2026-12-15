@@ -4,6 +4,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { useFriendshipSummary } from '@/hooks/useFriendshipSummary';
 import { useI18n } from '@/hooks/useI18n';
+import { useSeriesShareSummary } from '@/hooks/useSeriesShareSummary';
 import { AccountMenu } from './AccountMenu';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -31,33 +32,29 @@ function navLinkClass({ isActive }: { isActive: boolean }): string {
   }`;
 }
 
-function FriendsNavLink() {
-  const { t } = useI18n();
-  const { summary } = useFriendshipSummary();
-  const count = summary.pendingIncomingCount;
-  const label = count > 0 ? t('navFriendsPendingBadge').replace('{count}', String(count)) : t('navFriends');
+function BadgeNavLink({ to, label, ariaLabel, count }: { to: string; label: string; ariaLabel: string; count: number }) {
   return (
-    <NavLink to="/friends" className={navLinkClass} aria-label={label}>
-      <span>{t('navFriends')}</span>
-      {count > 0 ? (
-        <span className="ml-1.5 inline-flex min-w-[20px] items-center justify-center rounded-full bg-ds-accent-2 px-1.5 py-0.5 text-[11px] font-bold leading-none text-ds-text">
-          {count}
-        </span>
-      ) : null}
+    <NavLink to={to} className={navLinkClass} aria-label={ariaLabel}>
+      <span>{label}</span>
+      {count > 0 ? <span className="ml-1.5 inline-flex min-w-[20px] items-center justify-center rounded-full bg-ds-accent-2 px-1.5 py-0.5 text-[11px] font-bold leading-none text-ds-text">{count}</span> : null}
     </NavLink>
   );
 }
 
 function PrimaryLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
   const { t } = useI18n();
+  const { summary: friendSummary } = useFriendshipSummary();
+  const { summary: shareSummary } = useSeriesShareSummary();
+  const fCount = friendSummary.pendingIncomingCount;
+  const sCount = shareSummary.unreadCount;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <NavLink to="/" end className={navLinkClass}>{t('navHome')}</NavLink>
       {isAuthenticated ? <NavLink to="/watchlist" className={navLinkClass}>{t('navWatchlist')}</NavLink> : null}
       {isAuthenticated ? <NavLink to="/collaborations" className={navLinkClass}>{t('navCollaborations')}</NavLink> : null}
       {isAuthenticated ? <NavLink to="/subscriptions" className={navLinkClass}>{t('navSubscriptions')}</NavLink> : null}
-      {isAuthenticated ? <FriendsNavLink /> : null}
-      {isAuthenticated ? <NavLink to="/shared" className={navLinkClass}>{t('navSharedWithMe')}</NavLink> : null}
+      {isAuthenticated ? <BadgeNavLink to="/friends" label={t('navFriends')} count={fCount} ariaLabel={fCount > 0 ? t('navFriendsPendingBadge').replace('{count}', String(fCount)) : t('navFriends')} /> : null}
+      {isAuthenticated ? <BadgeNavLink to="/shared" label={t('navSharedWithMe')} count={sCount} ariaLabel={sCount > 0 ? t('navSharedUnreadBadge').replace('{count}', String(sCount)) : t('navSharedWithMe')} /> : null}
     </div>
   );
 }

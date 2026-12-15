@@ -4,8 +4,10 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { AuthContext } from '@/hooks/authContextValue';
 import { FriendshipSummaryProvider } from '@/hooks/FriendshipSummaryContext';
+import { SeriesShareSummaryProvider } from '@/hooks/SeriesShareSummaryContext';
 import { I18nProvider } from '@/i18n/I18nContext';
 import * as friendshipApi from '@/services/friendshipApi';
+import * as seriesShareApi from '@/services/seriesShareApi';
 import { AccountMenu } from './AccountMenu';
 import { ErrorState } from '../common/ErrorState';
 import { ApiStatusBadge } from './ApiStatusBadge';
@@ -121,5 +123,35 @@ describe('Layout and common components (UT-13)', () => {
     expect(friendsLink).toHaveTextContent('2');
     expect(spy).toHaveBeenCalledTimes(1);
     spy.mockRestore();
+  });
+
+  it('UT-04: renders Shared nav link with unread badge and aria-label without polling', async () => {
+    localStorage.clear();
+    const fSpy = vi.spyOn(friendshipApi, 'getFriendshipSummary').mockResolvedValue({ pendingIncomingCount: 0, friendsCount: 1 });
+    const sSpy = vi.spyOn(seriesShareApi, 'getSeriesShareSummary').mockResolvedValue({ unreadCount: 3 });
+    render(
+      <AuthContext.Provider
+        value={{
+          user: { id: 'u1', username: 'lucas', email: 'l@e.com', role: 'USER', isActive: true, createdAt: '2026-01-01T00:00:00.000Z' },
+          isAuthenticated: true, loading: false, login: vi.fn(), loginAsDev: vi.fn(), logout: vi.fn(), refreshSession: vi.fn(),
+        }}
+      >
+        <I18nProvider>
+          <MemoryRouter>
+            <FriendshipSummaryProvider>
+              <SeriesShareSummaryProvider>
+                <Header />
+              </SeriesShareSummaryProvider>
+            </FriendshipSummaryProvider>
+          </MemoryRouter>
+        </I18nProvider>
+      </AuthContext.Provider>,
+    );
+    const sharedLink = await screen.findByRole('link', { name: /Shared \(3 unread\)/i });
+    expect(sharedLink).toHaveAttribute('href', '/shared');
+    expect(sharedLink).toHaveTextContent('3');
+    expect(sSpy).toHaveBeenCalledTimes(1);
+    fSpy.mockRestore();
+    sSpy.mockRestore();
   });
 });

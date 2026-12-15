@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AppLayout } from './components/layout/AppLayout';
 import { AuthProvider } from './hooks/AuthContext';
 import { FriendshipSummaryProvider } from './hooks/FriendshipSummaryContext';
+import { SeriesShareSummaryProvider } from './hooks/SeriesShareSummaryContext';
 import { I18nProvider } from './i18n/I18nContext';
 import { GenreThemeProvider } from './styles/GenreThemeContext';
 import { AdminStreamingServicesView } from './views/AdminStreamingServicesView';
@@ -53,9 +54,11 @@ function App() {
         <GenreThemeProvider>
           <BrowserRouter>
             <FriendshipSummaryProvider>
-              <AppLayout>
-                <AppRoutes />
-              </AppLayout>
+              <SeriesShareSummaryProvider>
+                <AppLayout>
+                  <AppRoutes />
+                </AppLayout>
+              </SeriesShareSummaryProvider>
             </FriendshipSummaryProvider>
           </BrowserRouter>
         </GenreThemeProvider>

@@ -22,10 +22,10 @@ Confirmed reading and compliance with `AGENTS.md` and every rule in `.agents/rul
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/seriesShare.ts` and `frontend/src/services/seriesShareApi.ts` with unit tests in `frontend/src/services/seriesShareApi.test.ts` (`UT-03`).
-- [ ] 4.2 Create `frontend/src/i18n/seriesShareEn.ts` and `frontend/src/i18n/seriesSharePtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
-- [ ] 4.3 Create `seriesShareSummaryContextValue.ts`, `SeriesShareSummaryContext.tsx` (zero polling), `useSeriesShareSummary.ts`, and `useSeriesShareInbox.ts` under `frontend/src/hooks/`.
-- [ ] 4.4 Update `frontend/src/components/layout/Header.tsx` to display the unread count badge with descriptive `aria-label` on **Shared with Me**, and add unit tests in `frontend/src/components/layout/layoutAndCommon.test.tsx` (`UT-04`).
+- [x] 4.1 Create `frontend/src/types/seriesShare.ts` and `frontend/src/services/seriesShareApi.ts` with unit tests in `frontend/src/services/seriesShareApi.test.ts` (`UT-03`).
+- [x] 4.2 Create `frontend/src/i18n/seriesShareEn.ts` and `frontend/src/i18n/seriesSharePtBR.ts`, and spread them into `frontend/src/i18n/en.ts` and `frontend/src/i18n/ptBR.ts`.
+- [x] 4.3 Create `seriesShareSummaryContextValue.ts`, `SeriesShareSummaryContext.tsx` (zero polling), `useSeriesShareSummary.ts`, and `useSeriesShareInbox.ts` under `frontend/src/hooks/`.
+- [x] 4.4 Update `frontend/src/components/layout/Header.tsx` to display the unread count badge with descriptive `aria-label` on **Shared with Me**, and add unit tests in `frontend/src/components/layout/layoutAndCommon.test.tsx` (`UT-04`).
 
 ## Implementation details
 
@@ -41,8 +41,8 @@ Follow `techspec.md` sections **System architecture → Component overview (Fron
 
 ### Unit tests (if applicable)
 
-- [ ] UT-03 - `seriesShareApi` sends authenticated requests with locale and normalizes error envelopes
-- [ ] UT-04 - `SeriesShareSummaryContext` & `Header` display unread badge on login/navigation and refresh immediately without background polling
+- [x] UT-03 - `seriesShareApi` sends authenticated requests with locale and normalizes error envelopes
+- [x] UT-04 - `SeriesShareSummaryContext` & `Header` display unread badge on login/navigation and refresh immediately without background polling
 
 ### Integration tests (if applicable)
 
