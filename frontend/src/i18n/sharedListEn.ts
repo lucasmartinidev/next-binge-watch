@@ -28,6 +28,8 @@ export const SHARED_LIST_EN_DICTIONARY = {
   sharedHubSubtitle: 'Browse lists and recommendations shared by friends.',
   sharedHubTabLists: 'Lists',
   sharedHubTabSeries: 'Series',
+  sharedHubSearchPlaceholder: 'Filter shared lists by name or friend...',
+  sharedHubNoMatches: 'No shared lists match your filter.',
   sharedHubEmptyLists: 'No lists have been shared with you yet.',
   sharedHubSharedBy: 'Shared by @{username}',
   sharedHubLeaveButton: 'Leave share',

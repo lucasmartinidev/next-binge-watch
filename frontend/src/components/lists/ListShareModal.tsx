@@ -44,7 +44,7 @@ function ShareModalFooter({ saving, canCopy, copied, onCopy, onClose, onSave }: 
     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ds-border pt-3">
       <div className="flex items-center gap-2">
         {canCopy ? <button type="button" onClick={onCopy} className="inline-flex items-center gap-1.5 rounded-control border border-ds-border px-3 py-1.5 text-xs font-semibold text-ds-text hover:bg-ds-elevated">{copied ? <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}<span>{copied ? t('listShareCopiedLink') : t('listShareCopyLink')}</span></button> : null}
-        <span aria-live="polite" className="text-xs text-emerald-300">{copied ? t('listShareCopiedLink') : ''}</span>
+        <span aria-live="polite" className="sr-only">{copied ? t('listShareCopiedLink') : ''}</span>
       </div>
       <div className="flex items-center gap-2">
         <button type="button" onClick={onClose} className="rounded-control border border-ds-border px-3 py-1.5 text-xs font-semibold text-ds-muted hover:text-ds-text">{t('listShareCancel')}</button>

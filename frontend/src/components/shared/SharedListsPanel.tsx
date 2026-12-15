@@ -52,7 +52,7 @@ export function SharedListsPanel({ lists, leavingId, onRequestLeave }: { lists: 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('searchPlaceholder')} aria-label={t('searchPlaceholder')} className="min-w-[220px] flex-1 rounded-control border border-ds-border bg-ds-surface px-3 py-2 text-sm text-ds-text focus:border-ds-accent focus:outline-none" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('sharedHubSearchPlaceholder')} aria-label={t('sharedHubSearchPlaceholder')} className="min-w-[220px] flex-1 rounded-control border border-ds-border bg-ds-surface px-3 py-2 text-sm text-ds-text focus:border-ds-accent focus:outline-none" />
         {owners.length > 1 ? (
           <select value={ownerFilter} onChange={(e) => setOwnerFilter(e.target.value)} aria-label={t('navFriends')} className="rounded-control border border-ds-border bg-ds-surface px-3 py-2 text-sm text-ds-text">
             <option value="all">{t('scopeAll')}</option>
@@ -60,9 +60,13 @@ export function SharedListsPanel({ lists, leavingId, onRequestLeave }: { lists: 
           </select>
         ) : null}
       </div>
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((item) => <SharedListCard key={item.listId} item={item} leaving={leavingId === item.listId} onRequestLeave={onRequestLeave} />)}
-      </div>
+      {filtered.length === 0 ? (
+        <p role="status" className="rounded-card border border-ds-border bg-ds-surface p-6 text-center text-sm text-ds-muted">{t('sharedHubNoMatches')}</p>
+      ) : (
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((item) => <SharedListCard key={item.listId} item={item} leaving={leavingId === item.listId} onRequestLeave={onRequestLeave} />)}
+        </div>
+      )}
     </div>
   );
 }

@@ -30,6 +30,9 @@ describe('SharedWithMeView (UT-04)', () => {
     renderHub();
     expect(await screen.findByText('Sci-Fi Picks')).toBeInTheDocument();
     expect(screen.getByText('Directors')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Filter shared lists by name or friend...')).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'nomatch-xyz' } });
+    expect(screen.getByRole('status')).toHaveTextContent('No shared lists match your filter.');
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Sci-Fi' } });
     expect(screen.queryByText('Directors')).not.toBeInTheDocument();
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } });

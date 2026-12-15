@@ -30,6 +30,8 @@ export const SHARED_LIST_PT_BR_DICTIONARY: typeof SHARED_LIST_EN_DICTIONARY = {
   sharedHubSubtitle: 'Explore listas e recomendações compartilhadas por amigos.',
   sharedHubTabLists: 'Listas',
   sharedHubTabSeries: 'Séries',
+  sharedHubSearchPlaceholder: 'Filtrar listas compartilhadas por nome ou amigo...',
+  sharedHubNoMatches: 'Nenhuma lista compartilhada corresponde ao filtro.',
   sharedHubEmptyLists: 'Nenhuma lista foi compartilhada com você ainda.',
   sharedHubSharedBy: 'Compartilhada por @{username}',
   sharedHubLeaveButton: 'Sair do compartilhamento',
