@@ -1,4 +1,4 @@
-import type { ListColorId, ListEntityType, ListIconId } from '../types/list';
+import type { ListColorId, ListEntityType, ListIconId, ListVisibility } from '../types/list';
 import type { WatchStatus } from '../types/watchlist';
 import { toIsoTimestamp } from './watchlistRowMapper';
 
@@ -13,6 +13,8 @@ export type StoredUserList = {
   color: ListColorId;
   tags: string[];
   itemCount: number;
+  visibility: ListVisibility;
+  sharedWithCount: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -40,6 +42,8 @@ export function mapUserListRow(row: Record<string, unknown>): StoredUserList {
     color: String(row.color) as ListColorId,
     tags: parseTags(row.tags),
     itemCount: Number(row.item_count ?? 0),
+    visibility: (row.visibility as ListVisibility | null) ?? 'private',
+    sharedWithCount: Number(row.shared_with_count ?? 0),
     createdAt: toIsoTimestamp(row.created_at),
     updatedAt: toIsoTimestamp(row.updated_at),
   };

@@ -34,9 +34,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">73.8% </span>
+                <span class="strong">69.56% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>31/42</span>
+                <span class='fraction'>32/46</span>
             </div>
         
             
@@ -48,16 +48,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">43.75% </span>
+                <span class="strong">36.84% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>7/16</span>
+                <span class='fraction'>7/19</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">90% </span>
+                <span class="strong">87.5% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>27/30</span>
+                <span class='fraction'>28/32</span>
             </div>
         
             
@@ -161,7 +161,11 @@
 <a name='L85'></a><a href='#L85'>85</a>
 <a name='L86'></a><a href='#L86'>86</a>
 <a name='L87'></a><a href='#L87'>87</a>
-<a name='L88'></a><a href='#L88'>88</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -233,6 +237,7 @@
 <span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-yes">15x</span>
@@ -243,6 +248,7 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -257,6 +263,7 @@ import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
 import { ListDetailHeader } from '@/components/lists/ListDetailHeader';
 import { ListFormModal } from '@/components/lists/ListFormModal';
+import { ListShareModal } from '@/components/lists/ListShareModal';
 import { PersonListCard } from '@/components/lists/PersonListCard';
 import { WatchStreamingFilterSelect } from '@/components/streaming/WatchStreamingFilterSelect';
 import { filterWatchlistByStreaming } from '@/components/streaming/watchStreamingUtils';
@@ -314,6 +321,7 @@ export function ListDetailView() {
   const { locale, t } = useI18n();
   const detail = useListDetail(listId);
   const [editOpen, setEditOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [streamingFilter, setStreamingFilter] = useState&lt;WatchStreamingFilter&gt;('all');
   const isPersonList = detail.list?.entityType === 'person';
@@ -327,10 +335,11 @@ export function ListDetailView() {
   const handleExplore = () =&gt; { const target = buildCollaborationsHandoffTarget(selection.selectedPeople); navigate(target.url, { state: target.state }); };
   return (
     &lt;div className="space-y-6"&gt;
-      &lt;ListDetailHeader list={activeList} onEdit={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etEditOpen(true)} o</span>nDelete={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etDeleteOpen(true)} /</span>&gt;
+      &lt;ListDetailHeader list={activeList} onEdit={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etEditOpen(true)} o</span>nDelete={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etDeleteOpen(true)} o</span>nShare={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etShareOpen(true)} /</span>&gt;
       {isPersonList ? &lt;CollaborationSelectionBar selection={selection} onExplore={handleExplore} /&gt; : &lt;div className="flex justify-end"&gt;&lt;WatchStreamingFilterSelect value={streamingFilter} items={detail.seriesItems} onChange={setStreamingFilter} /&gt;&lt;/div&gt;}
       &lt;DetailItemsList list={activeList} seriesItems={filteredSeries} personItems={detail.personItems} isFilteredEmpty={!isPersonList &amp;&amp; streamingFilter !== 'all' &amp;&amp; detail.seriesItems.length &gt; 0 &amp;&amp; filteredSeries.length === 0} selection={isPersonList ? selection : undefined} onChangeStatus={<span class="fstat-no" title="function not covered" >(i</span>d, s) =&gt; <span class="cstat-no" title="statement not covered" >void handleStatus(id, s)} o</span>nRemove={(id) =&gt; void detail.removeItem(id)} /&gt;
       &lt;ListFormModal isOpen={editOpen} mode={activeList.isSystem ? <span class="branch-0 cbranch-no" title="branch not covered" >'customize-primary' : '</span>edit'} initialList={activeList} onClose={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etEditOpen(false)} o</span>nSubmit={<span class="fstat-no" title="function not covered" >async (p</span>ayload) =&gt; { <span class="cstat-no" title="statement not covered" >await detail.updateMeta(payload); }</span>} /&gt;
+      &lt;ListShareModal isOpen={shareOpen} list={activeList} onClose={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etShareOpen(false)} o</span>nSaved={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >d</span>etail.retry()} /</span>&gt;
       &lt;ConfirmDialog isOpen={deleteOpen} title={t('listDeleteConfirmTitle').replace('{name}', activeList.name)} description={t('listDeleteConfirmBody')} onCancel={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etDeleteOpen(false)} o</span>nConfirm={<span class="fstat-no" title="function not covered" >() =&gt; {</span> <span class="cstat-no" title="statement not covered" >void deleteList(activeList.id, locale).then(<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >n</span>avigate('/watchlist'))</span>; }</span>} /&gt;
     &lt;/div&gt;
   );
@@ -342,7 +351,7 @@ export function ListDetailView() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-08T20:30:34.002Z
+                at 2026-12-15T15:56:11.010Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

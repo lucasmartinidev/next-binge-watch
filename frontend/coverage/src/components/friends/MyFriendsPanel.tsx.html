@@ -1,0 +1,345 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/components/friends/MyFriendsPanel.tsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../prettify.css" />
+    <link rel="stylesheet" href="../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/components/friends</a> MyFriendsPanel.tsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">80.55% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>29/36</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">73.46% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>36/49</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">66.66% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>10/15</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">88.46% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>23/26</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ConfirmDialog } from '@/components/common/ConfirmDialog';
+import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
+import { useI18n } from '@/hooks/useI18n';
+import { LIST_COLOR_STYLES } from '@/styles/listPalette';
+import type { FriendCircleSummary } from '@/types/friendCircle';
+import type { FriendItem } from '@/types/friendship';
+import { CircleFilterBar, type CircleFilterValue } from './CircleFilterBar';
+import { FriendCirclesAssignModal } from './FriendCirclesAssignModal';
+&nbsp;
+type Props = {
+  friends: FriendItem[];
+  circles: FriendCircleSummary[];
+  actingId: string | null;
+  savingCircles?: boolean;
+  onUnfriend: (userId: string) =&gt; Promise&lt;void&gt;;
+  onBlock: (userId: string) =&gt; Promise&lt;void&gt;;
+  onSaveFriendCircles: (friendUserId: string, circleIds: string[]) =&gt; Promise&lt;unknown&gt;;
+};
+&nbsp;
+export function MyFriendsPanel({ friends, circles, actingId, savingCircles = false, onUnfriend, onBlock, onSaveFriendCircles }: Props) {
+  const { t, locale } = useI18n();
+  const [filter, setFilter] = useState('');
+  const [circleFilter, setCircleFilter] = useState&lt;CircleFilterValue&gt;('all');
+  const [assignTarget, setAssignTarget] = useState&lt;FriendItem | null&gt;(null);
+  const [confirm, setConfirm] = useState&lt;{ mode: 'unfriend' | 'block'; friend: FriendItem } | null&gt;(null);
+  const circlesByUser = useMemo(() =&gt; {
+    const map = new Map&lt;string, FriendCircleSummary[]&gt;();
+    for (const c of circles) for (const uid of c.memberUserIds) map.set(uid, [...(map.get(uid) ?? []), c]);
+    return map;
+  }, [circles]);
+  const needle = filter.trim().toLowerCase();
+  const visible = friends.filter((f) =&gt; {
+    const memberOf = circlesByUser.get(f.userId) ?? [];
+    if (circleFilter === 'uncategorized' &amp;&amp; memberOf.length &gt; 0) return false;
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (circleFilter !== 'all' &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >circleFilter !== 'uncategorized' &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >!</span>memberOf.some(<span class="fstat-no" title="function not covered" >(c</span>) =&gt; <span class="cstat-no" title="statement not covered" >c.id === circleFilter)</span>) <span class="cstat-no" title="statement not covered" >r</span>eturn false;</span>
+    return !needle || <span class="branch-1 cbranch-no" title="branch not covered" >f.username.toLowerCase().includes(needle<span class="branch-2 cbranch-no" title="branch not covered" >) || (f</span>.displayName ?? '').toLowerCase().includes(needle);</span>
+  });
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (friends.length === 0) {
+<span class="cstat-no" title="statement not covered" >    return (</span>
+      &lt;div className="rounded-card border border-ds-border bg-ds-surface/80 p-6 text-center"&gt;
+        &lt;h2 className="font-display text-lg font-bold text-ds-text"&gt;{t('friendsEmptyTitle')}&lt;/h2&gt;
+        &lt;p className="mt-1 text-sm text-ds-muted"&gt;{t('friendsEmptyBody')}&lt;/p&gt;
+      &lt;/div&gt;
+    );
+  }
+  return (
+    &lt;div className="space-y-4"&gt;
+      &lt;div className="flex flex-wrap items-center justify-between gap-3"&gt;
+        &lt;input type="search" value={filter} onChange={<span class="fstat-no" title="function not covered" >(e</span>) =&gt; <span class="cstat-no" title="statement not covered" >setFilter(e.target.value)} p</span>laceholder={t('friendsLookupPlaceholder')} aria-label={t('friendsTabList')} className="w-full max-w-sm rounded-control border border-ds-border bg-ds-elevated px-3 py-2 text-sm text-ds-text focus:border-ds-accent focus:outline-none" /&gt;
+        &lt;CircleFilterBar circles={circles} selected={circleFilter} onSelect={setCircleFilter} /&gt;
+      &lt;/div&gt;
+      &lt;ul className="grid gap-3 md:grid-cols-2"&gt;
+        {visible.map((friend) =&gt; (
+          &lt;li key={friend.userId} className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-ds-border bg-ds-surface p-4"&gt;
+            &lt;div className="flex min-w-0 items-center gap-3"&gt;
+              &lt;ProfileAvatar displayName={friend.displayName} username={friend.username} avatarColor={friend.avatarColor} size="sm" /&gt;
+              &lt;div className="min-w-0"&gt;
+                &lt;p className="truncate font-semibold text-ds-text"&gt;{friend.displayName ?? <span class="branch-1 cbranch-no" title="branch not covered" >`@${friend.username}`}&lt;</span>/p&gt;
+                &lt;p className="truncate text-xs text-ds-accent"&gt;@{friend.username}&lt;/p&gt;
+                &lt;p className="text-xs text-ds-muted"&gt;{t('friendsSinceLabel').replace('{date}', new Date(friend.friendsSince).toLocaleDateString(locale))}&lt;/p&gt;
+                {(circlesByUser.get(friend.userId) ?? []).length &gt; 0 ? (
+                  &lt;div className="mt-1.5 flex flex-wrap gap-1"&gt;
+                    {(circlesByUser.get(friend.userId) ?? <span class="branch-1 cbranch-no" title="branch not covered" >[]).m</span>ap((c) =&gt; &lt;span key={c.id} className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${LIST_COLOR_STYLES[c.color].pill}`}&gt;{c.name}&lt;/span&gt;)}
+                  &lt;/div&gt;
+                ) : null}
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div className="flex flex-wrap items-center gap-2"&gt;
+              &lt;button type="button" onClick={() =&gt; setAssignTarget(friend)} className="min-h-[40px] rounded-control border border-ds-border px-3 py-1.5 text-xs font-semibold text-ds-text hover:bg-ds-elevated"&gt;{t('circlesAssignButton')}&lt;/button&gt;
+              &lt;Link to={`/u/${encodeURIComponent(friend.username)}`} className="min-h-[40px] inline-flex items-center rounded-control border border-ds-accent/40 px-3 py-1.5 text-xs font-semibold text-ds-accent hover:bg-ds-accent/10"&gt;{t('friendsViewProfile')}&lt;/Link&gt;
+              &lt;button type="button" disabled={actingId === friend.userId} onClick={() =&gt; setConfirm({ mode: 'unfriend', friend })} className="min-h-[40px] rounded-control border border-ds-border px-3 py-1.5 text-xs font-semibold text-ds-text hover:bg-ds-elevated disabled:opacity-50"&gt;{t('friendsUnfriend')}&lt;/button&gt;
+              &lt;button type="button" disabled={actingId === friend.userId} onClick={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etConfirm({ mode: 'block', friend })} c</span>lassName="min-h-[40px] rounded-control border border-rose-400/50 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 disabled:opacity-50"&gt;{t('friendsBlock')}&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      {assignTarget ? &lt;FriendCirclesAssignModal key={assignTarget.userId} isOpen friend={assignTarget} circles={circles} busy={savingCircles} onClose={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etAssignTarget(null)} o</span>nSave={async (id, ids) =&gt; { await onSaveFriendCircles(id, ids); setAssignTarget(null); }} /&gt; : null}
+      &lt;ConfirmDialog isOpen={confirm !== null} title={confirm?.mode === 'unfriend' ? t('friendsConfirmUnfriendTitle') : t('friendsConfirmBlockTitle').replace('{username}', confirm?.friend.username ?? '')} description={confirm?.mode === 'unfriend' ? t('friendsConfirmUnfriendBody').replace('{username}', confirm?.friend.username ?? <span class="branch-1 cbranch-no" title="branch not covered" >'')</span> : t('friendsConfirmBlockBody').replace(/\{username\}/g, confirm?.friend.username ?? '')} confirmLabel={confirm?.mode === 'unfriend' ? t('friendsUnfriend') : t('friendsBlock')} busy={confirm ? actingId === confirm.friend.userId : false} tone="danger" onCancel={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etConfirm(null)} o</span>nConfirm={() =&gt; { <span class="missing-if-branch" title="else path not taken" >E</span>if (confirm) void (confirm.mode === 'unfriend' ? onUnfriend(confirm.friend.userId) : <span class="branch-1 cbranch-no" title="branch not covered" >onBlock(confirm.friend.userId)).t</span>hen(() =&gt; setConfirm(null)); }} /&gt;
+    &lt;/div&gt;
+  );
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-15T15:56:11.010Z
+            </div>
+        <script src="../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../sorter.js"></script>
+        <script src="../../../block-navigation.js"></script>
+    </body>
+</html>
+    

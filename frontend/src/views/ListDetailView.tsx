@@ -7,6 +7,7 @@ import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
 import { ListDetailHeader } from '@/components/lists/ListDetailHeader';
 import { ListFormModal } from '@/components/lists/ListFormModal';
+import { ListShareModal } from '@/components/lists/ListShareModal';
 import { PersonListCard } from '@/components/lists/PersonListCard';
 import { WatchStreamingFilterSelect } from '@/components/streaming/WatchStreamingFilterSelect';
 import { filterWatchlistByStreaming } from '@/components/streaming/watchStreamingUtils';
@@ -64,6 +65,7 @@ export function ListDetailView() {
   const { locale, t } = useI18n();
   const detail = useListDetail(listId);
   const [editOpen, setEditOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [streamingFilter, setStreamingFilter] = useState<WatchStreamingFilter>('all');
   const isPersonList = detail.list?.entityType === 'person';
@@ -77,10 +79,11 @@ export function ListDetailView() {
   const handleExplore = () => { const target = buildCollaborationsHandoffTarget(selection.selectedPeople); navigate(target.url, { state: target.state }); };
   return (
     <div className="space-y-6">
-      <ListDetailHeader list={activeList} onEdit={() => setEditOpen(true)} onDelete={() => setDeleteOpen(true)} />
+      <ListDetailHeader list={activeList} onEdit={() => setEditOpen(true)} onDelete={() => setDeleteOpen(true)} onShare={() => setShareOpen(true)} />
       {isPersonList ? <CollaborationSelectionBar selection={selection} onExplore={handleExplore} /> : <div className="flex justify-end"><WatchStreamingFilterSelect value={streamingFilter} items={detail.seriesItems} onChange={setStreamingFilter} /></div>}
       <DetailItemsList list={activeList} seriesItems={filteredSeries} personItems={detail.personItems} isFilteredEmpty={!isPersonList && streamingFilter !== 'all' && detail.seriesItems.length > 0 && filteredSeries.length === 0} selection={isPersonList ? selection : undefined} onChangeStatus={(id, s) => void handleStatus(id, s)} onRemove={(id) => void detail.removeItem(id)} />
       <ListFormModal isOpen={editOpen} mode={activeList.isSystem ? 'customize-primary' : 'edit'} initialList={activeList} onClose={() => setEditOpen(false)} onSubmit={async (payload) => { await detail.updateMeta(payload); }} />
+      <ListShareModal isOpen={shareOpen} list={activeList} onClose={() => setShareOpen(false)} onSaved={() => detail.retry()} />
       <ConfirmDialog isOpen={deleteOpen} title={t('listDeleteConfirmTitle').replace('{name}', activeList.name)} description={t('listDeleteConfirmBody')} onCancel={() => setDeleteOpen(false)} onConfirm={() => { void deleteList(activeList.id, locale).then(() => navigate('/watchlist')); }} />
     </div>
   );

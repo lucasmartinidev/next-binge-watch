@@ -130,7 +130,27 @@
 <a name='L54'></a><a href='#L54'>54</a>
 <a name='L55'></a><a href='#L55'>55</a>
 <a name='L56'></a><a href='#L56'>56</a>
-<a name='L57'></a><a href='#L57'>57</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -170,7 +190,15 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -191,19 +219,25 @@ import { AdminRoute } from './components/auth/AdminRoute';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AppLayout } from './components/layout/AppLayout';
 import { AuthProvider } from './hooks/AuthContext';
+import { FriendshipSummaryProvider } from './hooks/FriendshipSummaryContext';
+import { SeriesShareSummaryProvider } from './hooks/SeriesShareSummaryContext';
 import { I18nProvider } from './i18n/I18nContext';
 import { GenreThemeProvider } from './styles/GenreThemeContext';
 import { AdminStreamingServicesView } from './views/AdminStreamingServicesView';
 import { AdminUsersView } from './views/AdminUsersView';
 import { ChangePasswordView } from './views/ChangePasswordView';
 import { CollaborationsView } from './views/CollaborationsView';
+import { FriendsView } from './views/FriendsView';
 import { HomeView } from './views/HomeView';
 import { ListDetailView } from './views/ListDetailView';
 import { LoginView } from './views/LoginView';
 import { NotFoundView } from './views/NotFoundView';
 import { PersonProfileView } from './views/PersonProfileView';
 import { SeriesProfileView } from './views/SeriesProfileView';
+import { SharedListDetailView } from './views/SharedListDetailView';
+import { SharedWithMeView } from './views/SharedWithMeView';
 import { SubscriptionsView } from './views/SubscriptionsView';
+import { UserProfileView } from './views/UserProfileView';
 import { WatchlistView } from './views/WatchlistView';
 &nbsp;
 export function AppRoutes() {
@@ -220,6 +254,10 @@ export function AppRoutes() {
       &lt;Route path="/watchlist/:listId" element={&lt;ProtectedRoute&gt;&lt;ListDetailView /&gt;&lt;/ProtectedRoute&gt;} /&gt;
       &lt;Route path="/collaborations" element={&lt;ProtectedRoute&gt;&lt;CollaborationsView /&gt;&lt;/ProtectedRoute&gt;} /&gt;
       &lt;Route path="/subscriptions" element={&lt;ProtectedRoute&gt;&lt;SubscriptionsView /&gt;&lt;/ProtectedRoute&gt;} /&gt;
+      &lt;Route path="/friends" element={&lt;ProtectedRoute&gt;&lt;FriendsView /&gt;&lt;/ProtectedRoute&gt;} /&gt;
+      &lt;Route path="/shared" element={&lt;ProtectedRoute&gt;&lt;SharedWithMeView /&gt;&lt;/ProtectedRoute&gt;} /&gt;
+      &lt;Route path="/u/:username" element={&lt;ProtectedRoute&gt;&lt;UserProfileView /&gt;&lt;/ProtectedRoute&gt;} /&gt;
+      &lt;Route path="/u/:username/lists/:listId" element={&lt;ProtectedRoute&gt;&lt;SharedListDetailView /&gt;&lt;/ProtectedRoute&gt;} /&gt;
       &lt;Route path="*" element={&lt;NotFoundView /&gt;} /&gt;
     &lt;/Routes&gt;
   );
@@ -231,9 +269,13 @@ function <span class="fstat-no" title="function not covered" >App() {</span>
       &lt;I18nProvider&gt;
         &lt;GenreThemeProvider&gt;
           &lt;BrowserRouter&gt;
-            &lt;AppLayout&gt;
-              &lt;AppRoutes /&gt;
-            &lt;/AppLayout&gt;
+            &lt;FriendshipSummaryProvider&gt;
+              &lt;SeriesShareSummaryProvider&gt;
+                &lt;AppLayout&gt;
+                  &lt;AppRoutes /&gt;
+                &lt;/AppLayout&gt;
+              &lt;/SeriesShareSummaryProvider&gt;
+            &lt;/FriendshipSummaryProvider&gt;
           &lt;/BrowserRouter&gt;
         &lt;/GenreThemeProvider&gt;
       &lt;/I18nProvider&gt;
@@ -249,7 +291,7 @@ export default App;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-08T20:30:34.002Z
+                at 2026-12-15T15:56:11.010Z
             </div>
         <script src="../prettify.js"></script>
         <script>

@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">78.57% </span>
+                <span class="strong">75% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>11/14</span>
-            </div>
-        
-            
-            <div class='fl pad1y space-right2'>
-                <span class="strong">90% </span>
-                <span class="quiet">Branches</span>
-                <span class='fraction'>9/10</span>
-            </div>
-        
-            
-            <div class='fl pad1y space-right2'>
-                <span class="strong">57.14% </span>
-                <span class="quiet">Functions</span>
-                <span class='fraction'>4/7</span>
+                <span class='fraction'>12/16</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">78.57% </span>
-                <span class="quiet">Lines</span>
+                <span class="quiet">Branches</span>
                 <span class='fraction'>11/14</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">50% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>4/8</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">75% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>12/16</span>
             </div>
         
             
@@ -152,7 +152,24 @@
 <a name='L76'></a><a href='#L76'>76</a>
 <a name='L77'></a><a href='#L77'>77</a>
 <a name='L78'></a><a href='#L78'>78</a>
-<a name='L79'></a><a href='#L79'>79</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -169,15 +186,25 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">15x</span>
 <span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -230,33 +257,48 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Pencil, Trash2 } from 'lucide-react';
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Pencil, Share2, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { HudPanel } from '@/components/ds/HudPanel';
 import { useI18n } from '@/hooks/useI18n';
 import { LIST_COLOR_STYLES } from '@/styles/listPalette';
 import type { UserListSummary } from '@/types/list';
 import { ListIcon } from './ListIcon';
+import { ListVisibilityBadge } from './ListVisibilityBadge';
 &nbsp;
 export type ListSummaryCardProps = {
   list: UserListSummary;
   onCustomize?: (list: UserListSummary) =&gt; void;
   onEdit?: (list: UserListSummary) =&gt; void;
   onDelete?: (list: UserListSummary) =&gt; void;
+  onShare?: (list: UserListSummary) =&gt; void;
 };
 &nbsp;
-function CardActions({ list, onCustomize, onEdit, onDelete }: ListSummaryCardProps) {
+function CardActions({ list, onCustomize, onEdit, onDelete, onShare }: ListSummaryCardProps) {
   const { t } = useI18n();
+  const shareBtn = onShare ? (
+    &lt;button type="button" onClick={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >o</span>nShare(list)} a</span>ria-label={`${t('listShareButton')} ${list.name}`} className="inline-flex items-center gap-1 rounded-lg border border-ds-accent/40 px-2.5 py-1 text-xs font-medium text-ds-accent hover:bg-ds-accent/10"&gt;
+      &lt;Share2 className="h-3 w-3" aria-hidden="true" /&gt;
+      &lt;span&gt;{t('listShareButton')}&lt;/span&gt;
+    &lt;/button&gt;
+  ) : <span class="branch-1 cbranch-no" title="branch not covered" >null;</span>
   if (list.isSystem) {
     return (
-      &lt;button type="button" onClick={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >o</span>nCustomize?.(list)} a</span>ria-label={`${t('listCustomizeAction')} ${list.name}`} className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1 text-xs font-medium text-white hover:bg-white/10"&gt;
-        &lt;Pencil className="h-3 w-3" aria-hidden="true" /&gt;
-        &lt;span&gt;{t('listCustomizeAction')}&lt;/span&gt;
-      &lt;/button&gt;
+      &lt;div className="flex items-center gap-1.5"&gt;
+        {shareBtn}
+        &lt;button type="button" onClick={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >o</span>nCustomize?.(list)} a</span>ria-label={`${t('listCustomizeAction')} ${list.name}`} className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1 text-xs font-medium text-white hover:bg-white/10"&gt;
+          &lt;Pencil className="h-3 w-3" aria-hidden="true" /&gt;
+          &lt;span&gt;{t('listCustomizeAction')}&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
     );
   }
   return (
     &lt;div className="flex items-center gap-1.5"&gt;
+      {shareBtn}
       &lt;button type="button" onClick={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >o</span>nEdit?.(list)} a</span>ria-label={`${t('listEditAction')} ${list.name}`} className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1 text-xs font-medium text-white hover:bg-white/10"&gt;
         &lt;Pencil className="h-3 w-3" aria-hidden="true" /&gt;
         &lt;span&gt;{t('listEditAction')}&lt;/span&gt;
@@ -282,7 +324,7 @@ function CardTags({ tags }: { tags: string[] }) {
   );
 }
 &nbsp;
-export function ListSummaryCard({ list, onCustomize, onEdit, onDelete }: ListSummaryCardProps) {
+export function ListSummaryCard({ list, onCustomize, onEdit, onDelete, onShare }: ListSummaryCardProps) {
   const { t } = useI18n();
   const style = LIST_COLOR_STYLES[list.color];
   const typeLabel = list.isSystem ? t('listPrimaryLockBadge') : list.entityType === 'series' ? t('listBadgeSeriesType') : <span class="branch-1 cbranch-no" title="branch not covered" >t('listBadgePersonType');</span>
@@ -296,14 +338,17 @@ export function ListSummaryCard({ list, onCustomize, onEdit, onDelete }: ListSum
             &lt;/span&gt;
             &lt;span className="truncate"&gt;{list.name}&lt;/span&gt;
           &lt;/Link&gt;
-          &lt;span className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${style.pill}`}&gt;{typeLabel}&lt;/span&gt;
+          &lt;div className="flex shrink-0 items-center gap-1.5"&gt;
+            {list.visibility ? <span class="branch-0 cbranch-no" title="branch not covered" >&lt;ListVisibilityBadge visibility={list.visibility} sharedWithCount={list.sharedWithCount} /&gt; : n</span>ull}
+            &lt;span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${style.pill}`}&gt;{typeLabel}&lt;/span&gt;
+          &lt;/div&gt;
         &lt;/div&gt;
         {list.description ? &lt;p className="line-clamp-2 break-words [overflow-wrap:anywhere] text-xs text-[var(--ds-muted)]"&gt;{list.description}&lt;/p&gt; : null}
         &lt;CardTags tags={list.tags} /&gt;
       &lt;/div&gt;
       &lt;div className="flex items-center justify-between gap-2 pt-1"&gt;
         &lt;span className="font-mono text-xs text-[var(--ds-muted)]"&gt;{t('listsItemsCount').replace('{count}', String(list.itemCount))}&lt;/span&gt;
-        &lt;CardActions list={list} onCustomize={onCustomize} onEdit={onEdit} onDelete={onDelete} /&gt;
+        &lt;CardActions list={list} onCustomize={onCustomize} onEdit={onEdit} onDelete={onDelete} onShare={onShare} /&gt;
       &lt;/div&gt;
     &lt;/HudPanel&gt;
   );
@@ -315,7 +360,7 @@ export function ListSummaryCard({ list, onCustomize, onEdit, onDelete }: ListSum
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-08T20:30:34.002Z
+                at 2026-12-15T15:56:11.010Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

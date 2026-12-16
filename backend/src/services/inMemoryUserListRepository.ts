@@ -21,7 +21,7 @@ export class InMemoryUserListRepository {
       this.lists.set(id, {
         id, userId, isSystem: true, systemKey: preset.id, entityType: 'series',
         name: preset.id, description: null, icon: preset.icon, color: preset.color,
-        tags: [], itemCount: 0, createdAt: now, updatedAt: now,
+        tags: [], itemCount: 0, visibility: 'private', sharedWithCount: 0, createdAt: now, updatedAt: now,
       });
     }
   }
@@ -55,7 +55,7 @@ export class InMemoryUserListRepository {
   async create(input: CreateStoredListInput): Promise<StoredUserList> {
     this.ensureSeeded(input.userId);
     const now = new Date().toISOString();
-    const row = { ...input, isSystem: false, systemKey: null, itemCount: 0, createdAt: now, updatedAt: now };
+    const row = { ...input, isSystem: false, systemKey: null, itemCount: 0, visibility: 'private' as const, sharedWithCount: 0, createdAt: now, updatedAt: now };
     this.lists.set(row.id, row);
     return row;
   }

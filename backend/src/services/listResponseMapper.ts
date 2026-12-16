@@ -40,6 +40,8 @@ export function toUserListSummary(list: StoredUserList, locale: Locale): UserLis
     color: list.color,
     tags: list.tags,
     itemCount: list.itemCount,
+    visibility: list.visibility,
+    sharedWithCount: list.sharedWithCount,
     updatedAt: list.updatedAt,
   };
 }

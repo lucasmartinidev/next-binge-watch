@@ -26,7 +26,8 @@ const LIST_WITH_COUNTS_SELECT = `SELECT ul.*,
     WHEN ul.is_system THEN (SELECT COUNT(*) FROM watchlist_items wi WHERE wi.user_id = ul.user_id AND wi.status = ul.system_key)
     WHEN ul.entity_type = 'series' THEN (SELECT COUNT(*) FROM custom_list_series cls WHERE cls.user_id = ul.user_id AND cls.list_id = ul.id)
     ELSE (SELECT COUNT(*) FROM custom_list_people clp WHERE clp.user_id = ul.user_id AND clp.list_id = ul.id)
-  END AS item_count
+  END AS item_count,
+  (SELECT COUNT(*) FROM list_shares ls JOIN users u ON u.id = ls.shared_with_user_id WHERE ls.list_id = ul.id AND u.is_active = TRUE) AS shared_with_count
 FROM user_lists ul`;
 
 export class UserListRepository {
@@ -91,10 +92,7 @@ export class UserListRepository {
   }
 
   async deleteCustomById(userId: string, listId: string): Promise<boolean> {
-    const result = await this.db.query('DELETE FROM user_lists WHERE id = $1 AND user_id = $2 AND is_system = FALSE', [
-      listId,
-      userId,
-    ]);
+    const result = await this.db.query('DELETE FROM user_lists WHERE id = $1 AND user_id = $2 AND is_system = FALSE', [listId, userId]);
     return (result.rowCount ?? 0) > 0;
   }
 }

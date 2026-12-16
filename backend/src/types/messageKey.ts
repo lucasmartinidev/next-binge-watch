@@ -1,8 +1,18 @@
+import type { FriendCircleMessageKey } from '../i18n/friendCircleMessages';
+import type { FriendshipMessageKey } from '../i18n/friendshipMessages';
+import type { SharedListMessageKey } from '../i18n/sharedListMessages';
 import type { SeriesAvailabilityMessageKey } from '../i18n/seriesAvailabilityMessages';
+import type { SeriesShareMessageKey } from '../i18n/seriesShareMessages';
+import type { UserProfileMessageKey } from '../i18n/userProfileMessages';
 import type { WatchStreamingMessageKey } from '../i18n/watchStreamingMessages';
 
 export type MessageKey =
+  | FriendCircleMessageKey
+  | FriendshipMessageKey
+  | SharedListMessageKey
   | SeriesAvailabilityMessageKey
+  | SeriesShareMessageKey
+  | UserProfileMessageKey
   | WatchStreamingMessageKey
   | 'search.queryRequired'
   | 'search.queryTooLong'

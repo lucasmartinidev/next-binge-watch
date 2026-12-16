@@ -1,4 +1,4 @@
-import { ExternalLink, ListChecks } from 'lucide-react';
+import { ExternalLink, ListChecks, Send } from 'lucide-react';
 import { MediaImage } from '@/components/common/MediaImage';
 import { HudPanel } from '@/components/ds/HudPanel';
 import { NeonButton } from '@/components/ds/NeonButton';
@@ -15,9 +15,10 @@ type SeriesHeaderProps = {
   onSelectStatus: (status: WatchStatus) => void;
   onRemove: () => void;
   onManageLists?: () => void;
+  onShare?: () => void;
 };
 
-function SeriesHeaderActions({ series, onSelectStatus, onRemove, onManageLists }: SeriesHeaderProps) {
+function SeriesHeaderActions({ series, onSelectStatus, onRemove, onManageLists, onShare }: SeriesHeaderProps) {
   const { t } = useI18n();
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -28,11 +29,17 @@ function SeriesHeaderActions({ series, onSelectStatus, onRemove, onManageLists }
           <span>{t('listManageAction')}</span>
         </NeonButton>
       ) : null}
+      {onShare ? (
+        <NeonButton variant="secondary" onClick={onShare}>
+          <Send className="h-4 w-4" aria-hidden="true" />
+          <span>{t('seriesShareButton')}</span>
+        </NeonButton>
+      ) : null}
     </div>
   );
 }
 
-export function SeriesHeader({ series, onSelectStatus, onRemove, onManageLists }: SeriesHeaderProps) {
+export function SeriesHeader({ series, onSelectStatus, onRemove, onManageLists, onShare }: SeriesHeaderProps) {
   const { t } = useI18n();
   const displayName = series.localizedName ?? series.name;
   return (
@@ -46,7 +53,7 @@ export function SeriesHeader({ series, onSelectStatus, onRemove, onManageLists }
         <SeriesMetaList series={series} />
         <ListMembershipBadges lists={series.lists} />
         <p className="text-sm leading-relaxed text-ds-text/90">{series.summary ?? t('seriesNoSummary')}</p>
-        <SeriesHeaderActions series={series} onSelectStatus={onSelectStatus} onRemove={onRemove} onManageLists={onManageLists} />
+        <SeriesHeaderActions series={series} onSelectStatus={onSelectStatus} onRemove={onRemove} onManageLists={onManageLists} onShare={onShare} />
         {series.tracking.totalEpisodes > 0 && <ProgressBar watched={series.tracking.watchedEpisodes} total={series.tracking.totalEpisodes} percent={series.tracking.progressPercent} />}
         <a href={series.tvmazeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded text-sm font-semibold text-ds-accent underline underline-offset-4 hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent">
           <span>{t('seriesViewOnTvmaze')}</span>

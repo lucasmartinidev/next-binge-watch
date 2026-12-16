@@ -41,9 +41,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">72.72% </span>
+                <span class="strong">69.23% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>8/11</span>
+                <span class='fraction'>9/13</span>
             </div>
         
             
@@ -132,7 +132,15 @@
 <a name='L56'></a><a href='#L56'>56</a>
 <a name='L57'></a><a href='#L57'>57</a>
 <a name='L58'></a><a href='#L58'>58</a>
-<a name='L59'></a><a href='#L59'>59</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -167,6 +175,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">26x</span>
 <span class="cline-any cline-yes">26x</span>
 <span class="cline-any cline-yes">26x</span>
@@ -190,7 +204,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { ExternalLink, ListChecks } from 'lucide-react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { ExternalLink, ListChecks, Send } from 'lucide-react';
 import { MediaImage } from '@/components/common/MediaImage';
 import { HudPanel } from '@/components/ds/HudPanel';
 import { NeonButton } from '@/components/ds/NeonButton';
@@ -207,9 +221,10 @@ type SeriesHeaderProps = {
   onSelectStatus: (status: WatchStatus) =&gt; void;
   onRemove: () =&gt; void;
   onManageLists?: () =&gt; void;
+  onShare?: () =&gt; void;
 };
 &nbsp;
-function SeriesHeaderActions({ series, onSelectStatus, onRemove, onManageLists }: SeriesHeaderProps) {
+function SeriesHeaderActions({ series, onSelectStatus, onRemove, onManageLists, onShare }: SeriesHeaderProps) {
   const { t } = useI18n();
   return (
     &lt;div className="flex flex-wrap items-center gap-3"&gt;
@@ -220,11 +235,17 @@ function SeriesHeaderActions({ series, onSelectStatus, onRemove, onManageLists }
           &lt;span&gt;{t('listManageAction')}&lt;/span&gt;
         &lt;/NeonButton&gt;
       ) : <span class="branch-1 cbranch-no" title="branch not covered" >null}</span>
+      {onShare ? (
+        &lt;NeonButton variant="secondary" onClick={onShare}&gt;
+          &lt;Send className="h-4 w-4" aria-hidden="true" /&gt;
+          &lt;span&gt;{t('seriesShareButton')}&lt;/span&gt;
+        &lt;/NeonButton&gt;
+      ) : <span class="branch-1 cbranch-no" title="branch not covered" >null}</span>
     &lt;/div&gt;
   );
 }
 &nbsp;
-export function SeriesHeader({ series, onSelectStatus, onRemove, onManageLists }: SeriesHeaderProps) {
+export function SeriesHeader({ series, onSelectStatus, onRemove, onManageLists, onShare }: SeriesHeaderProps) {
   const { t } = useI18n();
   const displayName = series.localizedName ?? <span class="branch-1 cbranch-no" title="branch not covered" >series.name;</span>
   return (
@@ -238,7 +259,7 @@ export function SeriesHeader({ series, onSelectStatus, onRemove, onManageLists }
         &lt;SeriesMetaList series={series} /&gt;
         &lt;ListMembershipBadges lists={series.lists} /&gt;
         &lt;p className="text-sm leading-relaxed text-ds-text/90"&gt;{series.summary ?? <span class="branch-1 cbranch-no" title="branch not covered" >t('seriesNoSummary')}&lt;</span>/p&gt;
-        &lt;SeriesHeaderActions series={series} onSelectStatus={onSelectStatus} onRemove={onRemove} onManageLists={onManageLists} /&gt;
+        &lt;SeriesHeaderActions series={series} onSelectStatus={onSelectStatus} onRemove={onRemove} onManageLists={onManageLists} onShare={onShare} /&gt;
         {series.tracking.totalEpisodes &gt; 0 &amp;&amp; &lt;ProgressBar watched={series.tracking.watchedEpisodes} total={series.tracking.totalEpisodes} percent={series.tracking.progressPercent} /&gt;}
         &lt;a href={series.tvmazeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded text-sm font-semibold text-ds-accent underline underline-offset-4 hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"&gt;
           &lt;span&gt;{t('seriesViewOnTvmaze')}&lt;/span&gt;
@@ -255,7 +276,7 @@ export function SeriesHeader({ series, onSelectStatus, onRemove, onManageLists }
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-08T20:30:34.002Z
+                at 2026-12-15T15:56:11.010Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

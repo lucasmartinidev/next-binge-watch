@@ -1,9 +1,14 @@
 import { AUTH_EN_DICTIONARY } from './authEn';
 import { COLLABORATIONS_EN_DICTIONARY } from './collaborationsEn';
+import { FRIEND_CIRCLE_EN_DICTIONARY } from './friendCircleEn';
+import { FRIENDSHIP_EN_DICTIONARY } from './friendshipEn';
 import { LIST_EN_DICTIONARY } from './listEn';
 import { SERIES_AVAILABILITY_EN_DICTIONARY } from './seriesAvailabilityEn';
+import { SERIES_SHARE_EN_DICTIONARY } from './seriesShareEn';
+import { SHARED_LIST_EN_DICTIONARY } from './sharedListEn';
 import { STREAMING_SERVICES_EN_DICTIONARY } from './streamingServicesEn';
 import { SUBSCRIPTIONS_EN_DICTIONARY } from './subscriptionsEn';
+import { USER_PROFILE_EN_DICTIONARY } from './userProfileEn';
 import { WATCH_STREAMINGS_EN_DICTIONARY } from './watchStreamingsEn';
 
 export const EN_DICTIONARY = {
@@ -82,6 +87,11 @@ export const EN_DICTIONARY = {
   ...SUBSCRIPTIONS_EN_DICTIONARY,
   ...WATCH_STREAMINGS_EN_DICTIONARY,
   ...SERIES_AVAILABILITY_EN_DICTIONARY,
+  ...USER_PROFILE_EN_DICTIONARY,
+  ...FRIENDSHIP_EN_DICTIONARY,
+  ...FRIEND_CIRCLE_EN_DICTIONARY,
+  ...SHARED_LIST_EN_DICTIONARY,
+  ...SERIES_SHARE_EN_DICTIONARY,
 };
 
 export type TranslationDictionary = typeof EN_DICTIONARY;

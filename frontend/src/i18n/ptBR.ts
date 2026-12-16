@@ -1,10 +1,15 @@
 import type { TranslationDictionary } from './en';
 import { AUTH_PT_BR_DICTIONARY } from './authPtBR';
 import { COLLABORATIONS_PT_BR_DICTIONARY } from './collaborationsPtBR';
+import { FRIEND_CIRCLE_PT_BR_DICTIONARY } from './friendCirclePtBR';
+import { FRIENDSHIP_PT_BR_DICTIONARY } from './friendshipPtBR';
 import { LIST_PT_BR_DICTIONARY } from './listPtBR';
 import { SERIES_AVAILABILITY_PT_BR_DICTIONARY } from './seriesAvailabilityPtBR';
+import { SERIES_SHARE_PT_BR_DICTIONARY } from './seriesSharePtBR';
+import { SHARED_LIST_PT_BR_DICTIONARY } from './sharedListPtBR';
 import { STREAMING_SERVICES_PT_BR_DICTIONARY } from './streamingServicesPtBR';
 import { SUBSCRIPTIONS_PT_BR_DICTIONARY } from './subscriptionsPtBR';
+import { USER_PROFILE_PT_BR_DICTIONARY } from './userProfilePtBR';
 import { WATCH_STREAMINGS_PT_BR_DICTIONARY } from './watchStreamingsPtBR';
 
 export const PT_BR_DICTIONARY: TranslationDictionary = {
@@ -83,4 +88,9 @@ export const PT_BR_DICTIONARY: TranslationDictionary = {
   ...SUBSCRIPTIONS_PT_BR_DICTIONARY,
   ...WATCH_STREAMINGS_PT_BR_DICTIONARY,
   ...SERIES_AVAILABILITY_PT_BR_DICTIONARY,
+  ...USER_PROFILE_PT_BR_DICTIONARY,
+  ...FRIENDSHIP_PT_BR_DICTIONARY,
+  ...FRIEND_CIRCLE_PT_BR_DICTIONARY,
+  ...SHARED_LIST_PT_BR_DICTIONARY,
+  ...SERIES_SHARE_PT_BR_DICTIONARY,
 };
