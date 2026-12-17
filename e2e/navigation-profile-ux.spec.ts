@@ -25,11 +25,9 @@ test('E2E-01 (AC-01, AC-02, AC-03): single-row desktop header, brand home nav, A
   await expect(page).toHaveURL('/');
   await openAccountMenu(page);
   const menu = page.getByRole('menu');
-  await expect(menu.getByRole('menuitem', { name: 'My Profile' })).toBeVisible();
-  await expect(menu.getByRole('menuitem', { name: 'Subscriptions' })).toBeVisible();
-  await expect(menu.getByRole('menuitem', { name: 'Change Password' })).toBeVisible();
-  await expect(menu.getByRole('menuitem', { name: 'Users' })).toBeVisible();
-  await expect(menu.getByRole('menuitem', { name: 'Streaming Services' })).toBeVisible();
+  for (const item of ['My Profile', 'Subscriptions', 'Change Password', 'Users', 'Streaming Services']) {
+    await expect(menu.getByRole('menuitem', { name: item })).toBeVisible();
+  }
   await page.keyboard.press('Escape');
   await expect(menu).toHaveCount(0);
   await openAccountMenu(page);
