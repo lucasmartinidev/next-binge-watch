@@ -1,5 +1,6 @@
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 import { BACKEND_URL, signInApiAsAdmin } from './authHelper';
+import { switchLocaleViaUi } from './navHelper';
 import { cleanupWatchStreamingState } from './watchStreamingHelper';
 
 export async function cleanupAvailabilityState(request: APIRequestContext): Promise<void> {
@@ -52,11 +53,11 @@ export async function addAvailabilityViaUi(
 }
 
 export async function assertAvailabilityPtBrResponsive(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'PT-BR', exact: true }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByRole('heading', { name: 'Onde Assistir' })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 720 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await switchLocaleViaUi(page, 'EN');
 }

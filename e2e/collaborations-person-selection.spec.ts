@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, readSeededAdminCredentials, signInApiAsAdmin } from './helpers/authHelper';
+import { signOutViaUi, switchLocaleViaUi } from './helpers/navHelper';
 
 async function cleanupState(request: APIRequestContext) {
   await signInApiAsAdmin(request);
@@ -222,7 +223,7 @@ test.describe('Collaborations Multi-Person Selection & 8-Person Limit', () => {
     await expect(page.getByText('8 / 8 selected')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Search Collaborations' })).toBeEnabled();
 
-    await page.getByRole('button', { name: /Sign out/i }).click();
+    await signOutViaUi(page);
     await page.goto('/collaborations?personIds=1,2,2,3');
     await expect(page).toHaveURL(/\/login$/);
 
@@ -240,7 +241,7 @@ test.describe('Collaborations Multi-Person Selection & 8-Person Limit', () => {
     await loginViaUi(page);
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/series/99901');
-    await page.getByRole('button', { name: 'PT-BR' }).click();
+    await switchLocaleViaUi(page, 'PT-BR');
 
     const startBtn = page.getByRole('button', { name: 'Selecionar para Colaborações' });
     await expect(startBtn).toBeVisible();

@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, readSeededAdminCredentials } from './authHelper';
+import { navigateViaAccountMenu, signOutViaUi } from './navHelper';
 
 export type SubscriptionUiInput = {
   serviceName: string;
@@ -13,7 +14,7 @@ export type SubscriptionUiInput = {
 export async function loginAndOpenSubscriptions(page: Page): Promise<void> {
   const creds = readSeededAdminCredentials();
   await loginViaUi(page, creds.username, creds.password);
-  await page.getByRole('link', { name: /^Subscriptions$|^Assinaturas$/ }).click();
+  await navigateViaAccountMenu(page, /^Subscriptions$|^Assinaturas$/);
   await expect(page).toHaveURL(/\/subscriptions$/);
 }
 
@@ -53,7 +54,7 @@ export async function setServiceActiveViaAdmin(page: Page, name: string, isActiv
 }
 
 export async function createUserAndSwitch(page: Page, username: string, email: string): Promise<void> {
-  await page.getByRole('link', { name: 'Users' }).click();
+  await navigateViaAccountMenu(page, 'Users');
   await page.getByRole('button', { name: 'New User' }).click();
   const modal = page.getByRole('dialog');
   await modal.getByLabel('Username').fill(username);
@@ -61,13 +62,13 @@ export async function createUserAndSwitch(page: Page, username: string, email: s
   await modal.getByLabel('Password', { exact: true }).fill('ViewerPass123');
   await modal.getByRole('button', { name: 'Create User' }).click();
   await expect(page.getByText(username, { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Sign Out' }).click();
+  await signOutViaUi(page);
   await loginViaUi(page, username, 'ViewerPass123');
 }
 
 export async function cleanupViewerUser(page: Page, username: string): Promise<void> {
   const creds = readSeededAdminCredentials();
-  await page.getByRole('button', { name: /^Sign Out$|^Sair$/ }).click();
+  await signOutViaUi(page);
   await loginViaUi(page, creds.username, creds.password);
   await cleanupUserSubscriptions(page);
   await page.goto('/admin/users');

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, readSeededAdminCredentials, signInApiAsAdmin } from './helpers/authHelper';
+import { navigateViaAccountMenu, signOutViaUi } from './helpers/navHelper';
 import {
   assertFilteredProfileApiPayload,
   assertProfilePtBrResponsive,
@@ -20,7 +21,7 @@ test('E2E-01: redirects anonymous visitors to /login and shows owner default pro
   await expect(page).toHaveURL(/\/login/);
   const admin = readSeededAdminCredentials();
   await loginViaUi(page, admin.username, admin.password);
-  await page.getByRole('link', { name: 'My Profile' }).click();
+  await navigateViaAccountMenu(page, 'My Profile');
   await expect(page).toHaveURL(new RegExp(`/u/${admin.username}$`));
   await expect(page.getByText(`@${admin.username}`)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Watching Statistics' })).toBeVisible();
@@ -31,7 +32,7 @@ test('E2E-01: redirects anonymous visitors to /login and shows owner default pro
 test('E2E-02: owner edits profile & granular visibility; second user observes exact filtered profile & payload', async ({ page }) => {
   await createProfileE2eUsersViaAdmin(page, ['prof-e2e-alice', 'prof-e2e-bob']);
   await loginViaUi(page, 'prof-e2e-alice', 'ProfileUser123!');
-  await page.getByRole('link', { name: 'My Profile' }).click();
+  await navigateViaAccountMenu(page, 'My Profile');
   await page.getByRole('button', { name: 'Edit Profile & Privacy' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Display Name', { exact: true }).fill('Alice Profile');
@@ -42,7 +43,7 @@ test('E2E-02: owner edits profile & granular visibility; second user observes ex
   await dialog.getByRole('combobox', { name: 'Watching Statistics' }).selectOption('public');
   await dialog.getByRole('button', { name: 'Save Changes' }).click();
   await expect(dialog).toHaveCount(0);
-  await page.getByRole('button', { name: 'Sign Out' }).click();
+  await signOutViaUi(page);
   await loginViaUi(page, 'prof-e2e-bob', 'ProfileUser123!');
   await page.goto('/u/PROF-E2E-ALICE');
   await expect(page.getByText('Alice Profile')).toBeVisible();
@@ -58,14 +59,14 @@ test('E2E-03: renders all-private fallback for restricted profiles and 404 for u
   await signInApiAsAdmin(request);
   await request.patch(`${BACKEND_URL}/api/users/${ids.get('prof-e2e-inactive')}`, { data: { isActive: false } });
   await loginViaUi(page, 'prof-e2e-priv', 'ProfileUser123!');
-  await page.getByRole('link', { name: 'My Profile' }).click();
+  await navigateViaAccountMenu(page, 'My Profile');
   await page.getByRole('button', { name: 'Edit Profile & Privacy' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('combobox', { name: 'Display Name — Visibility' }).selectOption('private');
   await dialog.getByRole('combobox', { name: 'Avatar Color — Visibility' }).selectOption('private');
   await dialog.getByRole('button', { name: 'Save Changes' }).click();
   await expect(dialog).toHaveCount(0);
-  await page.getByRole('button', { name: 'Sign Out' }).click();
+  await signOutViaUi(page);
   await loginViaUi(page, 'prof-e2e-viewer', 'ProfileUser123!');
   await page.goto('/u/prof-e2e-priv');
   await expect(page.getByTestId('profile-avatar-neutral')).toBeVisible();
@@ -79,6 +80,6 @@ test('E2E-03: renders all-private fallback for restricted profiles and 404 for u
 test('E2E-04: supports bilingual pt-BR/en localization and responsive mobile/desktop layout', async ({ page }) => {
   const admin = readSeededAdminCredentials();
   await loginViaUi(page, admin.username, admin.password);
-  await page.getByRole('link', { name: 'My Profile' }).click();
+  await navigateViaAccountMenu(page, 'My Profile');
   await assertProfilePtBrResponsive(page);
 });

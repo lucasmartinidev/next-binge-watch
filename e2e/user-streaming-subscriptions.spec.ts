@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { navigateViaAccountMenu, switchLocaleViaUi } from './helpers/navHelper';
 import {
   cleanupUserSubscriptions,
   cleanupViewerUser,
@@ -17,10 +18,10 @@ test('E2E-01: creates active monthly/yearly/unpriced and historical inactive con
   await createSubscriptionViaUi(page, { serviceName: 'Prime Video', startDate: '2024-01-10', endDate: '2024-08-15', period: 'monthly', price: '39.90' });
   await expect(page.getByTestId('subscriptions-summary-active-count')).toHaveText('3');
   await expect(page.getByTestId('subscriptions-summary-priced-note')).toHaveText('2 of 3 active plans include a recorded price');
-  await page.getByRole('button', { name: 'PT-BR' }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByTestId('subscriptions-summary-monthly-spend')).toHaveText(/R\$\s?75,90/);
   await expect(page.getByTestId('subscriptions-summary-priced-note')).toHaveText('2 de 3 planos ativos possuem valor informado');
-  await page.getByRole('button', { name: 'EN' }).click();
+  await switchLocaleViaUi(page, 'EN');
   await page.getByRole('tab', { name: 'Active (3)' }).click();
   await expect(page.getByText('Prime Video', { exact: true })).toHaveCount(0);
   await page.getByRole('tab', { name: 'Inactive (1)' }).click();
@@ -56,7 +57,7 @@ test('E2E-03: persists edits and delete confirmation and preserves contracts whe
   await page.reload();
   await expect(page.getByText('Family 4K')).toBeVisible();
   await setServiceActiveViaAdmin(page, 'Disney+', false);
-  await page.getByRole('link', { name: 'Subscriptions' }).click();
+  await navigateViaAccountMenu(page, 'Subscriptions');
   await expect(page.getByText('Catalog inactive')).toBeVisible();
   await page.getByRole('button', { name: 'Add Subscription' }).click();
   const optionsText = await page.getByRole('dialog').getByLabel('Streaming service').innerText();
@@ -74,15 +75,15 @@ test('E2E-04: enforces unauthenticated redirect, multi-user isolation, bilingual
   await loginAndOpenSubscriptions(page);
   await createSubscriptionViaUi(page, { serviceName: 'Globoplay', startDate: '2026-01-05', price: '29.90' });
   await createUserAndSwitch(page, 'sub-e2e-viewer', 'sub-e2e-viewer@example.com');
-  await page.getByRole('link', { name: 'Subscriptions' }).click();
+  await navigateViaAccountMenu(page, 'Subscriptions');
   await expect(page.getByTestId('subscriptions-summary-active-count')).toHaveText('0');
   await expect(page.getByText('Globoplay', { exact: true })).toHaveCount(0);
   await page.setViewportSize({ width: 1280, height: 720 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-  await page.getByRole('button', { name: 'PT-BR' }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByRole('heading', { name: 'Minhas Assinaturas' })).toBeVisible();
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-  await page.getByRole('button', { name: 'EN' }).click();
+  await switchLocaleViaUi(page, 'EN');
   await cleanupViewerUser(page, 'sub-e2e-viewer');
 });

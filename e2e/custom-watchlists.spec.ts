@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, signInApiAsAdmin } from './helpers/authHelper';
+import { switchLocaleViaUi } from './helpers/navHelper';
 
 async function cleanupTestState(request: APIRequestContext) {
   await signInApiAsAdmin(request);
@@ -153,7 +154,7 @@ test.describe('Custom Watchlists & Ubiquitous Membership', () => {
     await overflowBtn.click();
     await expect(overflowBtn).toHaveAttribute('aria-expanded', 'true');
 
-    await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'PT' }).click();
+    await switchLocaleViaUi(page, 'PT-BR');
     await expect(page.getByRole('button', { name: 'Gerenciar listas' })).toBeVisible();
     await expect(page.getByRole('button', { name: '+2 mais' })).toBeVisible();
     const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);

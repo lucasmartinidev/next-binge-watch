@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, readSeededAdminCredentials, signInApiAsAdmin } from './helpers/authHelper';
+import { switchLocaleViaUi } from './helpers/navHelper';
 
 async function resolvePersonId(request: APIRequestContext, name: string): Promise<number> {
   await signInApiAsAdmin(request);
@@ -157,7 +158,7 @@ test.describe('People Collaborations Explorer', () => {
     await loginViaUi(page);
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/collaborations');
-    await page.getByRole('button', { name: 'PT-BR' }).click();
+    await switchLocaleViaUi(page, 'PT-BR');
 
     await expect(page.getByRole('heading', { name: 'Colaborações entre Pessoas' })).toBeVisible();
     const input = page.getByRole('combobox');

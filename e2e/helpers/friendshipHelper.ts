@@ -1,5 +1,6 @@
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, readSeededAdminCredentials, signInApiAsAdmin } from './authHelper';
+import { navigateViaAccountMenu, signOutViaUi, switchLocaleViaUi } from './navHelper';
 
 export const FRIEND_E2E_PASSWORD = 'FriendUser123!';
 
@@ -16,7 +17,7 @@ export async function cleanupFriendshipE2eUsers(request: APIRequestContext): Pro
 export async function seedFriendshipUsers(page: Page, usernames: string[]): Promise<Map<string, string>> {
   const admin = readSeededAdminCredentials();
   await loginViaUi(page, admin.username, admin.password);
-  await page.getByRole('link', { name: 'Users' }).click();
+  await navigateViaAccountMenu(page, 'Users');
   for (const username of usernames) {
     await page.getByRole('button', { name: 'New User' }).click();
     const modal = page.getByRole('dialog');
@@ -30,7 +31,7 @@ export async function seedFriendshipUsers(page: Page, usernames: string[]): Prom
   const { users } = (await usersRes.json()) as { users: Array<{ id: string; username: string }> };
   const map = new Map<string, string>();
   for (const u of users) map.set(u.username, u.id);
-  await page.getByRole('button', { name: 'Sign Out' }).click();
+  await signOutViaUi(page);
   return map;
 }
 
@@ -46,16 +47,16 @@ export async function sendInviteViaUi(page: Page, targetUsername: string, note?:
 }
 
 export async function signOutAndLogin(page: Page, username: string): Promise<void> {
-  await page.getByRole('button', { name: /Sign Out|Sair/i }).click();
+  await signOutViaUi(page);
   await loginViaUi(page, username, FRIEND_E2E_PASSWORD);
 }
 
 export async function assertFriendsPtBrResponsive(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'PT-BR', exact: true }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByRole('heading', { level: 1, name: 'Amigos' })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 720 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await switchLocaleViaUi(page, 'EN');
 }

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, signInApiAsAdmin } from './helpers/authHelper';
 import { assertFriendsPtBrResponsive, cleanupFriendshipE2eUsers, FRIEND_E2E_PASSWORD, seedFriendshipUsers, sendInviteViaUi, signOutAndLogin } from './helpers/friendshipHelper';
+import { navigateViaAccountMenu } from './helpers/navHelper';
 
 test.beforeEach(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
 test.afterAll(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
@@ -37,7 +38,7 @@ test('E2E-01: exact username lookup (vs partial/inactive), invite note, badge, d
 test('E2E-02: accept activates live friends-only profile sections and unfriend revokes access', async ({ page, request }) => {
   await seedFriendshipUsers(page, ['fr-e2e-a2', 'fr-e2e-b2']);
   await loginViaUi(page, 'fr-e2e-b2', FRIEND_E2E_PASSWORD);
-  await page.getByRole('link', { name: 'My Profile' }).click();
+  await navigateViaAccountMenu(page, 'My Profile');
   await page.getByRole('button', { name: 'Edit Profile & Privacy' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Short Bio', { exact: true }).fill('Friends only sci-fi fan');

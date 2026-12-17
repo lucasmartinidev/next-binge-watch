@@ -1,5 +1,6 @@
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 import { BACKEND_URL, loginViaUi, readSeededAdminCredentials, signInApiAsAdmin } from './authHelper';
+import { navigateViaAccountMenu, signOutViaUi, switchLocaleViaUi } from './navHelper';
 
 export async function cleanupUserProfileE2eState(request: APIRequestContext): Promise<void> {
   await signInApiAsAdmin(request);
@@ -17,7 +18,7 @@ export async function createProfileE2eUsersViaAdmin(
 ): Promise<Map<string, string>> {
   const admin = readSeededAdminCredentials();
   await loginViaUi(page, admin.username, admin.password);
-  await page.getByRole('link', { name: 'Users' }).click();
+  await navigateViaAccountMenu(page, 'Users');
   for (const username of usernames) {
     await page.getByRole('button', { name: 'New User' }).click();
     const modal = page.getByRole('dialog');
@@ -31,7 +32,7 @@ export async function createProfileE2eUsersViaAdmin(
   const { users } = (await usersRes.json()) as { users: Array<{ id: string; username: string }> };
   const map = new Map<string, string>();
   for (const u of users) map.set(u.username, u.id);
-  await page.getByRole('button', { name: 'Sign Out' }).click();
+  await signOutViaUi(page);
   return map;
 }
 
@@ -47,11 +48,11 @@ export async function assertFilteredProfileApiPayload(page: Page, username: stri
 }
 
 export async function assertProfilePtBrResponsive(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'PT-BR', exact: true }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByRole('button', { name: 'Editar Perfil e Privacidade' })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 720 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await switchLocaleViaUi(page, 'EN');
 }

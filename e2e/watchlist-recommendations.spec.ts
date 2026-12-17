@@ -38,7 +38,7 @@ test('E2E-02 & E2E-03: watchlist persistence, episode/season tracking, and Next 
   await page.getByRole('tab', { name: 'Watching' }).click();
   await expect(page.getByRole('link', { name: 'Breaking Bad' }).first()).toBeVisible({ timeout: 10_000 });
 
-  await page.getByRole('link', { name: 'Home' }).click();
+  await page.getByRole('link', { name: 'NEXT BINGE WATCH' }).click();
   await expect(page.getByText(/Continue where you left off/i)).toBeVisible({ timeout: 15_000 });
 
   await request.delete(`${BACKEND_URL}/api/watchlist/169`).catch(() => {});
