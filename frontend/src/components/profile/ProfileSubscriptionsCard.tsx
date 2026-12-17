@@ -43,7 +43,7 @@ export function ProfileSubscriptionsCard({ subscriptions, visibility, isOwner }:
         </h2>
         <div className="flex flex-wrap items-center gap-2">
           {isOwner ? (
-            <Link to="/subscriptions" className="inline-flex min-h-[36px] items-center gap-1.5 rounded-control border border-ds-border bg-ds-elevated/80 px-3 py-1 text-xs font-semibold text-ds-accent hover:border-ds-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent">
+            <Link to="/subscriptions" className="inline-flex min-h-[36px] items-center gap-1.5 rounded-control border border-ds-border bg-ds-elevated px-3 py-1 text-xs font-semibold text-ds-accent hover:border-ds-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent">
               <Settings2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t('profileManageSubscriptions')}</span>
             </Link>

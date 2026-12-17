@@ -11,7 +11,7 @@ import { MobileNavDrawerSections } from './MobileNavDrawerSections';
 function DrawerHeader({ user, onClose }: { user: AuthUser | null; onClose: () => void }) {
   const { t } = useI18n();
   return (
-    <div className="flex items-center justify-between gap-2 border-b border-ds-border/70 px-4 py-3">
+    <div className="flex items-center justify-between gap-2 border-b border-ds-border px-4 py-3">
       {user ? (
         <div className="flex min-w-0 items-center gap-2.5">
           <ProfileAvatar displayName={user.displayName ?? null} username={user.username} avatarColor={user.avatarColor ?? 'cyan'} size="xs" />
@@ -40,7 +40,7 @@ export function MobileNavDrawer({ isOpen, friendCount, shareCount, onClose }: { 
   return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/75 backdrop-blur-sm md:hidden">
       <button type="button" aria-label={t('navMenuCloseLabel')} onClick={onClose} className="flex-1 cursor-default" />
-      <div role="dialog" aria-modal="true" aria-label={t('navSectionNavigation')} className="flex h-full w-72 max-w-[85vw] flex-col border-l border-ds-border bg-ds-surface shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-label={t('navSectionNavigation')} className="flex h-full w-72 max-w-[85vw] flex-col border-l border-ds-border bg-[#0b101e] shadow-2xl">
         <DrawerHeader user={user} onClose={onClose} />
         <MobileNavDrawerSections user={user} friendCount={friendCount} shareCount={shareCount} onClose={onClose} onLogout={() => void handleLogout()} />
       </div>

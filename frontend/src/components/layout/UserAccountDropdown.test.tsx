@@ -74,6 +74,7 @@ describe('Header Avatar Dropdown and Mobile Drawer', () => {
     expect(trigger).not.toHaveTextContent('USER');
     await user.click(trigger);
     const menu = screen.getByRole('menu');
+    expect(menu.className).toContain('bg-[#0d1324]');
     expect(within(menu).getByRole('menuitem', { name: 'My Profile' })).toHaveAttribute('href', '/u/alice');
     expect(within(menu).getByRole('menuitem', { name: 'Subscriptions' })).toHaveAttribute('href', '/subscriptions');
     expect(within(menu).getByRole('menuitem', { name: 'Change Password' })).toHaveAttribute('href', '/account/password');
@@ -110,6 +111,7 @@ describe('Header Avatar Dropdown and Mobile Drawer', () => {
     renderHeader(ADMIN_USER, logout);
     const dot = await screen.findByTestId('mobile-menu-dot');
     expect(dot).toBeInTheDocument();
+    expect(dot.className).toContain('bg-rose-500');
     await user.click(screen.getByTestId('mobile-menu-trigger'));
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText('Admin Boss')).toBeInTheDocument();

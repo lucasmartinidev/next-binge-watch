@@ -69,7 +69,7 @@ function OwnerActions({ onEdit }: { onEdit: () => void }) {
   return (
     <>
       <button type="button" onClick={onEdit} className="inline-flex min-h-[40px] items-center gap-2 rounded-control border border-ds-accent/60 bg-ds-accent/15 px-4 py-2 text-sm font-semibold text-ds-accent hover:bg-ds-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"><Pencil className="h-4 w-4" aria-hidden="true" /><span>{t('profileEditAction')}</span></button>
-      <Link to="/account/password" className="inline-flex min-h-[40px] items-center gap-2 rounded-control border border-ds-border bg-ds-elevated/80 px-4 py-2 text-sm font-semibold text-ds-text hover:border-ds-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"><KeyRound className="h-4 w-4 text-ds-accent" aria-hidden="true" /><span>{t('navChangePassword')}</span></Link>
+      <Link to="/account/password" className="inline-flex min-h-[40px] items-center gap-2 rounded-control border border-ds-border bg-ds-elevated px-4 py-2 text-sm font-semibold text-ds-text hover:border-ds-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent"><KeyRound className="h-4 w-4 text-ds-accent" aria-hidden="true" /><span>{t('navChangePassword')}</span></Link>
     </>
   );
 }

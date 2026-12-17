@@ -20,7 +20,7 @@ function BadgeNavLink({ to, label, ariaLabel, count }: { to: string; label: stri
   return (
     <NavLink to={to} className={navLinkClass} aria-label={ariaLabel}>
       <span>{label}</span>
-      {count > 0 ? <span className="ml-1.5 inline-flex min-w-[20px] items-center justify-center rounded-full bg-ds-accent-2 px-1.5 py-0.5 text-[11px] font-bold leading-none text-ds-text">{count}</span> : null}
+      {count > 0 ? <span className="ml-1.5 inline-flex min-w-[20px] items-center justify-center rounded-full bg-rose-500 px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">{count}</span> : null}
     </NavLink>
   );
 }
@@ -41,9 +41,9 @@ function MobileMenuTrigger({ open, totalNotifications, onOpen }: { open: boolean
   const { t } = useI18n();
   const label = totalNotifications > 0 ? t('navMenuOpenWithNotifications').replace('{count}', String(totalNotifications)) : t('navMenuOpenLabel');
   return (
-    <button type="button" data-testid="mobile-menu-trigger" aria-expanded={open} aria-label={label} onClick={onOpen} className="relative inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-control border border-ds-border bg-ds-elevated/80 text-ds-text hover:border-ds-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent md:hidden">
+    <button type="button" data-testid="mobile-menu-trigger" aria-expanded={open} aria-label={label} onClick={onOpen} className="relative inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-control border border-ds-border bg-ds-elevated text-ds-text hover:border-ds-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent md:hidden">
       <Menu className="h-5 w-5" aria-hidden="true" />
-      {totalNotifications > 0 ? <span data-testid="mobile-menu-dot" className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-ds-accent-2 ring-2 ring-ds-void" aria-hidden="true" /> : null}
+      {totalNotifications > 0 ? <span data-testid="mobile-menu-dot" className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-ds-void" aria-hidden="true" /> : null}
     </button>
   );
 }

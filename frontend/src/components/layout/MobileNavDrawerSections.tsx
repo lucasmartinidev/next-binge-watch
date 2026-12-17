@@ -11,7 +11,7 @@ const DRAWER_LINK_CLASS = ({ isActive }: { isActive: boolean }) =>
 
 function DrawerBadge({ count }: { count: number }) {
   if (count <= 0) return null;
-  return <span className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-ds-accent-2 px-1.5 py-0.5 text-[11px] font-bold leading-none text-ds-text">{count}</span>;
+  return <span className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-rose-500 px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">{count}</span>;
 }
 
 function NavigationGroup({ friendCount, shareCount, onClose }: { friendCount: number; shareCount: number; onClose: () => void }) {
@@ -30,7 +30,7 @@ function NavigationGroup({ friendCount, shareCount, onClose }: { friendCount: nu
 function AccountGroup({ user, onClose }: { user: AuthUser; onClose: () => void }) {
   const { t } = useI18n();
   return (
-    <div className="space-y-1 border-t border-ds-border/70 pt-3">
+    <div className="space-y-1 border-t border-ds-border pt-3">
       <p className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ds-muted">{t('navSectionAccount')}</p>
       <NavLink to={`/u/${encodeURIComponent(user.username)}`} onClick={onClose} className={DRAWER_LINK_CLASS}><span className="inline-flex items-center gap-2.5"><UserCircle2 className="h-4 w-4" aria-hidden="true" /><span>{t('navMyProfile')}</span></span></NavLink>
       <NavLink to="/subscriptions" onClick={onClose} className={DRAWER_LINK_CLASS}><span className="inline-flex items-center gap-2.5"><CreditCard className="h-4 w-4" aria-hidden="true" /><span>{t('navSubscriptions')}</span></span></NavLink>
@@ -42,7 +42,7 @@ function AccountGroup({ user, onClose }: { user: AuthUser; onClose: () => void }
 function AdminGroup({ onClose }: { onClose: () => void }) {
   const { t } = useI18n();
   return (
-    <div className="space-y-1 border-t border-ds-border/70 pt-3">
+    <div className="space-y-1 border-t border-ds-border pt-3">
       <p className="flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ds-muted"><Shield className="h-3 w-3 text-ds-accent" aria-hidden="true" /><span>{t('navSectionAdmin')}</span></p>
       <NavLink to="/admin/users" onClick={onClose} className={DRAWER_LINK_CLASS}><span className="inline-flex items-center gap-2.5"><Users className="h-4 w-4" aria-hidden="true" /><span>{t('navUsers')}</span></span></NavLink>
       <NavLink to="/admin/streaming-services" onClick={onClose} className={DRAWER_LINK_CLASS}><span className="inline-flex items-center gap-2.5"><MonitorPlay className="h-4 w-4" aria-hidden="true" /><span>{t('navStreamingServices')}</span></span></NavLink>
@@ -58,12 +58,12 @@ export function MobileNavDrawerSections({ user, friendCount, shareCount, onClose
         {user ? <NavigationGroup friendCount={friendCount} shareCount={shareCount} onClose={onClose} /> : null}
         {user ? <AccountGroup user={user} onClose={onClose} /> : null}
         {user?.role === 'ADMIN' ? <AdminGroup onClose={onClose} /> : null}
-        <div className="flex items-center justify-between gap-2 border-t border-ds-border/70 px-3 pt-4">
+        <div className="flex items-center justify-between gap-2 border-t border-ds-border px-3 pt-4">
           <span className="text-xs font-semibold text-ds-muted">{t('languageLabel')}</span>
           <LanguageSwitcher />
         </div>
       </div>
-      <div className="border-t border-ds-border/70 pt-3">
+      <div className="border-t border-ds-border pt-3">
         {user ? (
           <button type="button" onClick={onLogout} className="flex min-h-[44px] w-full items-center gap-2.5 rounded-control px-3 py-2 text-sm font-semibold text-rose-300 hover:bg-rose-500/15">
             <LogOut className="h-4 w-4" aria-hidden="true" /><span>{t('navSignOut')}</span>
