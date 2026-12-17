@@ -75,12 +75,13 @@ describe('Layout and common components (UT-13)', () => {
     expect(screen.getByRole('link', { name: 'Entrar' })).toBeInTheDocument();
   });
 
-  it('UT-07: renders My Profile link pointing to /u/:username when authenticated', () => {
+  it('UT-07: renders My Profile link inside Avatar dropdown pointing to /u/:username when authenticated', async () => {
     localStorage.clear();
+    const user = userEvent.setup();
     render(
       <AuthContext.Provider
         value={{
-          user: { id: 'u1', username: 'lucas', email: 'l@e.com', role: 'USER', isActive: true, createdAt: '2026-01-01T00:00:00.000Z' },
+          user: { id: 'u1', username: 'lucas', email: 'l@e.com', role: 'USER', isActive: true, createdAt: '2026-01-01T00:00:00.000Z', displayName: 'Lucas M', avatarColor: 'emerald' },
           isAuthenticated: true,
           loading: false,
           login: vi.fn(),
@@ -96,7 +97,8 @@ describe('Layout and common components (UT-13)', () => {
         </I18nProvider>
       </AuthContext.Provider>,
     );
-    expect(screen.getByRole('link', { name: 'My Profile' })).toHaveAttribute('href', '/u/lucas');
+    await user.click(screen.getByTestId('account-menu-trigger'));
+    expect(screen.getByRole('menuitem', { name: 'My Profile' })).toHaveAttribute('href', '/u/lucas');
   });
 
   it('UT-05: renders Friends nav link with discreet pending badge and aria-label without polling', async () => {

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { Header } from '@/components/layout/Header';
@@ -34,17 +35,19 @@ function renderInLocale(locale: Locale, isAuthenticated: boolean) {
 }
 
 describe('SubscriptionSummaryCard & Header (UT-11)', () => {
-  it('formats active count, BRL spend, priced note, and Header nav link in en and pt-BR', () => {
+  it('formats active count, BRL spend, priced note, and Header account menu link in en and pt-BR', async () => {
+    const user = userEvent.setup();
     const { unmount } = renderInLocale('en', true);
-    expect(screen.getByRole('link', { name: 'Subscriptions' })).toHaveAttribute('href', '/subscriptions');
     expect(screen.getByTestId('header-primary-row')).toBeInTheDocument();
-    expect(screen.getByTestId('header-account-row')).toBeInTheDocument();
+    expect(screen.queryByTestId('header-account-row')).not.toBeInTheDocument();
+    await user.click(screen.getByTestId('account-menu-trigger'));
+    expect(screen.getByRole('menuitem', { name: 'Subscriptions' })).toHaveAttribute('href', '/subscriptions');
     expect(screen.getByTestId('subscriptions-summary-active-count')).toHaveTextContent('3');
     expect(screen.getByTestId('subscriptions-summary-monthly-spend').textContent).toMatch(/R\$\s?75\.90/);
     expect(screen.getByTestId('subscriptions-summary-priced-note')).toHaveTextContent('2 of 3 active plans include a recorded price');
     unmount();
     renderInLocale('pt-BR', false);
-    expect(screen.queryByRole('link', { name: 'Assinaturas' })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('account-menu-trigger')).not.toBeInTheDocument();
     expect(screen.queryByTestId('header-account-row')).not.toBeInTheDocument();
     expect(screen.getByTestId('subscriptions-summary-monthly-spend').textContent).toMatch(/R\$\s?75,90/);
     expect(screen.getByTestId('subscriptions-summary-priced-note')).toHaveTextContent('2 de 3 planos ativos possuem valor informado');

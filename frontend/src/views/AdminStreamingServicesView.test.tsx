@@ -80,10 +80,12 @@ describe('AdminStreamingServicesView (UT-11, UT-12)', () => {
     const user = userEvent.setup();
     vi.mocked(api.deleteStreamingService).mockRejectedValueOnce(new Error('Service is in use. Deactivate it instead.')).mockResolvedValueOnce(undefined);
     const { unmount } = renderWithRole('USER', <AccountMenu />);
-    expect(screen.queryByRole('link', { name: /streaming services/i })).not.toBeInTheDocument();
+    await user.click(screen.getByTestId('account-menu-trigger'));
+    expect(screen.queryByRole('menuitem', { name: /streaming services/i })).not.toBeInTheDocument();
     unmount();
     renderWithRole('ADMIN', <><AccountMenu /><AdminStreamingServicesView /></>);
-    expect(screen.getByRole('link', { name: /streaming services/i })).toHaveAttribute('href', '/admin/streaming-services');
+    await user.click(screen.getByTestId('account-menu-trigger'));
+    expect(screen.getByRole('menuitem', { name: /streaming services/i })).toHaveAttribute('href', '/admin/streaming-services');
     expect(await screen.findByText('Netflix')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Delete Netflix' }));
     expect(screen.getByRole('alertdialog')).toBeInTheDocument();

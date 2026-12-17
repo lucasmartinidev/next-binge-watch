@@ -81,9 +81,11 @@ describe('Auth guards, Header/AccountMenu, and I18nContext sync (UT-14)', () => 
         </I18nProvider>
       </AuthProvider>,
     );
-    await waitFor(() => expect(screen.getByRole('link', { name: /Users|Usuários/i })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('account-menu-trigger')).toBeInTheDocument());
     expect(screen.getByRole('link', { name: /Collaborations|Colaborações/i })).toHaveAttribute('href', '/collaborations');
-    await user.click(screen.getByRole('button', { name: /Sign Out|Sair/i }));
+    await user.click(screen.getByTestId('account-menu-trigger'));
+    expect(screen.getByRole('menuitem', { name: /Users|Usuários/i })).toHaveAttribute('href', '/admin/users');
+    await user.click(screen.getByRole('menuitem', { name: /Sign Out|Sair/i }));
     await waitFor(() => expect(screen.getByRole('link', { name: /Sign In|Entrar/i })).toBeInTheDocument());
   });
 });
