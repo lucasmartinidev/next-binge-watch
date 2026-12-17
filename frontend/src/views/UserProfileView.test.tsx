@@ -2,9 +2,11 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthContext } from '@/hooks/authContextValue';
 import { I18nProvider } from '@/i18n/I18nContext';
 import { getUserProfile, updateOwnProfile } from '@/services/userProfileApi';
 import { ApiClientError } from '@/types/api';
+import type { AuthUser } from '@/types/auth';
 import type { OwnerUserProfile, PublicUserProfile } from '@/types/userProfile';
 import { UserProfileView } from './UserProfileView';
 
@@ -32,13 +34,15 @@ const PRIVATE_PUBLIC_PROFILE: PublicUserProfile = {
   relationship: { status: 'none', requestId: null, message: null, createdAt: null },
 };
 
-function renderProfileRoute(path = '/u/lucas') {
+function renderProfileRoute(path = '/u/lucas', authUser: AuthUser | null = null, refreshSession = vi.fn().mockResolvedValue(undefined)) {
   return render(
-    <I18nProvider>
-      <MemoryRouter initialEntries={[path]}>
-        <Routes><Route path="/u/:username" element={<UserProfileView />} /></Routes>
-      </MemoryRouter>
-    </I18nProvider>,
+    <AuthContext.Provider value={{ user: authUser, isAuthenticated: Boolean(authUser), loading: false, login: vi.fn(), loginAsDev: vi.fn(), logout: vi.fn(), refreshSession }}>
+      <I18nProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <Routes><Route path="/u/:username" element={<UserProfileView />} /></Routes>
+        </MemoryRouter>
+      </I18nProvider>
+    </AuthContext.Provider>,
   );
 }
 
@@ -102,5 +106,34 @@ describe('UserProfileView (UT-06)', () => {
     expect(await screen.findByText(/You blocked @alice/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Unblock' })).toBeInTheDocument();
     expect(screen.queryByText('This user keeps their profile details private.')).not.toBeInTheDocument();
+  });
+
+  it('renders owner quick actions, contextual links, admin card only for owner ADMIN, refreshes session on save, and hides all from visitors', async () => {
+    const user = userEvent.setup();
+    const refreshSession = vi.fn().mockResolvedValue(undefined);
+    const adminAuth: AuthUser = { id: 'u1', username: 'lucas', email: 'lucas@example.com', role: 'ADMIN', isActive: true, createdAt: '' };
+    const regularAuth: AuthUser = { ...adminAuth, role: 'USER' };
+    vi.mocked(getUserProfile).mockResolvedValue(OWNER_PROFILE);
+    vi.mocked(updateOwnProfile).mockResolvedValue({ ...OWNER_PROFILE, displayName: 'Lucas M' });
+    const { unmount } = renderProfileRoute('/u/lucas', adminAuth, refreshSession);
+    expect(await screen.findByTestId('profile-owner-quick-actions')).toBeInTheDocument();
+    expect(screen.getByTestId('profile-admin-card')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Manage subscriptions' })).toHaveAttribute('href', '/subscriptions');
+    expect(screen.getAllByRole('link', { name: /Change Password/i })[0]).toHaveAttribute('href', '/account/password');
+    await user.click(screen.getByRole('button', { name: 'Edit Profile & Privacy' }));
+    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+    await waitFor(() => expect(refreshSession).toHaveBeenCalledTimes(1));
+    unmount();
+    const second = renderProfileRoute('/u/lucas', regularAuth);
+    expect(await screen.findByTestId('profile-owner-quick-actions')).toBeInTheDocument();
+    expect(screen.queryByTestId('profile-admin-card')).not.toBeInTheDocument();
+    second.unmount();
+    vi.mocked(getUserProfile).mockResolvedValueOnce({ ...PRIVATE_PUBLIC_PROFILE, subscriptions: OWNER_PROFILE.subscriptions });
+    renderProfileRoute('/u/alice', adminAuth);
+    expect(await screen.findByRole('heading', { level: 1, name: '@alice' })).toBeInTheDocument();
+    expect(screen.queryByTestId('profile-owner-quick-actions')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('profile-admin-card')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Manage subscriptions' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Change Password/i })).not.toBeInTheDocument();
   });
 });
