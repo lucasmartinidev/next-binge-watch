@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { BACKEND_URL } from './helpers/authHelper';
+import { switchLocaleViaUi } from './helpers/navHelper';
 import {
   addStreamingService,
   deleteStreamingService,
@@ -62,9 +63,9 @@ test('E2E-04: supports pt-BR/en localization, Escape modal close, and responsive
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.getByRole('button', { name: 'PT-BR' }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByRole('heading', { name: 'Serviços de Streaming' })).toBeVisible();
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-  await page.getByRole('button', { name: 'EN' }).click();
+  await switchLocaleViaUi(page, 'EN');
 });

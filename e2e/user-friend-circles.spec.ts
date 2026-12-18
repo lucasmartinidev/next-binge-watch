@@ -3,6 +3,7 @@ import { BACKEND_URL, loginViaUi } from './helpers/authHelper';
 import {
   cleanupFriendshipE2eUsers, FRIEND_E2E_PASSWORD, seedFriendshipUsers, signOutAndLogin,
 } from './helpers/friendshipHelper';
+import { signOutViaUi, switchLocaleViaUi } from './helpers/navHelper';
 
 test.beforeEach(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
 test.afterAll(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
@@ -21,7 +22,7 @@ async function befriendViaUi(page: Page, fromUser: string, toUser: string) {
 test('E2E-01 & E2E-02: circle CRUD, many-to-many assignment, zero-collateral delete, and My Friends filtering', async ({ page }) => {
   await seedFriendshipUsers(page, ['fr-e2e-c1', 'fr-e2e-c2', 'fr-e2e-c3']);
   await befriendViaUi(page, 'fr-e2e-c2', 'fr-e2e-c1');
-  await page.getByRole('button', { name: /Sign Out|Sair/i }).click();
+  await signOutViaUi(page);
   await befriendViaUi(page, 'fr-e2e-c3', 'fr-e2e-c1');
   await page.getByRole('tab', { name: /Circles/i }).click();
   await page.getByRole('button', { name: 'New Circle' }).click();
@@ -79,7 +80,7 @@ test('E2E-04: renders Circles tab in pt-BR and across 375px & 1280px viewports',
   await loginViaUi(page, 'fr-e2e-r1', FRIEND_E2E_PASSWORD);
   await page.getByRole('link', { name: 'Friends' }).click();
   await page.getByRole('tab', { name: /Circles/i }).click();
-  await page.getByRole('button', { name: 'PT-BR', exact: true }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByRole('button', { name: 'Novo Círculo' })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 720 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);

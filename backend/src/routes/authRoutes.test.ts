@@ -29,6 +29,12 @@ describe('Auth HTTP routes integration (IT-02, IT-03, IT-04, IT-07)', () => {
     expect(meRes.status).toBe(200);
     expect(meRes.body.authenticated).toBe(true);
     expect(meRes.body.user.username).toBe(initialAdmin.username);
+    expect(meRes.body.user.avatarColor).toBe('cyan');
+
+    await request(app).patch('/api/profile').set('Cookie', cookie).send({ displayName: 'Super Admin', avatarColor: 'violet' }).expect(200);
+    const updatedMe = await request(app).get('/api/auth/me').set('Cookie', cookie);
+    expect(updatedMe.body.user.displayName).toBe('Super Admin');
+    expect(updatedMe.body.user.avatarColor).toBe('violet');
 
     const logoutRes = await request(app).post('/api/auth/logout').set('Cookie', cookie);
     expect(logoutRes.status).toBe(204);

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { BACKEND_URL, loginViaUi } from './helpers/authHelper';
 import { cleanupFriendshipE2eUsers, FRIEND_E2E_PASSWORD, seedFriendshipUsers, signOutAndLogin } from './helpers/friendshipHelper';
+import { signOutViaUi, switchLocaleViaUi } from './helpers/navHelper';
 
 test.beforeEach(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
 test.afterAll(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
@@ -20,7 +21,7 @@ async function befriendViaUi(page: Page, fromUser: string, toUser: string) {
 test('E2E-01 & E2E-02: share series via circle snapshot, re-share deduplication, unread badge, quick-add, and dismiss', async ({ page }) => {
   const userIds = await seedFriendshipUsers(page, ['fr-e2e-ss1', 'fr-e2e-ss2', 'fr-e2e-ss3']);
   await befriendViaUi(page, 'fr-e2e-ss2', 'fr-e2e-ss1');
-  await page.getByRole('button', { name: /Sign Out|Sair/i }).click();
+  await signOutViaUi(page);
   await befriendViaUi(page, 'fr-e2e-ss3', 'fr-e2e-ss1');
   const circleRes = await page.request.post(`${BACKEND_URL}/api/circles`, { data: { name: 'Sci-Fi Club' } });
   const circleId = (await circleRes.json()).circle.id as string;
@@ -66,7 +67,7 @@ test('E2E-03 & E2E-04: unfriend cleanup, pt-BR localization, and responsive layo
   await page.getByRole('link', { name: 'Shared', exact: true }).click();
   await page.getByRole('tab', { name: /Recommended Series/i }).click();
   await expect(page.getByText('No recommended series yet')).toBeVisible();
-  await page.getByRole('button', { name: 'PT-BR', exact: true }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByRole('tab', { name: /Séries indicadas/i })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 720 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);

@@ -6,34 +6,36 @@ import { mapUserRow, toPublicUser } from './userRowMapper';
 
 export { toPublicUser };
 
+const USER_SELECT = 'SELECT u.*, p.display_name, p.avatar_color FROM users u LEFT JOIN user_profiles p ON p.user_id = u.id';
+
 export class UserRepository {
   constructor(private readonly db: DatabaseClient) {}
 
   async findById(userId: string): Promise<StoredUser | null> {
-    const result = await this.db.query('SELECT * FROM users WHERE id = $1', [userId]);
+    const result = await this.db.query(`${USER_SELECT} WHERE u.id = $1`, [userId]);
     return result.rows[0] ? mapUserRow(result.rows[0] as Record<string, unknown>) : null;
   }
 
   async findByIdentifier(normalizedIdentifier: string): Promise<StoredUser | null> {
     const result = await this.db.query(
-      'SELECT * FROM users WHERE LOWER(username) = $1 OR LOWER(email) = $1 LIMIT 1',
+      `${USER_SELECT} WHERE LOWER(u.username) = $1 OR LOWER(u.email) = $1 LIMIT 1`,
       [normalizedIdentifier],
     );
     return result.rows[0] ? mapUserRow(result.rows[0] as Record<string, unknown>) : null;
   }
 
   async findByLowerUsername(lowerUsername: string): Promise<StoredUser | null> {
-    const result = await this.db.query('SELECT * FROM users WHERE LOWER(username) = $1 LIMIT 1', [lowerUsername]);
+    const result = await this.db.query(`${USER_SELECT} WHERE LOWER(u.username) = $1 LIMIT 1`, [lowerUsername]);
     return result.rows[0] ? mapUserRow(result.rows[0] as Record<string, unknown>) : null;
   }
 
   async findByLowerEmail(lowerEmail: string): Promise<StoredUser | null> {
-    const result = await this.db.query('SELECT * FROM users WHERE LOWER(email) = $1 LIMIT 1', [lowerEmail]);
+    const result = await this.db.query(`${USER_SELECT} WHERE LOWER(u.email) = $1 LIMIT 1`, [lowerEmail]);
     return result.rows[0] ? mapUserRow(result.rows[0] as Record<string, unknown>) : null;
   }
 
   async listAll(): Promise<StoredUser[]> {
-    const result = await this.db.query('SELECT * FROM users ORDER BY role ASC, LOWER(username) ASC');
+    const result = await this.db.query(`${USER_SELECT} ORDER BY u.role ASC, LOWER(u.username) ASC`);
     return result.rows.map((row) => mapUserRow(row as Record<string, unknown>));
   }
 

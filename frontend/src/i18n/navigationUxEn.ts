@@ -1,0 +1,18 @@
+export const NAVIGATION_UX_EN_DICTIONARY = {
+  navAccountMenuLabel: 'Account menu for {name}',
+  navSectionNavigation: 'Navigation',
+  navSectionAccount: 'My Account',
+  navSectionAdmin: 'Administration',
+  navMenuOpenLabel: 'Open menu',
+  navMenuOpenWithNotifications: 'Open menu ({count} notifications)',
+  navMenuCloseLabel: 'Close menu',
+  profileQuickActionsHeading: 'My Account',
+  profileManageSubscriptions: 'Manage subscriptions',
+  profileAdminHeading: 'Administration',
+  profileQuickSubDesc: 'Manage active plans and monthly streaming spend.',
+  profileQuickPasswordDesc: 'Update your sign-in password and revoke other sessions.',
+  profileQuickFriendsDesc: 'Manage friends, pending invites, and private circles.',
+  profileQuickSharedDesc: 'Browse shared lists and series recommended by friends.',
+  profileAdminUsersDesc: 'Create, activate, deactivate, or remove user accounts.',
+  profileAdminStreamingsDesc: 'Maintain the global streaming services catalog.',
+};

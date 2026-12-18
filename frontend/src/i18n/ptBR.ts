@@ -4,6 +4,7 @@ import { COLLABORATIONS_PT_BR_DICTIONARY } from './collaborationsPtBR';
 import { FRIEND_CIRCLE_PT_BR_DICTIONARY } from './friendCirclePtBR';
 import { FRIENDSHIP_PT_BR_DICTIONARY } from './friendshipPtBR';
 import { LIST_PT_BR_DICTIONARY } from './listPtBR';
+import { NAVIGATION_UX_PT_BR_DICTIONARY } from './navigationUxPtBR';
 import { SERIES_AVAILABILITY_PT_BR_DICTIONARY } from './seriesAvailabilityPtBR';
 import { SERIES_SHARE_PT_BR_DICTIONARY } from './seriesSharePtBR';
 import { SHARED_LIST_PT_BR_DICTIONARY } from './sharedListPtBR';
@@ -91,6 +92,5 @@ export const PT_BR_DICTIONARY: TranslationDictionary = {
   ...USER_PROFILE_PT_BR_DICTIONARY,
   ...FRIENDSHIP_PT_BR_DICTIONARY,
   ...FRIEND_CIRCLE_PT_BR_DICTIONARY,
-  ...SHARED_LIST_PT_BR_DICTIONARY,
-  ...SERIES_SHARE_PT_BR_DICTIONARY,
+  ...SHARED_LIST_PT_BR_DICTIONARY, ...SERIES_SHARE_PT_BR_DICTIONARY, ...NAVIGATION_UX_PT_BR_DICTIONARY,
 };

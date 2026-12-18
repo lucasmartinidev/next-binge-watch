@@ -1,3 +1,5 @@
+import type { ProfileAvatarColor } from './userProfile';
+
 export type UserRole = 'ADMIN' | 'USER';
 
 export type AuthUser = {
@@ -7,6 +9,8 @@ export type AuthUser = {
   role: UserRole;
   isActive: boolean;
   createdAt: string;
+  displayName?: string | null;
+  avatarColor?: ProfileAvatarColor;
 };
 
 export type AuthChallengeResponse = {

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { loginViaUi, readSeededAdminCredentials } from './helpers/authHelper';
+import { signOutViaUi } from './helpers/navHelper';
 import {
   addAvailabilityViaUi,
   assertAvailabilityPtBrResponsive,
@@ -71,13 +72,13 @@ test('E2E-03: creator edits entry, non-creator lacks Edit/Delete, ADMIN moderate
   await dialog.getByRole('button', { name: 'Save Changes' }).click();
   await expect(dialog).toHaveCount(0);
   await expect(section.getByText('US', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Sign Out' }).click();
+  await signOutViaUi(page);
   await loginViaUi(page, admin.username, admin.password);
   await createUserAndSwitch(page, 'avail-e2e-b', 'avail-e2e-b@example.com');
   await page.goto('/series/169');
   await expect(section.getByText('Netflix')).toBeVisible();
   await expect(section.getByRole('button', { name: /Edit|Delete/i })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Sign Out' }).click();
+  await signOutViaUi(page);
   await loginViaUi(page, admin.username, admin.password);
   await page.goto('/admin/users');
   await page.getByRole('button', { name: 'Delete avail-e2e-a' }).click();

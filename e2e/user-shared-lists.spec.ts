@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { BACKEND_URL, loginViaUi } from './helpers/authHelper';
 import { cleanupFriendshipE2eUsers, FRIEND_E2E_PASSWORD, seedFriendshipUsers, signOutAndLogin } from './helpers/friendshipHelper';
+import { signOutViaUi, switchLocaleViaUi } from './helpers/navHelper';
 
 test.beforeEach(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
 test.afterAll(async ({ request }) => { await cleanupFriendshipE2eUsers(request); });
@@ -32,7 +33,7 @@ async function seedListWithSeries(page: Page, friendId: string): Promise<string>
 test('E2E-01 & E2E-02: circle-selected sharing, profile visibility, read-only detail, quick-add, and zero leakage', async ({ page }) => {
   const userIds = await seedFriendshipUsers(page, ['fr-e2e-sl1', 'fr-e2e-sl2', 'fr-e2e-sl3']);
   await befriendViaUi(page, 'fr-e2e-sl2', 'fr-e2e-sl1');
-  await page.getByRole('button', { name: /Sign Out|Sair/i }).click();
+  await signOutViaUi(page);
   await befriendViaUi(page, 'fr-e2e-sl3', 'fr-e2e-sl1');
   const listId = await seedListWithSeries(page, userIds.get('fr-e2e-sl2') ?? '');
   await page.goto('/watchlist');
@@ -76,7 +77,7 @@ test('E2E-03 & E2E-04: /shared hub leave-share, unfriend revocation, pt-BR, and 
   await expect(page.getByRole('button', { name: 'Add Friend' })).toBeVisible();
   expect((await page.request.get(`${BACKEND_URL}/api/profiles/fr-e2e-sl4/lists/${listId}`)).status()).toBe(404);
   await page.getByRole('link', { name: 'Shared' }).click();
-  await page.getByRole('button', { name: 'PT-BR', exact: true }).click();
+  await switchLocaleViaUi(page, 'PT-BR');
   await expect(page.getByRole('heading', { level: 1, name: 'Compartilhado comigo' })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 720 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);

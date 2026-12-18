@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { ActiveSessionContext, UserRole } from '../types/auth';
+import type { ProfileAvatarColor } from '../types/userProfile';
 import type { DatabaseClient } from './database';
 import { toIsoTimestamp } from './watchlistRowMapper';
 
@@ -37,8 +38,11 @@ export class SessionRepository {
 
   async findActiveByTokenHash(tokenHash: string, nowIso: string): Promise<ActiveSessionContext | null> {
     const result = await this.db.query(
-      `SELECT s.id AS session_id, u.id, u.username, u.email, u.role, u.is_active, u.created_at
-       FROM user_sessions s JOIN users u ON u.id = s.user_id
+      `SELECT s.id AS session_id, u.id, u.username, u.email, u.role, u.is_active, u.created_at,
+              p.display_name, p.avatar_color
+       FROM user_sessions s
+       JOIN users u ON u.id = s.user_id
+       LEFT JOIN user_profiles p ON p.user_id = u.id
        WHERE s.token_hash = $1 AND s.expires_at > $2 AND u.is_active = TRUE LIMIT 1`,
       [tokenHash, nowIso],
     );
@@ -53,6 +57,8 @@ export class SessionRepository {
         role: String(row.role) as UserRole,
         isActive: Boolean(row.is_active),
         createdAt: toIsoTimestamp(row.created_at),
+        displayName: typeof row.display_name === 'string' ? row.display_name : null,
+        avatarColor: (row.avatar_color as ProfileAvatarColor | null) ?? 'cyan',
       },
     };
   }
