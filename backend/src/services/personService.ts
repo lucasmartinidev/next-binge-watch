@@ -1,5 +1,8 @@
 import { logger } from '../config/logger';
+import { runWithTvmazeTracker } from '../data/tvmazeCacheContext';
 import type { TvmazeClient } from '../data/tvmazeClient';
+import type { UserResponseCacheRepository } from '../data/userResponseCacheRepository';
+import type { CachedResult } from '../types/cache';
 import { AppError } from '../types/error';
 import type { ListBadgeSummary } from '../types/list';
 import type { Locale } from '../types/locale';
@@ -40,9 +43,38 @@ function attachSeriesBadges(credits: PersonSeriesCredit[] | null, map: Map<numbe
 }
 
 export class PersonService {
+  private userCache?: UserResponseCacheRepository;
+  private userCacheTtlMs = 7 * 24 * 60 * 60 * 1000;
+
   constructor(private readonly tvmaze: TvmazeClient, private readonly membershipService?: ListMembershipService) {}
 
+  withUserCache(repo: UserResponseCacheRepository, ttlMs: number): this {
+    this.userCache = repo;
+    this.userCacheTtlMs = ttlMs;
+    return this;
+  }
+
+  async getPersonProfileWithCache(id: number, locale: Locale = 'en', userId?: string): Promise<CachedResult<PersonProfile>> {
+    if (!this.userCache || !userId) {
+      const tracked = await runWithTvmazeTracker(() => this.buildProfile(id, locale, userId));
+      return { data: tracked.result, cacheStatus: tracked.cacheStatus };
+    }
+    const key = { userId, personId: id, locale };
+    const cached = await this.userCache.getPersonProfile(key);
+    if (cached) return { data: cached, cacheStatus: 'HIT-USER' };
+    const tracked = await runWithTvmazeTracker(() => this.buildProfile(id, locale, userId));
+    if (!tracked.result.partialData) {
+      const referencedSeriesIds = [...new Set([...(tracked.result.castCredits ?? []), ...(tracked.result.crewCredits ?? [])].map((c) => c.seriesId))];
+      await this.userCache.upsertPersonProfile({ ...key, payload: tracked.result, referencedSeriesIds, ttlMs: this.userCacheTtlMs });
+    }
+    return { data: tracked.result, cacheStatus: tracked.cacheStatus };
+  }
+
   async getPersonProfile(id: number, locale: Locale = 'en', userId?: string): Promise<PersonProfile> {
+    return (await this.getPersonProfileWithCache(id, locale, userId)).data;
+  }
+
+  private async buildProfile(id: number, locale: Locale = 'en', userId?: string): Promise<PersonProfile> {
     const person = await this.tvmaze.getPerson(id);
     if (!person) throw new AppError('NOT_FOUND', 'person.notFound');
     const [castResult, crewResult] = await Promise.all([this.safeLoadCastCredits(id), this.safeLoadCrewCredits(id)]);

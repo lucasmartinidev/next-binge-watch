@@ -1,5 +1,9 @@
+import { buildSearchCacheKey } from '../data/searchQueryNormalizer';
+import { runWithTvmazeTracker } from '../data/tvmazeCacheContext';
 import type { TvmazeClient } from '../data/tvmazeClient';
+import type { UserResponseCacheRepository } from '../data/userResponseCacheRepository';
 import type { WatchlistRepository } from '../data/watchlistRepository';
+import type { CachedResult } from '../types/cache';
 import type { ListBadgeSummary } from '../types/list';
 import type { Locale } from '../types/locale';
 import type { SearchResponse, SearchResultItem, SearchScope } from '../types/search';
@@ -39,13 +43,42 @@ function mapPersonResult(entry: TvmazePersonSearchResult): ScoredResult {
 }
 
 export class SearchService {
+  private userCache?: UserResponseCacheRepository;
+  private userCacheTtlMs = 7 * 24 * 60 * 60 * 1000;
+
   constructor(
     private readonly tvmaze: TvmazeClient,
     private readonly watchlistRepo: WatchlistRepository,
     private readonly membershipService?: ListMembershipService,
   ) {}
 
+  withUserCache(repo: UserResponseCacheRepository, ttlMs: number): this {
+    this.userCache = repo;
+    this.userCacheTtlMs = ttlMs;
+    return this;
+  }
+
+  async searchWithCache(input: { query: string; type: SearchScope; locale: Locale; userId?: string }): Promise<CachedResult<SearchResponse>> {
+    if (!this.userCache || !input.userId) {
+      const tracked = await runWithTvmazeTracker(() => this.buildSearchResponse(input));
+      return { data: tracked.result, cacheStatus: tracked.cacheStatus };
+    }
+    const { normalizedQuery, queryHash } = buildSearchCacheKey(input.query);
+    const key = { userId: input.userId, searchType: input.type, queryHash, locale: input.locale };
+    const cached = await this.userCache.getSearch(key);
+    if (cached) return { data: { ...cached, query: input.query }, cacheStatus: 'HIT-USER' };
+    const tracked = await runWithTvmazeTracker(() => this.buildSearchResponse(input));
+    const referencedSeriesIds = [...new Set(tracked.result.items.filter((i) => i.contentType === 'series').map((i) => i.id))];
+    const referencedPersonIds = [...new Set(tracked.result.items.filter((i) => i.contentType === 'person').map((i) => i.id))];
+    await this.userCache.upsertSearch({ ...key, normalizedQuery, payload: tracked.result, referencedSeriesIds, referencedPersonIds, ttlMs: this.userCacheTtlMs });
+    return { data: tracked.result, cacheStatus: tracked.cacheStatus };
+  }
+
   async search(input: { query: string; type: SearchScope; locale: Locale; userId?: string }): Promise<SearchResponse> {
+    return (await this.searchWithCache(input)).data;
+  }
+
+  private async buildSearchResponse(input: { query: string; type: SearchScope; locale: Locale; userId?: string }): Promise<SearchResponse> {
     const includeSeries = input.type === 'all' || input.type === 'series';
     const includePeople = input.type === 'all' || input.type === 'person';
     const [shows, people, akaBySeriesId] = await Promise.all([

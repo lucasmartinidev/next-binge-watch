@@ -1,5 +1,6 @@
 import { logger } from '../config/logger';
 import { AppError } from '../types/error';
+import { recordTvmazeOutcome } from './tvmazeCacheContext';
 import type { CachedEntry, UpsertTvmazeCacheInput } from './tvmazeCacheRepository';
 import type { TvmazeCacheEndpoint } from './tvmazeCacheTableMap';
 import { getRetryDelayMs, isTimeoutError, sleep } from './tvmazeHttpUtils';
@@ -57,16 +58,19 @@ export class TvmazeHttp {
   private async resolveWithCache<T>(request: TvmazeGetRequest<T>, flightKey: string): Promise<T | null> {
     const entry = await this.options.cacheStore.get<T>(request.endpoint, request.cacheKey);
     if (entry && !entry.isExpired) {
+      recordTvmazeOutcome('hit');
       this.options.onCacheOutcome?.('hit');
       return entry.payload;
     }
     try {
       const fresh = await this.fetchAndPersist(request);
+      recordTvmazeOutcome('miss');
       this.options.onCacheOutcome?.('miss');
       return fresh;
     } catch (error: unknown) {
       if (entry && this.isFallbackEligible(error)) {
         logger.warn('TVmaze stale cache fallback served', { endpoint: request.endpoint, cacheKey: flightKey });
+        recordTvmazeOutcome('stale');
         this.options.onCacheOutcome?.('stale');
         return entry.payload;
       }

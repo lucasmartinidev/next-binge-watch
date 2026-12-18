@@ -1,12 +1,17 @@
 import { logger } from '../config/logger';
+import { loadTimezoneConfig } from '../config/timezoneConfig';
+import { runWithTvmazeTracker } from '../data/tvmazeCacheContext';
 import type { TvmazeClient } from '../data/tvmazeClient';
+import type { UserResponseCacheRepository } from '../data/userResponseCacheRepository';
 import type { WatchedEpisodeRepository } from '../data/watchedEpisodeRepository';
 import type { WatchlistRepository } from '../data/watchlistRepository';
+import type { CachedResult } from '../types/cache';
 import { AppError } from '../types/error';
 import type { Locale } from '../types/locale';
 import type { SeriesProfile } from '../types/series';
 import type { TvmazeAka, TvmazeCrewMember } from '../types/tvmaze';
 import { resolveLocalizedAka } from './akaResolver';
+import { getTodayCalendarDate } from './calendarDate';
 import type { ListMembershipService } from './listMembershipService';
 import { buildSeriesProfile } from './seriesProfileMapper';
 import type { AvailabilityViewer } from '../types/seriesAvailability';
@@ -17,6 +22,9 @@ export class SeriesService {
   private membershipService?: ListMembershipService;
   private watchStreamingService?: WatchStreamingService;
   private availabilityService?: SeriesAvailabilityService;
+  private userCache?: UserResponseCacheRepository;
+  private userCacheTtlMs = 7 * 24 * 60 * 60 * 1000;
+  private timeZone = loadTimezoneConfig();
 
   constructor(
     private readonly tvmaze: TvmazeClient,
@@ -24,25 +32,38 @@ export class SeriesService {
     private readonly watchedEpisodeRepo: WatchedEpisodeRepository,
   ) {}
 
-  withMembershipService(service: ListMembershipService): this {
-    this.membershipService = service;
+  withMembershipService(service: ListMembershipService): this { this.membershipService = service; return this; }
+  withWatchStreamingService(service: WatchStreamingService): this { this.watchStreamingService = service; return this; }
+  withAvailabilityService(service: SeriesAvailabilityService): this { this.availabilityService = service; return this; }
+  withUserCache(repo: UserResponseCacheRepository, ttlMs: number, timeZone?: string): this {
+    this.userCache = repo;
+    this.userCacheTtlMs = ttlMs;
+    if (timeZone) this.timeZone = timeZone;
     return this;
   }
 
-  withWatchStreamingService(service: WatchStreamingService): this {
-    this.watchStreamingService = service;
-    return this;
-  }
-
-  withAvailabilityService(service: SeriesAvailabilityService): this {
-    this.availabilityService = service;
-    return this;
+  async getSeriesProfileWithCache(input: { id: number; locale: Locale; userId?: string; viewer?: AvailabilityViewer }): Promise<CachedResult<SeriesProfile>> {
+    const viewerId = input.viewer?.id ?? input.userId;
+    if (!this.userCache || !viewerId) {
+      const tracked = await runWithTvmazeTracker(() => this.buildProfile(input, viewerId));
+      return { data: tracked.result, cacheStatus: tracked.cacheStatus };
+    }
+    const calendarDate = getTodayCalendarDate(new Date(), this.timeZone);
+    const key = { userId: viewerId, seriesId: input.id, locale: input.locale, calendarDate };
+    const cached = await this.userCache.getSeriesProfile(key);
+    if (cached) return { data: cached, cacheStatus: 'HIT-USER' };
+    const tracked = await runWithTvmazeTracker(() => this.buildProfile(input, viewerId));
+    if (!tracked.result.partialData) await this.userCache.upsertSeriesProfile({ ...key, payload: tracked.result, ttlMs: this.userCacheTtlMs });
+    return { data: tracked.result, cacheStatus: tracked.cacheStatus };
   }
 
   async getSeriesProfile(input: { id: number; locale: Locale; userId?: string; viewer?: AvailabilityViewer }): Promise<SeriesProfile> {
+    return (await this.getSeriesProfileWithCache(input)).data;
+  }
+
+  private async buildProfile(input: { id: number; locale: Locale; userId?: string; viewer?: AvailabilityViewer }, viewerId?: string): Promise<SeriesProfile> {
     const show = await this.tvmaze.getShowWithEmbeds(input.id);
     if (!show) throw new AppError('NOT_FOUND', 'series.notFound');
-    const viewerId = input.viewer?.id ?? input.userId;
     const [crewResult, akasResult, savedItem, watchedList, badgesMap, streamingsMap, streamingAvailability] = await Promise.all([
       this.safeLoadCrew(input.id),
       this.safeLoadAkas(input.id, input.locale),
