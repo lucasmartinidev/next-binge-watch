@@ -22,9 +22,9 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 1.1 Create reversible migration `backend/migrations/1765400000000_tvmaze-postgres-cache.ts` (and helper SQL builder if needed to keep files `<= 100` lines) creating `tvmaze_search_shows_cache`, `tvmaze_search_people_cache`, `tvmaze_shows_cache`, `tvmaze_show_crew_cache`, `tvmaze_show_akas_cache`, `tvmaze_people_cache`, `tvmaze_person_cast_credits_cache`, `tvmaze_person_crew_credits_cache`, and `tvmaze_shows_page_cache` with `expires_at` indexes.
-- [ ] 1.2 Update `backend/src/data/testDatabase.ts` to include all 9 TVmaze cache tables in `resetTestDatabase`.
-- [ ] 1.3 Add integration test `backend/src/data/migrationTvmazeCache.test.ts` validating schema columns, primary keys, and indexes on `TEST_DATABASE_URL`.
+- [x] 1.1 Create reversible migration `backend/migrations/1765400000000_tvmaze-postgres-cache.ts` (and helper SQL builder if needed to keep files `<= 100` lines) creating `tvmaze_search_shows_cache`, `tvmaze_search_people_cache`, `tvmaze_shows_cache`, `tvmaze_show_crew_cache`, `tvmaze_show_akas_cache`, `tvmaze_people_cache`, `tvmaze_person_cast_credits_cache`, `tvmaze_person_crew_credits_cache`, and `tvmaze_shows_page_cache` with `expires_at` indexes.
+- [x] 1.2 Update `backend/src/data/testDatabase.ts` to include all 9 TVmaze cache tables in `resetTestDatabase`.
+- [x] 1.3 Add integration test `backend/src/data/migrationTvmazeCache.test.ts` validating schema columns, primary keys, and indexes on `TEST_DATABASE_URL`.
 
 ## Implementation details
 
@@ -44,7 +44,7 @@ Follow the PostgreSQL schema definitions and table list in `tasks/prd-tvmaze-pos
 
 ### Integration tests (if applicable)
 
-- [ ] IT-01 - Migration `1765400000000_tvmaze-postgres-cache` up/down and schema verification
+- [x] IT-01 - Migration `1765400000000_tvmaze-postgres-cache` up/down and schema verification
 
 ### E2E tests (if applicable)
 

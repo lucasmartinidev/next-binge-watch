@@ -1,18 +1,11 @@
 import { logger } from '../config/logger';
 import { AppError } from '../types/error';
 
-export type RateLimiterOptions = {
-  maxRequests: number;
-  windowMs: number;
-  maxQueue: number;
-  queueWaitMs: number;
-};
+const MIN_DRAIN_DELAY_MS = 1;
 
-type QueueWaiter = {
-  resolve: () => void;
-  reject: (error: AppError) => void;
-  timeoutId: ReturnType<typeof setTimeout>;
-};
+export type RateLimiterOptions = { maxRequests: number; windowMs: number; maxQueue: number; queueWaitMs: number };
+
+type QueueWaiter = { resolve: () => void; reject: (error: AppError) => void; timeoutId: ReturnType<typeof setTimeout> };
 
 export class TvmazeRateLimiter {
   private timestamps: number[] = [];
@@ -28,8 +21,7 @@ export class TvmazeRateLimiter {
       return Promise.reject(new AppError('UPSTREAM_RATE_LIMITED', 'upstream.rateLimited'));
     }
     return new Promise<void>((resolve, reject) => {
-      const waiter = this.enqueueWaiter(resolve, reject);
-      this.queue.push(waiter);
+      this.queue.push(this.enqueueWaiter(resolve, reject));
       logger.info('TVmaze rate limiter queued request', { queueSize: this.queue.length });
       this.scheduleDrain();
     });
@@ -48,17 +40,20 @@ export class TvmazeRateLimiter {
     if (this.drainTimer) clearTimeout(this.drainTimer);
     this.drainTimer = null;
     while (this.queue.length > 0) {
-      const waiter = this.queue.shift()!;
+      const waiter = this.queue.shift();
+      if (!waiter) break;
       clearTimeout(waiter.timeoutId);
       waiter.reject(new AppError('UPSTREAM_RATE_LIMITED', 'upstream.rateLimited'));
     }
   }
 
   private enqueueWaiter(resolve: () => void, reject: (error: AppError) => void): QueueWaiter {
-    const waiter: QueueWaiter = { resolve, reject, timeoutId: setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       this.queue = this.queue.filter((entry) => entry !== waiter);
       reject(new AppError('UPSTREAM_RATE_LIMITED', 'upstream.rateLimited'));
-    }, this.options.queueWaitMs) };
+    }, this.options.queueWaitMs);
+    if (typeof timeoutId.unref === 'function') timeoutId.unref();
+    const waiter: QueueWaiter = { resolve, reject, timeoutId };
     return waiter;
   }
 
@@ -75,22 +70,22 @@ export class TvmazeRateLimiter {
     if (now < this.cooldownUntil) return this.cooldownUntil - now;
     const oldest = this.timestamps[0];
     if (oldest === undefined) return 0;
-    return Math.max(1, oldest + this.options.windowMs - now);
+    return Math.max(MIN_DRAIN_DELAY_MS, oldest + this.options.windowMs - now);
   }
 
   private scheduleDrain(): void {
     if (this.drainTimer || this.queue.length === 0) return;
-    const delay = this.nextWaitMs(Date.now());
     this.drainTimer = setTimeout(() => {
       this.drainTimer = null;
       this.drainQueue();
-    }, delay);
+    }, this.nextWaitMs(Date.now()));
     if (typeof this.drainTimer.unref === 'function') this.drainTimer.unref();
   }
 
   private drainQueue(): void {
     while (this.queue.length > 0 && this.tryConsumeSlot(Date.now())) {
-      const waiter = this.queue.shift()!;
+      const waiter = this.queue.shift();
+      if (!waiter) break;
       clearTimeout(waiter.timeoutId);
       waiter.resolve();
     }

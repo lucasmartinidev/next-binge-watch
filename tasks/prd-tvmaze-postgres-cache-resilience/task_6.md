@@ -22,9 +22,9 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 6.1 Create `backend/src/routes/tvmazeCacheRoutes.test.ts` verifying cross-app-restart PostgreSQL cache hits (normalized search variants, show profile, pre-sorted person credits), 5-way concurrent request deduplication, rate-limit queueing, and `stale-if-error` failover on upstream `503`/`429`.
-- [ ] 6.2 Create `e2e/tvmaze-postgres-cache.spec.ts` verifying accent/case-variant searches and Series/Person profile reloads render consistently with zero console or network errors.
-- [ ] 6.3 Run full backend suite (`npm test && npm run build`) and Playwright E2E regression suite.
+- [x] 6.1 Create `backend/src/routes/tvmazeCacheRoutes.test.ts` verifying cross-app-restart PostgreSQL cache hits (normalized search variants, show profile, pre-sorted person credits), 5-way concurrent request deduplication, rate-limit queueing, and `stale-if-error` failover on upstream `503`/`429`.
+- [x] 6.2 Create `e2e/tvmaze-postgres-cache.spec.ts` verifying accent/case-variant searches and Series/Person profile reloads render consistently with zero console or network errors.
+- [x] 6.3 Run full backend suite (`npm test && npm run build`) and Playwright E2E regression suite.
 
 ## Implementation details
 
@@ -47,12 +47,12 @@ Follow `IT-02`, `IT-03`, and `E2E-01` in `tasks/prd-tvmaze-postgres-cache-resili
 
 ### Integration tests (if applicable)
 
-- [ ] IT-02 - Search, Series, and Person routes persist across app restarts and deduplicate bursts
-- [ ] IT-03 - End-to-end `stale-if-error` and rate-limit failover through Express routes
+- [x] IT-02 - Search, Series, and Person routes persist across app restarts and deduplicate bursts
+- [x] IT-03 - End-to-end `stale-if-error` and rate-limit failover through Express routes
 
 ### E2E tests (if applicable)
 
-- [ ] E2E-01 - Accent/case-variant searches and Series/Person profile reloads reuse Postgres cache
+- [x] E2E-01 - Accent/case-variant searches and Series/Person profile reloads reuse Postgres cache
 
 ## Relevant files
 

@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { closeDatabase, type DatabaseClient } from './database';
 import { openTestDatabase } from './testDatabase';
 
@@ -53,5 +54,26 @@ describe('TVmaze Postgres Cache Migration (IT-01)', () => {
     const entityMap = new Map(entityCols.rows.map((r) => [r.column_name, r.data_type]));
     expect(entityMap.get('person_id')).toBe('integer');
     expect(entityMap.get('payload')).toBe('jsonb');
+  });
+
+  it('IT-01: migration up creates and down drops all 9 tables reversibly in reverse order', async () => {
+    const migrationPath = path.resolve(process.cwd(), 'migrations/1765400000000_tvmaze-postgres-cache.ts');
+    const migration = (await import(migrationPath)) as { up: (pgm: unknown) => void; down: (pgm: unknown) => void };
+    const createdTables: string[] = [];
+    const createdIndexes: string[] = [];
+    const droppedTables: string[] = [];
+    const pgm = {
+      func: (sql: string) => sql,
+      createTable: vi.fn((table: string) => { createdTables.push(table); }),
+      createIndex: vi.fn((table: string, _col: string, opts?: { name?: string }) => {
+        createdIndexes.push(opts?.name ?? table);
+      }),
+      dropTable: vi.fn((table: string) => { droppedTables.push(table); }),
+    };
+    migration.up(pgm);
+    migration.down(pgm);
+    expect(createdTables).toEqual(EXPECTED_TABLES);
+    expect(createdIndexes).toHaveLength(EXPECTED_TABLES.length);
+    expect(droppedTables).toEqual([...EXPECTED_TABLES].reverse());
   });
 });

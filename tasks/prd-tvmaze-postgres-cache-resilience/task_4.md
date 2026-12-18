@@ -23,10 +23,10 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 4.1 Create `backend/src/data/tvmazeCacheTableMap.ts` mapping each `TvmazeCacheEndpoint` to its exact table name, primary key column, and whether it stores `normalized_query`.
-- [ ] 4.2 Create `backend/src/data/tvmazeCacheRepository.ts` implementing `get`, `upsert`, and `purgeExpired`.
-- [ ] 4.3 Create `backend/src/data/cacheCleanupScheduler.ts` implementing `start()`, `runOnce()`, and `stop()` with `unref()` timer and safe error logging.
-- [ ] 4.4 Write integration tests (`backend/src/data/tvmazeCacheRepository.test.ts`) and unit tests (`backend/src/data/cacheCleanupScheduler.test.ts`).
+- [x] 4.1 Create `backend/src/data/tvmazeCacheTableMap.ts` mapping each `TvmazeCacheEndpoint` to its exact table name, primary key column, and whether it stores `normalized_query`.
+- [x] 4.2 Create `backend/src/data/tvmazeCacheRepository.ts` implementing `get`, `upsert`, and `purgeExpired`.
+- [x] 4.3 Create `backend/src/data/cacheCleanupScheduler.ts` implementing `start()`, `runOnce()`, and `stop()` with `unref()` timer and safe error logging.
+- [x] 4.4 Write integration tests (`backend/src/data/tvmazeCacheRepository.test.ts`) and unit tests (`backend/src/data/cacheCleanupScheduler.test.ts`).
 
 ## Implementation details
 
@@ -43,11 +43,11 @@ Follow `TvmazeCacheRepository` and `CacheCleanupScheduler` in `tasks/prd-tvmaze-
 
 ### Unit tests (if applicable)
 
-- [ ] UT-06 - `CacheCleanupScheduler` runs periodic sweeps with `unref()` and stops cleanly
+- [x] UT-06 - `CacheCleanupScheduler` runs periodic sweeps with `unref()` and stops cleanly
 
 ### Integration tests (if applicable)
 
-- [ ] IT-01 - `TvmazeCacheRepository` CRUD, atomic upserts, expiration detection, and 30-day stale retention purge
+- [x] IT-01 - `TvmazeCacheRepository` CRUD, atomic upserts, expiration detection, and 30-day stale retention purge
 
 ### E2E tests (if applicable)
 

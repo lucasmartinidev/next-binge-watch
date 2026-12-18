@@ -24,9 +24,9 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 3.1 Create `backend/src/data/tvmazeRateLimiter.ts` implementing `acquire()`, `applyCooldown(delayMs)`, `getPendingCount()`, and `dispose()` with sliding timestamp tracking and FIFO queue scheduling.
-- [ ] 3.2 Add structured logging via `logger` when callers wait in the queue or when a global `429` cooldown is applied.
-- [ ] 3.3 Write unit tests in `backend/src/data/tvmazeRateLimiter.test.ts` covering burst throttling, FIFO ordering, queue overflow rejection, queue timeout rejection, and global cooldown pause/resume.
+- [x] 3.1 Create `backend/src/data/tvmazeRateLimiter.ts` implementing `acquire()`, `applyCooldown(delayMs)`, `getPendingCount()`, and `dispose()` with sliding timestamp tracking and FIFO queue scheduling.
+- [x] 3.2 Add structured logging via `logger` when callers wait in the queue or when a global `429` cooldown is applied.
+- [x] 3.3 Write unit tests in `backend/src/data/tvmazeRateLimiter.test.ts` covering burst throttling, FIFO ordering, queue overflow rejection, queue timeout rejection, and global cooldown pause/resume.
 
 ## Implementation details
 
@@ -40,7 +40,7 @@ Follow `TvmazeRateLimiter` in `tasks/prd-tvmaze-postgres-cache-resilience/techsp
 
 ### Unit tests (if applicable)
 
-- [ ] UT-04 - `TvmazeRateLimiter` enforces window cap with FIFO queueing, overflow, and cooldown
+- [x] UT-04 - `TvmazeRateLimiter` enforces window cap with FIFO queueing, overflow, and cooldown
 
 ### Integration tests (if applicable)
 

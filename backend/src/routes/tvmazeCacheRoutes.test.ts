@@ -77,4 +77,53 @@ describe('TVmaze Postgres Cache Routes (IT-02, IT-03)', () => {
     expect(res.body.name).toBe('Stale Breaking Bad');
     expect(failingFetch).toHaveBeenCalledTimes(1);
   });
+
+  it('IT-03: serves stale-if-error on upstream 429 and queues bursts under rate-limit cap through Express routes', async () => {
+    await db.query(
+      `INSERT INTO tvmaze_people_cache (person_id, payload, fetched_at, expires_at)
+       VALUES ($1, $2::jsonb, NOW() - INTERVAL '8 days', NOW() - INTERVAL '1 day')`,
+      [77, JSON.stringify({ id: 77, name: 'Stale Actor', url: 'https://tvmaze.com/people/77' })],
+    );
+    await db.query(
+      `INSERT INTO tvmaze_person_cast_credits_cache (person_id, payload, fetched_at, expires_at)
+       VALUES ($1, '[]'::jsonb, NOW(), NOW() + INTERVAL '7 days')`,
+      [77],
+    );
+    await db.query(
+      `INSERT INTO tvmaze_person_crew_credits_cache (person_id, payload, fetched_at, expires_at)
+       VALUES ($1, '[]'::jsonb, NOW(), NOW() + INTERVAL '7 days')`,
+      [77],
+    );
+    const fetch429 = vi.fn().mockResolvedValue(new Response('', { status: 429, headers: { 'retry-after': '0' } }));
+    const staleApp = createApp({
+      db, fetchFn: fetch429 as unknown as typeof fetch,
+      tvmazeCache: {
+        searchTtlMs: 60_000, entityTtlMs: 60_000, userResponseTtlMs: 60_000, staleRetentionMs: 60_000,
+        cleanupIntervalMs: 60_000, rateLimitMax: 1, rateLimitWindowMs: 50, rateLimitMaxQueue: 5, rateLimitQueueWaitMs: 500,
+      },
+    });
+    const staleRes = await request(staleApp).get('/api/people/77');
+    expect(staleRes.status).toBe(200);
+    expect(staleRes.body.name).toBe('Stale Actor');
+    expect(staleRes.headers['x-cache']).toBe('STALE');
+
+    const queueFetch = vi.fn(async (input: string | URL) => {
+      const q = new URL(String(input)).searchParams.get('q') ?? 'show';
+      return makeJsonResponse([{ score: 1, show: { id: q.length, name: q, url: `https://tvmaze.com/shows/${q.length}` } }]);
+    });
+    const queueApp = createApp({
+      db, fetchFn: queueFetch as unknown as typeof fetch,
+      tvmazeCache: {
+        searchTtlMs: 60_000, entityTtlMs: 60_000, userResponseTtlMs: 60_000, staleRetentionMs: 60_000,
+        cleanupIntervalMs: 60_000, rateLimitMax: 1, rateLimitWindowMs: 40, rateLimitMaxQueue: 5, rateLimitQueueWaitMs: 2000,
+      },
+    });
+    const [first, second] = await Promise.all([
+      request(queueApp).get('/api/search?q=alpha&type=series'),
+      request(queueApp).get('/api/search?q=beta&type=series'),
+    ]);
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
+    expect(queueFetch).toHaveBeenCalledTimes(2);
+  });
 });

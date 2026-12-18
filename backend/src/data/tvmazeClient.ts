@@ -9,8 +9,9 @@ import type {
   TvmazeShowSearchResult,
 } from '../types/tvmaze';
 import { buildSearchCacheKey } from './searchQueryNormalizer';
+import type { TvmazeCacheEndpoint } from './tvmazeCacheTableMap';
 import { sortTvmazeCastCredits, sortTvmazeCrewCredits } from './tvmazeCreditSorter';
-import { TvmazeHttp, type TvmazeHttpOptions } from './tvmazeHttp';
+import { TvmazeHttp, type TvmazeGetRequest, type TvmazeHttpOptions } from './tvmazeHttp';
 
 const DEFAULT_SEARCH_TTL_MS = 3 * 24 * 60 * 60 * 1000;
 const DEFAULT_ENTITY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -31,108 +32,66 @@ export class TvmazeClient {
     this.entityTtlMs = options.entityTtlMs ?? DEFAULT_ENTITY_TTL_MS;
   }
 
-  async searchShows(query: string): Promise<TvmazeShowSearchResult[]> {
-    const { normalizedQuery, queryHash } = buildSearchCacheKey(query);
-    const data = await this.http.getJson<TvmazeShowSearchResult[]>({
-      endpoint: 'search_shows',
-      cacheKey: queryHash,
-      normalizedQuery,
-      path: `/search/shows?q=${encodeURIComponent(normalizedQuery)}`,
-      ttlMs: this.searchTtlMs,
-      transform: (raw) => (Array.isArray(raw) ? raw : []),
-    });
-    return Array.isArray(data) ? data : [];
+  searchShows(query: string): Promise<TvmazeShowSearchResult[]> {
+    return this.searchEndpoint<TvmazeShowSearchResult>('search_shows', '/search/shows', query);
   }
 
-  async searchPeople(query: string): Promise<TvmazePersonSearchResult[]> {
-    const { normalizedQuery, queryHash } = buildSearchCacheKey(query);
-    const data = await this.http.getJson<TvmazePersonSearchResult[]>({
-      endpoint: 'search_people',
-      cacheKey: queryHash,
-      normalizedQuery,
-      path: `/search/people?q=${encodeURIComponent(normalizedQuery)}`,
-      ttlMs: this.searchTtlMs,
-      transform: (raw) => (Array.isArray(raw) ? raw : []),
-    });
-    return Array.isArray(data) ? data : [];
+  searchPeople(query: string): Promise<TvmazePersonSearchResult[]> {
+    return this.searchEndpoint<TvmazePersonSearchResult>('search_people', '/search/people', query);
   }
 
-  async getShowWithEmbeds(id: number): Promise<TvmazeShow | null> {
+  getShowWithEmbeds(id: number): Promise<TvmazeShow | null> {
     return this.http.getJson<TvmazeShow>({
-      endpoint: 'show',
-      cacheKey: id,
-      path: `/shows/${id}?embed[]=episodes&embed[]=cast`,
-      ttlMs: this.entityTtlMs,
-      allowNotFound: true,
+      endpoint: 'show', cacheKey: id, path: `/shows/${id}?embed[]=episodes&embed[]=cast`, ttlMs: this.entityTtlMs, allowNotFound: true,
     });
   }
 
-  async getShowCrew(id: number): Promise<TvmazeCrewMember[]> {
-    const data = await this.http.getJson<TvmazeCrewMember[]>({
-      endpoint: 'show_crew',
-      cacheKey: id,
-      path: `/shows/${id}/crew`,
-      ttlMs: this.entityTtlMs,
-      allowNotFound: true,
-      transform: (raw) => (Array.isArray(raw) ? raw : []),
-    });
-    return Array.isArray(data) ? data : [];
+  getShowCrew(id: number): Promise<TvmazeCrewMember[]> {
+    return this.getArray<TvmazeCrewMember>({ endpoint: 'show_crew', cacheKey: id, path: `/shows/${id}/crew`, ttlMs: this.entityTtlMs, allowNotFound: true });
   }
 
-  async getShowAkas(id: number): Promise<TvmazeAka[]> {
-    const data = await this.http.getJson<TvmazeAka[]>({
-      endpoint: 'show_akas',
-      cacheKey: id,
-      path: `/shows/${id}/akas`,
-      ttlMs: this.entityTtlMs,
-      allowNotFound: true,
-      transform: (raw) => (Array.isArray(raw) ? raw : []),
-    });
-    return Array.isArray(data) ? data : [];
+  getShowAkas(id: number): Promise<TvmazeAka[]> {
+    return this.getArray<TvmazeAka>({ endpoint: 'show_akas', cacheKey: id, path: `/shows/${id}/akas`, ttlMs: this.entityTtlMs, allowNotFound: true });
   }
 
-  async getPerson(id: number): Promise<TvmazePerson | null> {
+  getPerson(id: number): Promise<TvmazePerson | null> {
     return this.http.getJson<TvmazePerson>({
-      endpoint: 'person',
-      cacheKey: id,
-      path: `/people/${id}`,
-      ttlMs: this.entityTtlMs,
-      allowNotFound: true,
+      endpoint: 'person', cacheKey: id, path: `/people/${id}`, ttlMs: this.entityTtlMs, allowNotFound: true,
     });
   }
 
-  async getPersonCastCredits(id: number): Promise<TvmazeCastCredit[]> {
-    const data = await this.http.getJson<TvmazeCastCredit[]>({
-      endpoint: 'person_cast_credits',
-      cacheKey: id,
-      path: `/people/${id}/castcredits?embed[]=show&embed[]=character`,
-      ttlMs: this.entityTtlMs,
-      allowNotFound: true,
-      transform: (raw) => (Array.isArray(raw) ? sortTvmazeCastCredits(raw) : []),
+  getPersonCastCredits(id: number): Promise<TvmazeCastCredit[]> {
+    return this.getArray<TvmazeCastCredit>({
+      endpoint: 'person_cast_credits', cacheKey: id, path: `/people/${id}/castcredits?embed[]=show&embed[]=character`,
+      ttlMs: this.entityTtlMs, allowNotFound: true, transform: (raw) => sortTvmazeCastCredits(raw),
     });
-    return Array.isArray(data) ? data : [];
   }
 
-  async getPersonCrewCredits(id: number): Promise<TvmazeCrewCredit[]> {
-    const data = await this.http.getJson<TvmazeCrewCredit[]>({
-      endpoint: 'person_crew_credits',
-      cacheKey: id,
-      path: `/people/${id}/crewcredits?embed=show`,
-      ttlMs: this.entityTtlMs,
-      allowNotFound: true,
-      transform: (raw) => (Array.isArray(raw) ? sortTvmazeCrewCredits(raw) : []),
+  getPersonCrewCredits(id: number): Promise<TvmazeCrewCredit[]> {
+    return this.getArray<TvmazeCrewCredit>({
+      endpoint: 'person_crew_credits', cacheKey: id, path: `/people/${id}/crewcredits?embed=show`,
+      ttlMs: this.entityTtlMs, allowNotFound: true, transform: (raw) => sortTvmazeCrewCredits(raw),
     });
-    return Array.isArray(data) ? data : [];
   }
 
-  async getShowsPage(page: number): Promise<TvmazeShow[]> {
-    const data = await this.http.getJson<TvmazeShow[]>({
-      endpoint: 'shows_page',
-      cacheKey: page,
-      path: `/shows?page=${page}`,
-      ttlMs: this.entityTtlMs,
-      allowNotFound: true,
-      transform: (raw) => (Array.isArray(raw) ? raw : []),
+  getShowsPage(page: number): Promise<TvmazeShow[]> {
+    return this.getArray<TvmazeShow>({ endpoint: 'shows_page', cacheKey: page, path: `/shows?page=${page}`, ttlMs: this.entityTtlMs, allowNotFound: true });
+  }
+
+  private searchEndpoint<T>(endpoint: TvmazeCacheEndpoint, pathPrefix: string, query: string): Promise<T[]> {
+    const { normalizedQuery, queryHash } = buildSearchCacheKey(query);
+    return this.getArray<T>({
+      endpoint, cacheKey: queryHash, normalizedQuery, path: `${pathPrefix}?q=${encodeURIComponent(normalizedQuery)}`, ttlMs: this.searchTtlMs,
+    });
+  }
+
+  private async getArray<T>(request: TvmazeGetRequest<T[]>): Promise<T[]> {
+    const data = await this.http.getJson<T[]>({
+      ...request,
+      transform: (raw) => {
+        const items = Array.isArray(raw) ? raw : [];
+        return request.transform ? request.transform(items) : items;
+      },
     });
     return Array.isArray(data) ? data : [];
   }

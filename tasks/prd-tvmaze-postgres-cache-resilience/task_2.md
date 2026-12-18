@@ -24,10 +24,10 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/data/searchQueryNormalizer.ts` exporting `normalizeSearchQuery` and `hashNormalizedSearchQuery` (handling empty normalized fallback safely).
-- [ ] 2.2 Create `backend/src/data/tvmazeCreditSorter.ts` exporting `sortTvmazeCastCredits` and `sortTvmazeCrewCredits` reusing date comparison rules from `personCreditSort.ts` (extract shared premiere comparator if needed to avoid circular `data -> services` dependency!).
-- [ ] 2.3 Create `backend/src/config/tvmazeCacheConfig.ts`, wire it into `backend/src/config/env.ts`, and document all new optional env keys in `backend/.env.example`.
-- [ ] 2.4 Write unit tests for normalization/hashing, credit pre-sorting, and env config validation.
+- [x] 2.1 Create `backend/src/data/searchQueryNormalizer.ts` exporting `normalizeSearchQuery` and `hashNormalizedSearchQuery` (handling empty normalized fallback safely).
+- [x] 2.2 Create `backend/src/data/tvmazeCreditSorter.ts` exporting `sortTvmazeCastCredits` and `sortTvmazeCrewCredits` reusing date comparison rules from `personCreditSort.ts` (extract shared premiere comparator if needed to avoid circular `data -> services` dependency!).
+- [x] 2.3 Create `backend/src/config/tvmazeCacheConfig.ts`, wire it into `backend/src/config/env.ts`, and document all new optional env keys in `backend/.env.example`.
+- [x] 2.4 Write unit tests for normalization/hashing, credit pre-sorting, and env config validation.
 
 ## Implementation details
 
@@ -44,9 +44,9 @@ Follow "Primary interfaces", `TvmazeCacheConfig`, and "External source to contra
 
 ### Unit tests (if applicable)
 
-- [ ] UT-01 - `searchQueryNormalizer` strips accents, punctuation, casing, and hashes cleanly
-- [ ] UT-02 - `tvmazeCreditSorter` pre-sorts cast and crew credits newest-premiere-first
-- [ ] UT-03 - `tvmazeCacheConfig` parses valid defaults and rejects invalid env integers
+- [x] UT-01 - `searchQueryNormalizer` strips accents, punctuation, casing, and hashes cleanly
+- [x] UT-02 - `tvmazeCreditSorter` pre-sorts cast and crew credits newest-premiere-first
+- [x] UT-03 - `tvmazeCacheConfig` parses valid defaults and rejects invalid env integers
 
 ### Integration tests (if applicable)
 

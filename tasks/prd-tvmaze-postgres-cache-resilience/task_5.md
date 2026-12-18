@@ -22,10 +22,10 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 5.1 Refactor `backend/src/data/tvmazeHttp.ts` to coordinate normalized single-flight `inFlight` deduplication, `TvmazeCacheRepository` lookup/upsert, `TvmazeRateLimiter` gating + `429` global cooldown, `stale-if-error` fallback, optional transform hook, and structured cache logging (keep file `<= 100` lines by extracting small helper module if needed).
-- [ ] 5.2 Refactor `backend/src/data/tvmazeClient.ts` to pass endpoint identifiers, normalized/hashed search keys, configured TTLs (3d search / 7d entity), and `sortTvmazeCastCredits` / `sortTvmazeCrewCredits` transforms.
-- [ ] 5.3 Update `backend/src/registerApiRouters.ts`, `backend/src/app.ts`, and `backend/src/index.ts` to instantiate `TvmazeCacheRepository`, `TvmazeRateLimiter`, and `CacheCleanupScheduler` (stopping scheduler on `SIGTERM`/`SIGINT`), and remove `backend/src/data/ttlCache.ts`.
-- [ ] 5.4 Update `backend/src/data/tvmazeClient.test.ts` (and any existing tests referencing `TtlCache`) and verify `UT-05`.
+- [x] 5.1 Refactor `backend/src/data/tvmazeHttp.ts` to coordinate normalized single-flight `inFlight` deduplication, `TvmazeCacheRepository` lookup/upsert, `TvmazeRateLimiter` gating + `429` global cooldown, `stale-if-error` fallback, optional transform hook, and structured cache logging (keep file `<= 100` lines by extracting small helper module if needed).
+- [x] 5.2 Refactor `backend/src/data/tvmazeClient.ts` to pass endpoint identifiers, normalized/hashed search keys, configured TTLs (3d search / 7d entity), and `sortTvmazeCastCredits` / `sortTvmazeCrewCredits` transforms.
+- [x] 5.3 Update `backend/src/registerApiRouters.ts`, `backend/src/app.ts`, and `backend/src/index.ts` to instantiate `TvmazeCacheRepository`, `TvmazeRateLimiter`, and `CacheCleanupScheduler` (stopping scheduler on `SIGTERM`/`SIGINT`), and remove `backend/src/data/ttlCache.ts`.
+- [x] 5.4 Update `backend/src/data/tvmazeClient.test.ts` (and any existing tests referencing `TtlCache`) and verify `UT-05`.
 
 ## Implementation details
 
@@ -44,7 +44,7 @@ Follow the end-to-end Layer 1 data flow diagram and component wiring in `tasks/p
 
 ### Unit tests (if applicable)
 
-- [ ] UT-05 - `TvmazeHttp` coalesces concurrent normalized keys, skips caching 404/5xx, and serves stale-if-error
+- [x] UT-05 - `TvmazeHttp` coalesces concurrent normalized keys, skips caching 404/5xx, and serves stale-if-error
 
 ### Integration tests (if applicable)
 
