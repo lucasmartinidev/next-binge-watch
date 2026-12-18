@@ -7,4 +7,4 @@
 - [x] 3.0 Integrate Layer 2 read-through/write-through caching, daily rollover, and `partialData` guard into Search, Series, and Person services
 - [x] 4.0 Wire surgical delete-on-write invalidation into all 8 backend mutation domains
 - [x] 5.0 Expose `X-Cache` HTTP header (`HIT-USER` / `HIT-CATALOG` / `MISS` / `STALE`), CORS header, and Layer 2 background cleanup
-- [ ] 6.0 Add comprehensive integration tests (all 8 mutation domains + isolation) and Playwright E2E validation
+- [x] 6.0 Add comprehensive integration tests (all 8 mutation domains + isolation) and Playwright E2E validation

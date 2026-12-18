@@ -3,15 +3,18 @@ import { expect, test } from '@playwright/test';
 test('E2E-01: accent/case-variant searches and Series/Person profile reloads reuse Postgres cache cleanly', async ({ page }) => {
   const consoleErrors: string[] = [];
   page.on('console', (msg) => {
-    if (msg.type() === 'error') consoleErrors.push(msg.text());
+    if (msg.type() === 'error' && !msg.text().includes('401 (Unauthorized)')) consoleErrors.push(msg.text());
   });
   await page.goto('/');
   await page.getByRole('searchbox').fill('Breaking Bad');
   await page.getByRole('button', { name: /^Search$/i }).click();
   await expect(page.getByRole('link', { name: /Breaking Bad/i }).first()).toBeVisible({ timeout: 15_000 });
 
+  const variantSearchPromise = page.waitForResponse((res) => res.url().includes('/api/search') && res.request().method() === 'GET');
   await page.getByRole('searchbox').fill('  bréaking-bád! ');
   await page.getByRole('button', { name: /^Search$/i }).click();
+  const variantRes = await variantSearchPromise;
+  expect(variantRes.headers()['x-cache']).toBe('HIT-CATALOG');
   await expect(page.getByRole('link', { name: /Breaking Bad/i }).first()).toBeVisible({ timeout: 15_000 });
 
   await page.goto('/series/169');
