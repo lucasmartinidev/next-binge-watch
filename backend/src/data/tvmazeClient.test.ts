@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { runWithTvmazeTracker } from './tvmazeCacheContext';
 import type { CachedEntry, UpsertTvmazeCacheInput } from './tvmazeCacheRepository';
 import type { TvmazeCacheEndpoint } from './tvmazeCacheTableMap';
 import { TvmazeClient } from './tvmazeClient';
@@ -56,21 +57,24 @@ describe('TvmazeClient & TvmazeHttp (UT-05)', () => {
     expect(upsert).toHaveBeenCalledTimes(1);
   });
 
-  it('UT-05: coalesces 5 concurrent normalized search requests into one upstream HTTP call', async () => {
+  it('UT-05: coalesces 5 concurrent normalized search requests into one upstream HTTP call and propagates cache outcome to all followers', async () => {
     const { store } = createMemoryStore();
+    const outcomes: string[] = [];
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify([{ score: 1, show: { id: 169, name: 'Breaking Bad', url: 'u' } }]), { status: 200 }),
     );
-    const client = new TvmazeClient({ baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(), fetchFn: fetchMock as unknown as typeof fetch });
-    const results = await Promise.all([
-      client.searchShows('Breaking Bad'),
-      client.searchShows('breaking bad'),
-      client.searchShows('BRÉAKING  BAD!'),
-      client.searchShows('breaking-bad'),
-      client.searchShows('  breaking bad  '),
-    ]);
+    const client = new TvmazeClient({
+      baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(),
+      fetchFn: fetchMock as unknown as typeof fetch, onCacheOutcome: (outcome) => outcomes.push(outcome),
+    });
+    const queries = ['Breaking Bad', 'breaking bad', 'BRÉAKING  BAD!', 'breaking-bad', '  breaking bad  '];
+    const tracked = await Promise.all(queries.map((q) => runWithTvmazeTracker(() => client.searchShows(q))));
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    for (const items of results) expect(items).toHaveLength(1);
+    expect(outcomes).toEqual(['miss', 'miss', 'miss', 'miss', 'miss']);
+    for (const entry of tracked) {
+      expect(entry.result).toHaveLength(1);
+      expect(entry.cacheStatus).toBe('MISS');
+    }
   });
 
   it('UT-05: serves stale-if-error on 503/timeout/429 and never caches 404 or 5xx responses', async () => {

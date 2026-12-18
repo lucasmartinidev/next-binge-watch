@@ -33,9 +33,14 @@ export type TvmazeGetRequest<T> = {
   transform?: (raw: T) => T;
 };
 
+type ResolvedFetch<T> = {
+  payload: T | null;
+  outcome: 'hit' | 'miss' | 'stale';
+};
+
 export class TvmazeHttp {
   private readonly fetchFn: typeof fetch;
-  private readonly inFlight = new Map<string, Promise<unknown>>();
+  private readonly inFlight = new Map<string, Promise<ResolvedFetch<unknown>>>();
 
   constructor(private readonly options: TvmazeHttpOptions) {
     this.fetchFn = options.fetchFn ?? fetch;
@@ -43,36 +48,35 @@ export class TvmazeHttp {
 
   async getJson<T>(request: TvmazeGetRequest<T>): Promise<T | null> {
     const flightKey = `${request.endpoint}:${request.cacheKey}`;
-    const existing = this.inFlight.get(flightKey);
+    const existing = this.inFlight.get(flightKey) as Promise<ResolvedFetch<T>> | undefined;
+    let pending: Promise<ResolvedFetch<T>>;
     if (existing) {
       logger.info('TVmaze request deduplicated', { endpoint: request.endpoint, cacheKey: flightKey });
-      return existing as Promise<T | null>;
+      pending = existing;
+    } else {
+      pending = this.resolveWithCache(request, flightKey).finally(() => {
+        this.inFlight.delete(flightKey);
+      });
+      this.inFlight.set(flightKey, pending);
     }
-    const pending = this.resolveWithCache(request, flightKey).finally(() => {
-      this.inFlight.delete(flightKey);
-    });
-    this.inFlight.set(flightKey, pending);
-    return pending;
+    const resolved = await pending;
+    recordTvmazeOutcome(resolved.outcome);
+    this.options.onCacheOutcome?.(resolved.outcome);
+    return resolved.payload;
   }
 
-  private async resolveWithCache<T>(request: TvmazeGetRequest<T>, flightKey: string): Promise<T | null> {
+  private async resolveWithCache<T>(request: TvmazeGetRequest<T>, flightKey: string): Promise<ResolvedFetch<T>> {
     const entry = await this.options.cacheStore.get<T>(request.endpoint, request.cacheKey);
     if (entry && !entry.isExpired) {
-      recordTvmazeOutcome('hit');
-      this.options.onCacheOutcome?.('hit');
-      return entry.payload;
+      return { payload: entry.payload, outcome: 'hit' };
     }
     try {
       const fresh = await this.fetchAndPersist(request);
-      recordTvmazeOutcome('miss');
-      this.options.onCacheOutcome?.('miss');
-      return fresh;
+      return { payload: fresh, outcome: 'miss' };
     } catch (error: unknown) {
       if (entry && this.isFallbackEligible(error)) {
         logger.warn('TVmaze stale cache fallback served', { endpoint: request.endpoint, cacheKey: flightKey });
-        recordTvmazeOutcome('stale');
-        this.options.onCacheOutcome?.('stale');
-        return entry.payload;
+        return { payload: entry.payload, outcome: 'stale' };
       }
       throw error;
     }
