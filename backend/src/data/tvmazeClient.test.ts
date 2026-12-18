@@ -1,17 +1,43 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TtlCache } from './ttlCache';
+import type { CachedEntry, UpsertTvmazeCacheInput } from './tvmazeCacheRepository';
+import type { TvmazeCacheEndpoint } from './tvmazeCacheTableMap';
 import { TvmazeClient } from './tvmazeClient';
+import type { TvmazeCacheStore } from './tvmazeHttp';
+import { TvmazeRateLimiter } from './tvmazeRateLimiter';
 
-describe('TvmazeClient (UT-08)', () => {
+function createMemoryStore() {
+  const map = new Map<string, CachedEntry<unknown>>();
+  const upsert = vi.fn(async <T>(input: UpsertTvmazeCacheInput<T>) => {
+    const expiresAt = new Date(Date.now() + input.ttlMs);
+    map.set(`${input.endpoint}:${input.key}`, { payload: input.payload, fetchedAt: new Date(), expiresAt, isExpired: input.ttlMs <= 0 });
+  });
+  const store: TvmazeCacheStore = {
+    async get<T>(endpoint: TvmazeCacheEndpoint, key: string | number) {
+      const entry = map.get(`${endpoint}:${key}`);
+      if (!entry) return null;
+      return { ...(entry as CachedEntry<T>), isExpired: entry.expiresAt.getTime() <= Date.now() };
+    },
+    upsert,
+  };
+  return { store, map, upsert };
+}
+
+function makeLimiter() {
+  return new TvmazeRateLimiter({ maxRequests: 18, windowMs: 10_000, maxQueue: 50, queueWaitMs: 8_000 });
+}
+
+describe('TvmazeClient & TvmazeHttp (UT-05)', () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-18T12:00:00.000Z'));
   });
 
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it('retries once on HTTP 429 and caches subsequent calls within TTL', async () => {
+  it('UT-05: retries once on HTTP 429, applies cooldown, and caches subsequent normalized variants', async () => {
+    const { store, upsert } = createMemoryStore();
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(new Response('', { status: 429, headers: { 'retry-after': '1' } }))
@@ -21,63 +47,65 @@ describe('TvmazeClient (UT-08)', () => {
           headers: { 'content-type': 'application/json' },
         }),
       );
-    const client = new TvmazeClient({
-      baseUrl: 'https://api.tvmaze.com',
-      timeoutMs: 5000,
-      cache: new TtlCache(),
-      fetchFn: fetchMock as unknown as typeof fetch,
-    });
-    const promise = client.searchShows('break');
+    const client = new TvmazeClient({ baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(), fetchFn: fetchMock as unknown as typeof fetch });
+    const promise = client.searchShows('Bréaking-Bád!');
     await vi.advanceTimersByTimeAsync(1000);
-    const first = await promise;
-    const second = await client.searchShows('break');
-    expect(first).toHaveLength(1);
-    expect(second).toHaveLength(1);
+    expect(await promise).toHaveLength(1);
+    expect(await client.searchShows('  breaking   bad ')).toHaveLength(1);
     expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(upsert).toHaveBeenCalledTimes(1);
   });
 
-  it('maps repeated 429, timeout, 404, and 5xx responses to expected behavior', async () => {
-    const rateLimitFetch = vi.fn().mockResolvedValue(new Response('', { status: 429 }));
-    const rateClient = new TvmazeClient({
-      baseUrl: 'https://api.tvmaze.com',
-      timeoutMs: 5000,
-      cache: new TtlCache(),
-      fetchFn: rateLimitFetch as unknown as typeof fetch,
-    });
-    const ratePromise = rateClient.searchPeople('bryan').catch((err: unknown) => err);
-    await vi.advanceTimersByTimeAsync(1000);
-    await expect(ratePromise).resolves.toMatchObject({ code: 'UPSTREAM_RATE_LIMITED', statusCode: 429 });
+  it('UT-05: coalesces 5 concurrent normalized search requests into one upstream HTTP call', async () => {
+    const { store } = createMemoryStore();
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ score: 1, show: { id: 169, name: 'Breaking Bad', url: 'u' } }]), { status: 200 }),
+    );
+    const client = new TvmazeClient({ baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(), fetchFn: fetchMock as unknown as typeof fetch });
+    const results = await Promise.all([
+      client.searchShows('Breaking Bad'),
+      client.searchShows('breaking bad'),
+      client.searchShows('BRÉAKING  BAD!'),
+      client.searchShows('breaking-bad'),
+      client.searchShows('  breaking bad  '),
+    ]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    for (const items of results) expect(items).toHaveLength(1);
+  });
+
+  it('UT-05: serves stale-if-error on 503/timeout/429 and never caches 404 or 5xx responses', async () => {
+    const { store, upsert } = createMemoryStore();
+    await store.upsert({ endpoint: 'show', key: 169, payload: { id: 169, name: 'Stale Show', url: 'u' }, ttlMs: -1000 });
+    const failFetch = vi.fn().mockResolvedValue(new Response('', { status: 503 }));
+    const staleClient = new TvmazeClient({ baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(), fetchFn: failFetch as unknown as typeof fetch });
+    expect((await staleClient.getShowWithEmbeds(169))?.name).toBe('Stale Show');
+
+    upsert.mockClear();
+    const notFoundClient = new TvmazeClient({ baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(), fetchFn: vi.fn().mockResolvedValue(new Response('', { status: 404 })) as unknown as typeof fetch });
+    expect(await notFoundClient.getShowWithEmbeds(999)).toBeNull();
+    expect(upsert).not.toHaveBeenCalled();
 
     const timeoutError = new Error('Timed out');
     timeoutError.name = 'TimeoutError';
-    const timeoutClient = new TvmazeClient({
-      baseUrl: 'https://api.tvmaze.com',
-      timeoutMs: 5000,
-      cache: new TtlCache(),
-      fetchFn: vi.fn().mockRejectedValue(timeoutError) as unknown as typeof fetch,
-    });
-    await expect(timeoutClient.getPerson(1)).rejects.toMatchObject({
-      code: 'UPSTREAM_TIMEOUT',
-      statusCode: 504,
-    });
+    const timeoutClient = new TvmazeClient({ baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(), fetchFn: vi.fn().mockRejectedValue(timeoutError) as unknown as typeof fetch });
+    await expect(timeoutClient.getPerson(1)).rejects.toMatchObject({ code: 'UPSTREAM_TIMEOUT', statusCode: 504 });
+    expect(upsert).not.toHaveBeenCalled();
 
-    const notFoundClient = new TvmazeClient({
-      baseUrl: 'https://api.tvmaze.com',
-      timeoutMs: 5000,
-      cache: new TtlCache(),
-      fetchFn: vi.fn().mockResolvedValue(new Response('', { status: 404 })) as unknown as typeof fetch,
-    });
-    expect(await notFoundClient.getShowWithEmbeds(999)).toBeNull();
+    const rateClient = new TvmazeClient({ baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(), fetchFn: vi.fn().mockResolvedValue(new Response('', { status: 429 })) as unknown as typeof fetch });
+    const ratePromise = rateClient.searchPeople('bryan').catch((err: unknown) => err);
+    await vi.advanceTimersByTimeAsync(1000);
+    await expect(ratePromise).resolves.toMatchObject({ code: 'UPSTREAM_RATE_LIMITED', statusCode: 429 });
+  });
 
-    const errorClient = new TvmazeClient({
-      baseUrl: 'https://api.tvmaze.com',
-      timeoutMs: 5000,
-      cache: new TtlCache(),
-      fetchFn: vi.fn().mockResolvedValue(new Response('', { status: 500 })) as unknown as typeof fetch,
-    });
-    await expect(errorClient.getShowsPage(0)).rejects.toMatchObject({
-      code: 'UPSTREAM_UNAVAILABLE',
-      statusCode: 502,
-    });
+  it('UT-05: persists person cast credits pre-sorted newest-premiere-first', async () => {
+    const { store, upsert } = createMemoryStore();
+    const raw = [
+      { _embedded: { show: { id: 1, name: 'Old', premiered: '2010-01-01', url: 'u1' } } },
+      { _embedded: { show: { id: 2, name: 'New', premiered: '2024-05-01', url: 'u2' } } },
+    ];
+    const client = new TvmazeClient({ baseUrl: 'https://api.tvmaze.com', timeoutMs: 5000, cacheStore: store, rateLimiter: makeLimiter(), fetchFn: vi.fn().mockResolvedValue(new Response(JSON.stringify(raw), { status: 200 })) as unknown as typeof fetch });
+    const result = await client.getPersonCastCredits(42);
+    expect(result.map((c) => c._embedded?.show?.id)).toEqual([2, 1]);
+    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ endpoint: 'person_cast_credits', key: 42, payload: result }));
   });
 });

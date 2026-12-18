@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express, { type Express, type Router } from 'express';
+import type { TvmazeCacheConfig } from './config/tvmazeCacheConfig';
 import type { DatabaseClient } from './data/database';
 import { registerApiRouters } from './registerApiRouters';
 import { errorMiddleware } from './routes/errorMiddleware';
@@ -16,6 +17,7 @@ export type AppDependencies = {
   db: DatabaseClient;
   tvmazeBaseUrl?: string;
   tvmazeTimeoutMs?: number;
+  tvmazeCache?: TvmazeCacheConfig;
   fetchFn?: typeof fetch;
   extraRouters?: Router[];
   auth?: AppAuthOptions;

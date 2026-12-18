@@ -1,13 +1,15 @@
 import type { Express } from 'express';
 import type { AppDependencies } from './app';
+import { loadTvmazeCacheConfig } from './config/tvmazeCacheConfig';
 import { ListMembershipRepository } from './data/listMembershipRepository';
 import { PreferencesRepository } from './data/preferencesRepository';
 import { SeriesAvailabilityRepository } from './data/seriesAvailabilityRepository';
 import { SessionRepository } from './data/sessionRepository';
 import { StreamingServiceRepository } from './data/streamingServiceRepository';
 import { SubscriptionRepository } from './data/subscriptionRepository';
-import { TtlCache } from './data/ttlCache';
+import { TvmazeCacheRepository } from './data/tvmazeCacheRepository';
 import { TvmazeClient } from './data/tvmazeClient';
+import { TvmazeRateLimiter } from './data/tvmazeRateLimiter';
 import { UserListRepository } from './data/userListRepository';
 import { mountSocialRouters } from './mountSocialRouters';
 import { UserRepository } from './data/userRepository';
@@ -64,7 +66,22 @@ function mountStreamingRouters(app: Express, deps: AppDependencies, ctx: { watch
 }
 
 export function registerApiRouters(app: Express, deps: AppDependencies): void {
-  const tvmazeClient = new TvmazeClient({ baseUrl: deps.tvmazeBaseUrl ?? DEFAULT_TVMAZE_URL, timeoutMs: deps.tvmazeTimeoutMs ?? DEFAULT_TIMEOUT_MS, cache: new TtlCache(), fetchFn: deps.fetchFn });
+  const cacheConfig = deps.tvmazeCache ?? loadTvmazeCacheConfig();
+  const rateLimiter = new TvmazeRateLimiter({
+    maxRequests: cacheConfig.rateLimitMax,
+    windowMs: cacheConfig.rateLimitWindowMs,
+    maxQueue: cacheConfig.rateLimitMaxQueue,
+    queueWaitMs: cacheConfig.rateLimitQueueWaitMs,
+  });
+  const tvmazeClient = new TvmazeClient({
+    baseUrl: deps.tvmazeBaseUrl ?? DEFAULT_TVMAZE_URL,
+    timeoutMs: deps.tvmazeTimeoutMs ?? DEFAULT_TIMEOUT_MS,
+    cacheStore: new TvmazeCacheRepository(deps.db),
+    rateLimiter,
+    searchTtlMs: cacheConfig.searchTtlMs,
+    entityTtlMs: cacheConfig.entityTtlMs,
+    fetchFn: deps.fetchFn,
+  });
   const passwordService = new PasswordService(deps.auth?.saltPepper ?? 'dev-pepper', deps.auth?.bcryptRounds ?? 10);
   const userRepo = new UserRepository(deps.db);
   const sessionRepo = new SessionRepository(deps.db);

@@ -1,16 +1,19 @@
 import type { Server } from 'node:http';
 import { loadEnv } from './config/env';
 import { logger } from './config/logger';
+import { CacheCleanupScheduler } from './data/cacheCleanupScheduler';
 import { closeDatabase, createDatabase, type DatabaseClient } from './data/database';
+import { TvmazeCacheRepository } from './data/tvmazeCacheRepository';
 import { createApp } from './app';
 
 const SHUTDOWN_DEADLINE_MS = 10_000;
 
-function registerShutdownHandlers(server: Server, db: DatabaseClient): void {
+function registerShutdownHandlers(server: Server, db: DatabaseClient, cleanup: CacheCleanupScheduler): void {
   let shuttingDown = false;
   async function shutdown(signal: string): Promise<void> {
     if (shuttingDown) return;
     shuttingDown = true;
+    cleanup.stop();
     logger.info('Shutdown signal received', { signal });
     const forceExitTimer = setTimeout(() => {
       logger.error('Shutdown deadline exceeded');
@@ -33,10 +36,18 @@ function registerShutdownHandlers(server: Server, db: DatabaseClient): void {
 async function start(): Promise<void> {
   const env = loadEnv();
   const db = await createDatabase(env.databaseUrl);
+  const tvmazeCacheRepo = new TvmazeCacheRepository(db);
+  const cleanup = new CacheCleanupScheduler({
+    intervalMs: env.tvmazeCache.cleanupIntervalMs,
+    staleRetentionMs: env.tvmazeCache.staleRetentionMs,
+    purgeTvmazeExpired: (retentionMs) => tvmazeCacheRepo.purgeExpired(retentionMs),
+  });
+  cleanup.start();
   const app = createApp({
     db,
     tvmazeBaseUrl: env.tvmazeBaseUrl,
     tvmazeTimeoutMs: env.tvmazeTimeoutMs,
+    tvmazeCache: env.tvmazeCache,
     auth: {
       sessionTtlDays: env.auth.sessionTtlDays,
       saltPepper: env.auth.saltPepper,
@@ -47,7 +58,7 @@ async function start(): Promise<void> {
   const server = app.listen(env.port, () => {
     logger.info('Backend server started', { port: env.port });
   });
-  registerShutdownHandlers(server, db);
+  registerShutdownHandlers(server, db, cleanup);
 }
 
 void start().catch((error: unknown) => {
