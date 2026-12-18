@@ -2,7 +2,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Create PostgreSQL JSONB migration for all 9 TVmaze cache tables and update test database reset
+- [x] 1.0 Create PostgreSQL JSONB migration for all 9 TVmaze cache tables and update test database reset
 - [ ] 2.0 Implement search query normalization/hashing, TVmaze credit pre-sorting, and cache `.env` config
 - [ ] 3.0 Implement proactive outbound `TvmazeRateLimiter` with bounded FIFO queue and global 429 cooldown
 - [ ] 4.0 Implement `TvmazeCacheRepository` and `CacheCleanupScheduler` for PostgreSQL JSONB persistence and purging
