@@ -26,8 +26,9 @@ export function createSearchRouter(searchService: SearchService): Router {
     const query = parseSearchQuery(req.query.q);
     const type = parseSearchType(req.query.type);
     const locale = extractRequestLocale(req);
-    const result = await searchService.search({ query, type, locale, userId: req.auth?.user.id });
-    res.json(result);
+    const result = await searchService.searchWithCache({ query, type, locale, userId: req.auth?.user.id });
+    res.setHeader('X-Cache', result.cacheStatus);
+    res.json(result.data);
   });
   return router;
 }

@@ -4,6 +4,7 @@ import { logger } from './config/logger';
 import { CacheCleanupScheduler } from './data/cacheCleanupScheduler';
 import { closeDatabase, createDatabase, type DatabaseClient } from './data/database';
 import { TvmazeCacheRepository } from './data/tvmazeCacheRepository';
+import { UserResponseCacheRepository } from './data/userResponseCacheRepository';
 import { createApp } from './app';
 
 const SHUTDOWN_DEADLINE_MS = 10_000;
@@ -37,10 +38,12 @@ async function start(): Promise<void> {
   const env = loadEnv();
   const db = await createDatabase(env.databaseUrl);
   const tvmazeCacheRepo = new TvmazeCacheRepository(db);
+  const userCacheRepo = new UserResponseCacheRepository(db);
   const cleanup = new CacheCleanupScheduler({
     intervalMs: env.tvmazeCache.cleanupIntervalMs,
     staleRetentionMs: env.tvmazeCache.staleRetentionMs,
     purgeTvmazeExpired: (retentionMs) => tvmazeCacheRepo.purgeExpired(retentionMs),
+    purgeUserExpired: () => userCacheRepo.purgeExpired(),
   });
   cleanup.start();
   const app = createApp({

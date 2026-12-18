@@ -9,8 +9,9 @@ export function createSeriesRouter(seriesService: SeriesService): Router {
     const id = parsePositiveIntParam(req.params.id);
     const locale = extractRequestLocale(req);
     const viewer = req.auth ? { id: req.auth.user.id, role: req.auth.user.role } : undefined;
-    const profile = await seriesService.getSeriesProfile({ id, locale, viewer });
-    res.json(profile);
+    const result = await seriesService.getSeriesProfileWithCache({ id, locale, viewer });
+    res.setHeader('X-Cache', result.cacheStatus);
+    res.json(result.data);
   });
   return router;
 }

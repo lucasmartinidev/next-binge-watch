@@ -27,6 +27,7 @@ function createCorsMiddleware(allowedOrigins: string[], isProduction: boolean) {
   const allowed = new Set(allowedOrigins);
   return cors({
     credentials: true,
+    exposedHeaders: ['X-Cache'],
     origin(origin, callback) {
       if (!origin || allowed.has(origin)) return callback(null, true);
       if (!isProduction && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return callback(null, true);
