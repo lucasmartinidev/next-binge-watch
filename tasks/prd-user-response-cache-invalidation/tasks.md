@@ -2,7 +2,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Create migration for the 3 user response JSONB tables (with GIN indexes), cache types, `.env` TTL, and test DB reset
+- [x] 1.0 Create migration for the 3 user response JSONB tables (with GIN indexes), cache types, `.env` TTL, and test DB reset
 - [ ] 2.0 Implement `UserResponseCacheRepository` and `UserCacheInvalidator` with surgical GIN invalidation and purging
 - [ ] 3.0 Integrate Layer 2 read-through/write-through caching, daily rollover, and `partialData` guard into Search, Series, and Person services
 - [ ] 4.0 Wire surgical delete-on-write invalidation into all 8 backend mutation domains

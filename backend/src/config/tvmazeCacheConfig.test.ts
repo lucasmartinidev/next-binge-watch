@@ -7,6 +7,7 @@ describe('tvmazeCacheConfig (UT-03)', () => {
     expect(config).toEqual({
       searchTtlMs: 259_200_000,
       entityTtlMs: 604_800_000,
+      userResponseTtlMs: 604_800_000,
       staleRetentionMs: 2_592_000_000,
       cleanupIntervalMs: 21_600_000,
       rateLimitMax: 18,
