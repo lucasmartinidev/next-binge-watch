@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { logger } from '../config/logger';
 import { toPublicUser } from '../data/userRepository';
 import type { AuthUser } from '../types/auth';
+import type { UserCacheInvalidator } from '../types/cache';
 import { AppError } from '../types/error';
 import type { CreateStoredUserInput, CreateUserServiceInput, DeleteUserServiceInput, StoredUser, UpdateStoredUserPatch, UpdateUserServiceInput } from '../types/user';
 import type { PasswordService } from './passwordService';
@@ -26,6 +27,8 @@ export type UserManagementDeps = {
   userRepo: ManagedUserStore;
   sessionRepo: ManagedSessionStore;
   passwordService: PasswordService;
+  cacheInvalidator?: UserCacheInvalidator;
+  listContributedSeriesIds?: (userId: string) => Promise<number[]>;
 };
 
 export class UserManagementService {
@@ -74,6 +77,9 @@ export class UserManagementService {
     if (input.isActive === false) {
       await this.deps.sessionRepo.deleteAllForUser(targetId);
     }
+    if (role !== undefined && role !== existing.role) {
+      await this.deps.cacheInvalidator?.onUserRoleChanged(targetId);
+    }
     logger.info('Admin updated user', { actorUserId: input.actorUserId, targetUserId: targetId });
     return toPublicUser(updated);
   }
@@ -86,7 +92,9 @@ export class UserManagementService {
     const existing = await this.deps.userRepo.findById(targetId);
     if (!existing) throw new AppError('NOT_FOUND', 'users.notFound');
     await this.assertAdminInvariant(existing, 'USER', false);
+    const contributedSeriesIds = this.deps.listContributedSeriesIds ? await this.deps.listContributedSeriesIds(targetId) : [];
     await this.deps.userRepo.deleteById(targetId);
+    await this.deps.cacheInvalidator?.onUserDeleted(targetId, contributedSeriesIds);
     logger.info('Admin deleted user', { actorUserId: input.actorUserId, targetUserId: targetId });
   }
 

@@ -4,6 +4,7 @@ import type { TvmazeClient } from '../data/tvmazeClient';
 import type { StoredUserList } from '../data/userListMapper';
 import type { UserListRepository } from '../data/userListRepository';
 import type { WatchedEpisodeRepository } from '../data/watchedEpisodeRepository';
+import type { UserCacheInvalidator } from '../types/cache';
 import { AppError } from '../types/error';
 import type { CreateListInput, ListDetailResponse, ListEntityType, UpdateListInput, UserListSummary, UserListsResponse } from '../types/list';
 import type { Locale } from '../types/locale';
@@ -21,7 +22,11 @@ export type UserListServiceDeps = {
 export type UpdateListCommand = { userId: string; listId: string; patch: UpdateListInput & { entityType?: unknown }; locale: Locale };
 
 export class UserListService {
+  private cacheInvalidator?: UserCacheInvalidator;
+
   constructor(private readonly deps: UserListServiceDeps) {}
+
+  withCacheInvalidator(invalidator: UserCacheInvalidator): this { this.cacheInvalidator = invalidator; return this; }
 
   async listAll(input: { userId: string; type?: ListEntityType; tag?: string; locale: Locale }): Promise<UserListsResponse> {
     const all = await this.deps.userListRepo.listAllWithCounts(input.userId);
@@ -65,13 +70,16 @@ export class UserListService {
     if (existing.isSystem) return this.updatePrimaryList(existing, input);
     const patch = buildCustomListPatch(input.patch);
     if (patch.name && (await this.deps.userListRepo.findByLowerName(input.userId, patch.name.toLowerCase(), existing.id))) throw new AppError('CONFLICT', 'lists.nameTaken');
-    return toUserListSummary((await this.deps.userListRepo.update(input.userId, existing.id, patch)) ?? existing, input.locale);
+    const updated = toUserListSummary((await this.deps.userListRepo.update(input.userId, existing.id, patch)) ?? existing, input.locale);
+    await this.cacheInvalidator?.onUserListMetadataChanged(input.userId);
+    return updated;
   }
 
   async deleteCustomList(input: { userId: string; listId: string }): Promise<void> {
     const existing = await this.requireList(input.userId, input.listId);
     if (existing.isSystem) throw new AppError('FORBIDDEN', 'lists.primaryProtected');
     await this.deps.userListRepo.deleteCustomById(input.userId, existing.id);
+    await this.cacheInvalidator?.onUserListMetadataChanged(input.userId);
   }
 
   async removeItemFromCustomList(input: { userId: string; listId: string; itemId: number }): Promise<void> {
@@ -81,13 +89,17 @@ export class UserListService {
       ? await this.deps.membershipRepo.removeSeriesFromCustomList(input.userId, existing.id, input.itemId)
       : await this.deps.membershipRepo.removePersonFromCustomList(input.userId, existing.id, input.itemId);
     if (!removed) throw new AppError('NOT_FOUND', 'lists.itemNotFound');
+    if (existing.entityType === 'series') await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: input.userId, seriesId: input.itemId, affectsBadges: true });
+    else await this.cacheInvalidator?.onPersonListMembershipChanged(input.userId, input.itemId);
   }
 
   private async updatePrimaryList(existing: StoredUserList, input: UpdateListCommand): Promise<UserListSummary> {
     if (input.patch.name !== undefined || input.patch.description !== undefined || input.patch.tags !== undefined) throw new AppError('FORBIDDEN', 'lists.primaryProtected');
     const icon = input.patch.icon !== undefined ? validateListIcon(input.patch.icon) : undefined;
     const color = input.patch.color !== undefined ? validateListColor(input.patch.color) : undefined;
-    return toUserListSummary((await this.deps.userListRepo.update(input.userId, existing.id, { icon, color })) ?? existing, input.locale);
+    const updated = toUserListSummary((await this.deps.userListRepo.update(input.userId, existing.id, { icon, color })) ?? existing, input.locale);
+    await this.cacheInvalidator?.onUserListMetadataChanged(input.userId);
+    return updated;
   }
 
   private async requireList(userId: string, listId: string): Promise<StoredUserList> {

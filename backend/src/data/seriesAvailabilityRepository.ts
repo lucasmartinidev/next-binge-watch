@@ -88,4 +88,12 @@ export class SeriesAvailabilityRepository implements SeriesAvailabilityStore {
     );
     return (res.rowCount ?? 0) > 0;
   }
+
+  async listContributedSeriesIds(userId: string): Promise<number[]> {
+    const res = await this.db.query<{ series_id: number }>(
+      'SELECT DISTINCT series_id FROM series_streaming_availability WHERE created_by_user_id = $1',
+      [userId],
+    );
+    return res.rows.map((row) => Number(row.series_id));
+  }
 }
