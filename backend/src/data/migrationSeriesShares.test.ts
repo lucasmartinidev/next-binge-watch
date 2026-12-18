@@ -47,7 +47,7 @@ describe('Series Shares Migration (IT-01)', () => {
   });
 
   it('IT-01: rolls back cleanly with down and restores series_shares on up', async () => {
-    await runTestMigration('down', 1);
+    await runTestMigration('down', 2);
     try {
       expect((await db.query("SELECT to_regclass('public.series_shares') AS tbl")).rows[0].tbl).toBeNull();
     } finally {

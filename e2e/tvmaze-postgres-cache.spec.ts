@@ -1,0 +1,23 @@
+import { expect, test } from '@playwright/test';
+
+test('E2E-01: accent/case-variant searches and Series/Person profile reloads reuse Postgres cache cleanly', async ({ page }) => {
+  const consoleErrors: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('Breaking Bad');
+  await page.getByRole('button', { name: /^Search$/i }).click();
+  await expect(page.getByRole('link', { name: /Breaking Bad/i }).first()).toBeVisible({ timeout: 15_000 });
+
+  await page.getByRole('searchbox').fill('  bréaking-bád! ');
+  await page.getByRole('button', { name: /^Search$/i }).click();
+  await expect(page.getByRole('link', { name: /Breaking Bad/i }).first()).toBeVisible({ timeout: 15_000 });
+
+  await page.goto('/series/169');
+  await expect(page.getByRole('heading', { level: 1, name: /Breaking Bad/i })).toBeVisible({ timeout: 15_000 });
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1, name: /Breaking Bad/i })).toBeVisible({ timeout: 15_000 });
+
+  expect(consoleErrors).toEqual([]);
+});
