@@ -4,6 +4,7 @@ import { logger } from '../config/logger';
 import { loadTimezoneConfig } from '../config/timezoneConfig';
 import type { WatchStreamingStore } from '../data/watchStreamingRepository';
 import type { WatchlistRepository } from '../data/watchlistRepository';
+import type { UserCacheInvalidator } from '../types/cache';
 import { AppError } from '../types/error';
 import type { StreamingServiceStore } from '../types/streamingService';
 import type { CreateStoredWatchStreamingInput, SeriesWatchStreaming } from '../types/watchStreaming';
@@ -26,23 +27,17 @@ export type WatchStreamingServiceDeps = {
 export class WatchStreamingService {
   private readonly now: () => Date;
   private readonly timeZone: string;
+  private cacheInvalidator?: UserCacheInvalidator;
 
   constructor(private readonly deps: WatchStreamingServiceDeps) {
     this.now = deps.now ?? (() => new Date());
     this.timeZone = deps.timeZone ?? loadTimezoneConfig();
   }
 
-  private today(): string {
-    return getTodayCalendarDate(this.now(), this.timeZone);
-  }
-
-  listForSeries(userId: string, seriesId: number): Promise<SeriesWatchStreaming[]> {
-    return this.deps.store.listBySeriesForUser(userId, seriesId);
-  }
-
-  getSeriesWatchStreamingsMap(userId: string, seriesIds: number[]): Promise<Map<number, SeriesWatchStreaming[]>> {
-    return this.deps.store.listBySeriesIdsForUser(userId, seriesIds);
-  }
+  withCacheInvalidator(invalidator: UserCacheInvalidator): this { this.cacheInvalidator = invalidator; return this; }
+  private today(): string { return getTodayCalendarDate(this.now(), this.timeZone); }
+  listForSeries(userId: string, seriesId: number): Promise<SeriesWatchStreaming[]> { return this.deps.store.listBySeriesForUser(userId, seriesId); }
+  getSeriesWatchStreamingsMap(userId: string, seriesIds: number[]): Promise<Map<number, SeriesWatchStreaming[]>> { return this.deps.store.listBySeriesIdsForUser(userId, seriesIds); }
 
   async prepareAtomicCreate(command: CreateWatchStreamingCommand): Promise<CreateStoredWatchStreamingInput> {
     const validated = validateCreateWatchStreamingPayload(command.payload, this.today());
@@ -53,14 +48,14 @@ export class WatchStreamingService {
   }
 
   private logMutation(message: string, userId: string, entry: SeriesWatchStreaming): void {
-    logger.info(message, {
-      userId, seriesId: entry.seriesId, entryId: entry.id,
-      streamingServiceId: entry.streamingServiceId, watchStatus: entry.watchStatus,
-    });
+    logger.info(message, { userId, seriesId: entry.seriesId, entryId: entry.id, streamingServiceId: entry.streamingServiceId, watchStatus: entry.watchStatus });
   }
 
   async createInTransaction(input: CreateStoredWatchStreamingInput, dbClient?: PoolClient): Promise<SeriesWatchStreaming> {
     const created = await this.deps.store.create(input, dbClient);
+    if (!dbClient) {
+      await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: input.userId, seriesId: created.seriesId, affectsBadges: false });
+    }
     this.logMutation('User added series watch streaming', input.userId, created);
     return created;
   }
@@ -81,6 +76,7 @@ export class WatchStreamingService {
     const input = buildWatchStreamingUpdateTuple(command, existing, { streamingServiceId, today: this.today() });
     const updated = await this.deps.store.update(input);
     if (!updated) throw new AppError('NOT_FOUND', 'watchStreamings.notFound');
+    await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: command.userId, seriesId: updated.seriesId, affectsBadges: false });
     this.logMutation('User updated series watch streaming', command.userId, updated);
     return updated;
   }
@@ -91,6 +87,7 @@ export class WatchStreamingService {
     if (!existing) throw new AppError('NOT_FOUND', 'watchStreamings.notFound');
     const deleted = await this.deps.store.deleteForUser(command.userId, command.seriesId, entryId);
     if (!deleted) throw new AppError('NOT_FOUND', 'watchStreamings.notFound');
+    await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: command.userId, seriesId: existing.seriesId, affectsBadges: false });
     this.logMutation('User deleted series watch streaming', command.userId, existing);
   }
 }

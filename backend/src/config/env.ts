@@ -1,5 +1,6 @@
 import { loadAuthConfig, type AuthConfig } from './authConfig';
 import { expandEnvValue, loadDotenv } from './envLoader';
+import { loadTvmazeCacheConfig, type TvmazeCacheConfig } from './tvmazeCacheConfig';
 
 loadDotenv();
 
@@ -16,6 +17,7 @@ export type AppEnv = {
   databaseUrl: string;
   tvmazeBaseUrl: string;
   tvmazeTimeoutMs: number;
+  tvmazeCache: TvmazeCacheConfig;
   auth: AuthConfig;
 };
 
@@ -55,5 +57,6 @@ export function loadEnv(): AppEnv {
   const tvmazeBaseUrl = (process.env.TVMAZE_BASE_URL?.trim() || DEFAULT_TVMAZE_BASE_URL).replace(/\/+$/, '');
   const tvmazeTimeoutMs = parsePositiveInteger(process.env.TVMAZE_TIMEOUT_MS, DEFAULT_TVMAZE_TIMEOUT_MS, 'TVMAZE_TIMEOUT_MS');
   const auth = loadAuthConfig();
-  return { port, databaseUrl, tvmazeBaseUrl, tvmazeTimeoutMs, auth };
+  const tvmazeCache = loadTvmazeCacheConfig();
+  return { port, databaseUrl, tvmazeBaseUrl, tvmazeTimeoutMs, tvmazeCache, auth };
 }

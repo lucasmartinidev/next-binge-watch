@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { logger } from '../config/logger';
+import type { UserCacheInvalidator } from '../types/cache';
 import { AppError } from '../types/error';
 import type {
   AdminListStreamingServicesQuery,
@@ -38,7 +39,7 @@ function buildUpdatePatch(command: UpdateStreamingServiceCommand): UpdateStoredS
 }
 
 export class StreamingServiceService {
-  constructor(private readonly store: StreamingServiceStore) {}
+  constructor(private readonly store: StreamingServiceStore, private readonly cacheInvalidator?: UserCacheInvalidator) {}
 
   async listActive(): Promise<StreamingService[]> {
     return this.store.listActive();
@@ -76,6 +77,7 @@ export class StreamingServiceService {
     }
     const updated = await this.store.update(serviceId, patch);
     if (!updated) throw new AppError('NOT_FOUND', 'streamingServices.notFound');
+    await this.cacheInvalidator?.onGlobalStreamingServiceChanged();
     logger.info('Admin updated streaming service', {
       actorUserId: command.actorUserId,
       streamingServiceId: updated.id,
@@ -88,6 +90,7 @@ export class StreamingServiceService {
     const serviceId = validateServiceId(command.serviceId);
     const deleted = await this.store.deleteById(serviceId);
     if (!deleted) throw new AppError('NOT_FOUND', 'streamingServices.notFound');
+    await this.cacheInvalidator?.onGlobalStreamingServiceChanged();
     logger.info('Admin deleted streaming service', { actorUserId: command.actorUserId, streamingServiceId: serviceId });
   }
 }

@@ -3,29 +3,24 @@ import { logger } from '../config/logger';
 import { loadTimezoneConfig } from '../config/timezoneConfig';
 import type { SeriesAvailabilityStore } from '../data/seriesAvailabilityRepository';
 import type { TvmazeClient } from '../data/tvmazeClient';
+import type { UserCacheInvalidator } from '../types/cache';
 import { AppError } from '../types/error';
 import type { AvailabilityViewer, SeriesStreamingAvailability } from '../types/seriesAvailability';
 import type { StreamingServiceStore } from '../types/streamingService';
 import { getTodayCalendarDate } from './calendarDate';
 import { canManageAvailability, presentSeriesAvailability, sortSeriesAvailability } from './seriesAvailabilityOrdering';
 import {
-  buildAvailabilityUpdateTuple,
-  hasSeriesAvailabilityUpdateFields,
-  resolveNextAvailabilityServiceId,
-  type CreateSeriesAvailabilityCommand,
-  type DeleteSeriesAvailabilityCommand,
-  type ListSeriesAvailabilityCommand,
-  type UpdateSeriesAvailabilityCommand,
+  buildAvailabilityUpdateTuple, hasSeriesAvailabilityUpdateFields, resolveNextAvailabilityServiceId,
+  type CreateSeriesAvailabilityCommand, type DeleteSeriesAvailabilityCommand,
+  type ListSeriesAvailabilityCommand, type UpdateSeriesAvailabilityCommand,
 } from './seriesAvailabilityUpdateHelper';
 import { validateCountryCode, validateCreateSeriesAvailabilityPayload } from './seriesAvailabilityValidation';
 import { validateUuid } from './userValidation';
 
 export type SeriesAvailabilityServiceDeps = {
-  store: SeriesAvailabilityStore;
-  streamingServiceStore: StreamingServiceStore;
-  tvmaze: Pick<TvmazeClient, 'getShowWithEmbeds'>;
-  now?: () => Date;
-  timeZone?: string;
+  store: SeriesAvailabilityStore; streamingServiceStore: StreamingServiceStore;
+  tvmaze: Pick<TvmazeClient, 'getShowWithEmbeds'>; cacheInvalidator?: UserCacheInvalidator;
+  now?: () => Date; timeZone?: string;
 };
 
 export class SeriesAvailabilityService {
@@ -37,18 +32,12 @@ export class SeriesAvailabilityService {
     this.timeZone = deps.timeZone ?? loadTimezoneConfig();
   }
 
-  private today(): string {
-    return getTodayCalendarDate(this.now(), this.timeZone);
-  }
+  private today(): string { return getTodayCalendarDate(this.now(), this.timeZone); }
 
   private logMutation(message: string, actor: AvailabilityViewer, entry: SeriesStreamingAvailability): void {
     logger.info(message, {
-      actorUserId: actor.id,
-      actorRole: actor.role,
-      seriesId: entry.seriesId,
-      entryId: entry.id,
-      streamingServiceId: entry.streamingServiceId,
-      countryCode: entry.countryCode,
+      actorUserId: actor.id, actorRole: actor.role, seriesId: entry.seriesId,
+      entryId: entry.id, streamingServiceId: entry.streamingServiceId, countryCode: entry.countryCode,
     });
   }
 
@@ -68,6 +57,7 @@ export class SeriesAvailabilityService {
     if (!service) throw new AppError('NOT_FOUND', 'streamingServices.notFound');
     if (!service.isActive) throw new AppError('VALIDATION_ERROR', 'seriesAvailability.serviceInactive');
     const stored = await this.deps.store.create({ id: randomUUID(), seriesId: command.seriesId, ...validated, createdByUserId: command.actor.id });
+    await this.deps.cacheInvalidator?.onSeriesAvailabilityChanged(command.seriesId);
     const entry = presentSeriesAvailability(stored, { today: this.today(), viewer: command.actor });
     this.logMutation('User added series streaming availability', command.actor, entry);
     return entry;
@@ -82,6 +72,7 @@ export class SeriesAvailabilityService {
     const serviceId = await resolveNextAvailabilityServiceId(command.streamingServiceId, existing.streamingServiceId, this.deps.streamingServiceStore);
     const updated = await this.deps.store.update(buildAvailabilityUpdateTuple(command, existing, serviceId));
     if (!updated) throw new AppError('NOT_FOUND', 'seriesAvailability.notFound');
+    await this.deps.cacheInvalidator?.onSeriesAvailabilityChanged(command.seriesId);
     const entry = presentSeriesAvailability(updated, { today: this.today(), viewer: command.actor });
     this.logMutation('User updated series streaming availability', command.actor, entry);
     return entry;
@@ -94,6 +85,7 @@ export class SeriesAvailabilityService {
     if (!canManageAvailability(existing.createdByUserId, command.actor)) throw new AppError('FORBIDDEN', 'seriesAvailability.forbidden');
     const deleted = await this.deps.store.deleteById(command.seriesId, entryId);
     if (!deleted) throw new AppError('NOT_FOUND', 'seriesAvailability.notFound');
+    await this.deps.cacheInvalidator?.onSeriesAvailabilityChanged(command.seriesId);
     const entry = presentSeriesAvailability(existing, { today: this.today(), viewer: command.actor });
     this.logMutation('User deleted series streaming availability', command.actor, entry);
   }

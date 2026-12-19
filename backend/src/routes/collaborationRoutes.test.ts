@@ -3,8 +3,9 @@ import type { Express } from 'express';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../app';
+import { loadTvmazeCacheConfig } from '../config/tvmazeCacheConfig';
 import { closeDatabase, type DatabaseClient } from '../data/database';
-import { openTestDatabase } from '../data/testDatabase';
+import { openTestDatabase, resetTestDatabase } from '../data/testDatabase';
 import { signInAs, signInAsAdmin } from './routeTestAuth';
 
 async function createUserAndSignIn(app: Express, adminCookie: string, username: string, email: string) {
@@ -84,7 +85,12 @@ describe('Collaborations HTTP integration (IT-01 to IT-05)', () => {
   });
 
   it('IT-03, IT-04: validates /api/collaborations/search, ranks full+partial matches, and isolates Series list badges', async () => {
-    const app = createApp({ db, fetchFn: makeMockFetch(), auth: { bcryptRounds: 4 } });
+    const app = createApp({
+      db,
+      fetchFn: makeMockFetch(),
+      tvmazeCache: { ...loadTvmazeCacheConfig(), rateLimitMax: 200 },
+      auth: { bcryptRounds: 4 },
+    });
     expect((await request(app).post('/api/collaborations/search').send({ personIds: [1, 2] })).status).toBe(401);
     const admin = await signInAsAdmin(app);
     expect((await request(app).post('/api/collaborations/search?lang=pt-BR').set('Cookie', admin.cookie).send({ personIds: [1] })).status).toBe(400);
@@ -124,8 +130,10 @@ describe('Collaborations HTTP integration (IT-01 to IT-05)', () => {
     expect(partialRes.body.partialData).toBe(true);
     expect(partialRes.body.failedPersonIds).toEqual([2]);
 
+    await resetTestDatabase(db);
     const downApp = createApp({ db, fetchFn: makeMockFetch({ failAllCredits: true }), auth: { bcryptRounds: 4 } });
-    const downRes = await request(downApp).post('/api/collaborations/search').set('Cookie', admin.cookie).send({ personIds: [1, 2] });
+    const downAdmin = await signInAsAdmin(downApp);
+    const downRes = await request(downApp).post('/api/collaborations/search').set('Cookie', downAdmin.cookie).send({ personIds: [1, 2] });
     expect(downRes.status).toBe(502);
   });
 });

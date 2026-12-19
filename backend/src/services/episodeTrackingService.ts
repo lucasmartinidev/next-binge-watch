@@ -1,6 +1,7 @@
 import type { TvmazeClient } from '../data/tvmazeClient';
 import type { WatchedEpisodeRepository } from '../data/watchedEpisodeRepository';
 import type { StoredWatchlistRow, WatchlistRepository } from '../data/watchlistRepository';
+import type { UserCacheInvalidator } from '../types/cache';
 import { AppError } from '../types/error';
 import type { TvmazeEpisode, TvmazeShow } from '../types/tvmaze';
 import type { SeriesTrackingState } from '../types/watchlist';
@@ -16,11 +17,15 @@ type EpisodeChangeInput = {
 };
 
 export class EpisodeTrackingService {
+  private cacheInvalidator?: UserCacheInvalidator;
+
   constructor(
     private readonly tvmaze: TvmazeClient,
     private readonly watchlistRepo: WatchlistRepository,
     private readonly watchedEpisodeRepo: WatchedEpisodeRepository,
   ) {}
+
+  withCacheInvalidator(invalidator: UserCacheInvalidator): this { this.cacheInvalidator = invalidator; return this; }
 
   async toggleEpisode(input: { userId: string; seriesId: number; episodeId: number; watched: boolean }): Promise<SeriesTrackingState> {
     const show = await this.requireShow(input.seriesId);
@@ -40,6 +45,7 @@ export class EpisodeTrackingService {
 
   private async applyEpisodeChange(input: EpisodeChangeInput): Promise<SeriesTrackingState> {
     const { userId, show, allEpisodes, targets, watched } = input;
+    const priorStatus = (await this.watchlistRepo.findBySeriesId(userId, show.id))?.status ?? null;
     const saved = await this.ensureSavedIfWatched({ userId, show, totalEpisodes: allEpisodes.length, watched });
     if (watched) {
       await this.watchedEpisodeRepo.markEpisodes(
@@ -54,6 +60,7 @@ export class EpisodeTrackingService {
     if (saved && nextStatus && nextStatus !== saved.status) {
       await this.watchlistRepo.updateStatus({ userId, seriesId: show.id, status: nextStatus });
     }
+    await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId, seriesId: show.id, affectsBadges: nextStatus !== priorStatus });
     return buildTrackingState(allEpisodes, watchedIds, nextStatus);
   }
 

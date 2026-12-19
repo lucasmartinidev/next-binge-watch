@@ -1,6 +1,7 @@
 import type { TvmazeClient } from '../data/tvmazeClient';
 import type { WatchedEpisodeRepository } from '../data/watchedEpisodeRepository';
 import type { WatchlistRepository } from '../data/watchlistRepository';
+import type { UserCacheInvalidator } from '../types/cache';
 import { AppError } from '../types/error';
 import type { Locale } from '../types/locale';
 import type { WatchStatus, WatchlistItem, WatchlistResponse } from '../types/watchlist';
@@ -13,11 +14,13 @@ import type { WatchStreamingService } from './watchStreamingService';
 export class WatchlistService {
   private membershipService?: ListMembershipService;
   private watchStreamingService?: WatchStreamingService;
+  private cacheInvalidator?: UserCacheInvalidator;
 
   constructor(private readonly tvmaze: TvmazeClient, private readonly watchlistRepo: WatchlistRepository, private readonly watchedEpisodeRepo: WatchedEpisodeRepository) {}
 
   withMembershipService(service: ListMembershipService): this { this.membershipService = service; return this; }
   withWatchStreamingService(service: WatchStreamingService): this { this.watchStreamingService = service; return this; }
+  withCacheInvalidator(invalidator: UserCacheInvalidator): this { this.cacheInvalidator = invalidator; return this; }
 
   async list(input: { userId: string; status?: WatchStatus; locale: Locale }): Promise<WatchlistResponse> {
     const [rows, counts] = await Promise.all([
@@ -42,16 +45,19 @@ export class WatchlistService {
       status: input.status, genres: show.genres ?? [],
       rating: show.rating?.average ?? null, totalEpisodes: (show._embedded?.episodes ?? []).length, tvmazeUrl: show.url,
     });
+    await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: input.userId, seriesId: show.id, affectsBadges: true });
     return this.buildSavedWatchlistItem(input.userId, show.id, input.locale);
   }
 
   async updateStatus(input: { userId: string; seriesId: number; status: WatchStatus; locale: Locale }): Promise<WatchlistItem> {
     if (!(await this.watchlistRepo.updateStatus(input))) throw new AppError('NOT_FOUND', 'watchlist.notFound');
+    await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: input.userId, seriesId: input.seriesId, affectsBadges: true });
     return this.buildSavedWatchlistItem(input.userId, input.seriesId, input.locale);
   }
 
   async removeSeries(input: { userId: string; seriesId: number }): Promise<void> {
     if (!(await this.watchlistRepo.deleteBySeriesId(input.userId, input.seriesId))) throw new AppError('NOT_FOUND', 'watchlist.notFound');
+    await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: input.userId, seriesId: input.seriesId, affectsBadges: true });
   }
 
   private async buildSavedWatchlistItem(userId: string, seriesId: number, locale: Locale): Promise<WatchlistItem> {
