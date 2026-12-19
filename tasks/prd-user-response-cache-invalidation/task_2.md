@@ -24,10 +24,10 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/data/userResponseCacheQueries.ts` containing parameterized SQL statements for read, atomic upsert, surgical GIN deletion, global deletion, and expiration purge.
-- [ ] 2.2 Create `backend/src/data/userResponseCacheRepository.ts` implementing `UserResponseCacheRepository`.
-- [ ] 2.3 Create `backend/src/data/userCacheInvalidator.ts` implementing `UserCacheInvalidator` with structured logging for every invalidation event.
-- [ ] 2.4 Write unit tests (`backend/src/data/userCacheInvalidator.test.ts`) and PostgreSQL integration tests (`backend/src/data/userResponseCacheRepository.test.ts`).
+- [x] 2.1 Create `backend/src/data/userResponseCacheQueries.ts` containing parameterized SQL statements for read, atomic upsert, surgical GIN deletion, global deletion, and expiration purge.
+- [x] 2.2 Create `backend/src/data/userResponseCacheRepository.ts` implementing `UserResponseCacheRepository`.
+- [x] 2.3 Create `backend/src/data/userCacheInvalidator.ts` implementing `UserCacheInvalidator` with structured logging for every invalidation event.
+- [x] 2.4 Write unit tests (`backend/src/data/userCacheInvalidator.test.ts`) and PostgreSQL integration tests (`backend/src/data/userResponseCacheRepository.test.ts`).
 
 ## Implementation details
 
@@ -45,11 +45,11 @@ Follow `UserResponseCacheRepository`, `UserCacheInvalidator`, and the "Complete 
 
 ### Unit tests (if applicable)
 
-- [ ] UT-01 - `UserCacheInvalidator` dispatches exact surgical repository calls for all 8 domains
+- [x] UT-01 - `UserCacheInvalidator` dispatches exact surgical repository calls for all 8 domains
 
 ### Integration tests (if applicable)
 
-- [ ] IT-01 - `UserResponseCacheRepository` read/upsert, `calendar_date` filter, GIN `@>` surgical delete, and `purgeExpired`
+- [x] IT-01 - `UserResponseCacheRepository` read/upsert, `calendar_date` filter, GIN `@>` surgical delete, and `purgeExpired`
 
 ### E2E tests (if applicable)
 

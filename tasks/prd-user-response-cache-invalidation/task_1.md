@@ -22,11 +22,11 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 1.1 Create reversible migration `backend/migrations/1765500000000_user-response-cache.ts` creating `user_search_response_cache`, `user_series_profile_cache`, and `user_person_profile_cache` with all constraints and GIN/B-tree indexes.
-- [ ] 1.2 Create `backend/src/types/cache.ts` defining `CacheHeaderStatus`, `CachedResult<T>`, and `UserCacheInvalidator`.
-- [ ] 1.3 Add `userResponseTtlMs` (`USER_RESPONSE_CACHE_TTL_MS`, default 7 days) to `backend/src/config/tvmazeCacheConfig.ts` and `backend/.env.example`.
-- [ ] 1.4 Update `backend/src/data/testDatabase.ts` to truncate all 3 user cache tables in `resetTestDatabase`.
-- [ ] 1.5 Add migration/schema verification test in `backend/src/data/migrationUserResponseCache.test.ts`.
+- [x] 1.1 Create reversible migration `backend/migrations/1765500000000_user-response-cache.ts` creating `user_search_response_cache`, `user_series_profile_cache`, and `user_person_profile_cache` with all constraints and GIN/B-tree indexes.
+- [x] 1.2 Create `backend/src/types/cache.ts` defining `CacheHeaderStatus`, `CachedResult<T>`, and `UserCacheInvalidator`.
+- [x] 1.3 Add `userResponseTtlMs` (`USER_RESPONSE_CACHE_TTL_MS`, default 7 days) to `backend/src/config/tvmazeCacheConfig.ts` and `backend/.env.example`.
+- [x] 1.4 Update `backend/src/data/testDatabase.ts` to truncate all 3 user cache tables in `resetTestDatabase`.
+- [x] 1.5 Add migration/schema verification test in `backend/src/data/migrationUserResponseCache.test.ts`.
 
 ## Implementation details
 
@@ -47,7 +47,7 @@ Follow "Data models" and "Primary interfaces" in `tasks/prd-user-response-cache-
 
 ### Integration tests (if applicable)
 
-- [ ] IT-01 - Migration `1765500000000_user-response-cache` schema, FK `ON DELETE CASCADE`, and GIN indexes
+- [x] IT-01 - Migration `1765500000000_user-response-cache` schema, FK `ON DELETE CASCADE`, and GIN indexes
 
 ### E2E tests (if applicable)
 

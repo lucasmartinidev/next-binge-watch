@@ -1,3 +1,5 @@
+export const DEFAULT_USER_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 export type CacheHeaderStatus = 'HIT-USER' | 'HIT-CATALOG' | 'MISS' | 'STALE';
 
 export type CachedResult<T> = {

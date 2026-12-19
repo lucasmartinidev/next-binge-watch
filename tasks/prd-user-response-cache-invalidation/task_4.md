@@ -29,11 +29,11 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 4.1 Wire `UserCacheInvalidator` into `watchlistService.ts`, `episodeTrackingService.ts`, `listMembershipService.ts`, and `userListService.ts` (capturing prior primary status in `EpisodeTrackingService` to pass accurate `affectsBadges`).
-- [ ] 4.2 Wire `UserCacheInvalidator` into `watchStreamingService.ts`, `subscriptionService.ts`, `seriesAvailabilityService.ts`, and `streamingServiceService.ts`.
-- [ ] 4.3 Wire `UserCacheInvalidator` into `userManagementService.ts` (fetching contributed `series_streaming_availability` series IDs before user deletion so `"Former user"` refreshes across other users' cached series profiles, plus role-change invalidation).
-- [ ] 4.4 Wire `UserResponseCacheRepository` and `UserCacheInvalidator` across all services in `backend/src/registerApiRouters.ts`.
-- [ ] 4.5 Verify existing service unit tests pass and add targeted invalidator assertions for each domain.
+- [x] 4.1 Wire `UserCacheInvalidator` into `watchlistService.ts`, `episodeTrackingService.ts`, `listMembershipService.ts`, and `userListService.ts` (capturing prior primary status in `EpisodeTrackingService` to pass accurate `affectsBadges`).
+- [x] 4.2 Wire `UserCacheInvalidator` into `watchStreamingService.ts`, `subscriptionService.ts`, `seriesAvailabilityService.ts`, and `streamingServiceService.ts`.
+- [x] 4.3 Wire `UserCacheInvalidator` into `userManagementService.ts` (fetching contributed `series_streaming_availability` series IDs before user deletion so `"Former user"` refreshes across other users' cached series profiles, plus role-change invalidation).
+- [x] 4.4 Wire `UserResponseCacheRepository` and `UserCacheInvalidator` across all services in `backend/src/registerApiRouters.ts`.
+- [x] 4.5 Verify existing service unit tests pass and add targeted invalidator assertions for each domain.
 
 ## Implementation details
 
@@ -48,7 +48,7 @@ Follow the "Complete Mutation-to-Invalidation Mapping" table in `tasks/prd-user-
 
 ### Unit tests (if applicable)
 
-- [ ] UT-01 - Verify every mutation service triggers its mapped `UserCacheInvalidator` method with exact arguments after commit
+- [x] UT-01 - Verify every mutation service triggers its mapped `UserCacheInvalidator` method with exact arguments after commit
 
 ### Integration tests (if applicable)
 

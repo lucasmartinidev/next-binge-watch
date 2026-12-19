@@ -1,3 +1,17 @@
+import type { Locale } from '../types/locale';
+import type { PersonProfile } from '../types/person';
+import type { SearchResponse, SearchScope } from '../types/search';
+import type { SeriesProfile } from '../types/series';
+
+export type SearchCacheKey = { userId: string; searchType: SearchScope; queryHash: string; locale: Locale };
+export type UpsertSearchCacheInput = SearchCacheKey & {
+  normalizedQuery: string; payload: SearchResponse; referencedSeriesIds: number[]; referencedPersonIds: number[]; ttlMs: number;
+};
+export type SeriesCacheKey = { userId: string; seriesId: number; locale: Locale; calendarDate: string };
+export type UpsertSeriesCacheInput = SeriesCacheKey & { payload: SeriesProfile; ttlMs: number };
+export type PersonCacheKey = { userId: string; personId: number; locale: Locale };
+export type UpsertPersonCacheInput = PersonCacheKey & { payload: PersonProfile; referencedSeriesIds: number[]; ttlMs: number };
+
 export const SELECT_USER_SEARCH_CACHE = `
   SELECT payload FROM user_search_response_cache
   WHERE user_id = $1 AND search_type = $2 AND query_hash = $3 AND locale = $4 AND expires_at > NOW()

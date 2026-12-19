@@ -19,25 +19,17 @@ export type ManagedUserStore = {
   deleteById(userId: string): Promise<boolean>;
 };
 
-export type ManagedSessionStore = {
-  deleteAllForUser(userId: string): Promise<void>;
-};
+export type ManagedSessionStore = { deleteAllForUser(userId: string): Promise<void> };
 
 export type UserManagementDeps = {
-  userRepo: ManagedUserStore;
-  sessionRepo: ManagedSessionStore;
-  passwordService: PasswordService;
-  cacheInvalidator?: UserCacheInvalidator;
-  listContributedSeriesIds?: (userId: string) => Promise<number[]>;
+  userRepo: ManagedUserStore; sessionRepo: ManagedSessionStore; passwordService: PasswordService;
+  cacheInvalidator?: UserCacheInvalidator; listContributedSeriesIds?: (userId: string) => Promise<number[]>;
 };
 
 export class UserManagementService {
   constructor(private readonly deps: UserManagementDeps) {}
 
-  async listUsers(): Promise<AuthUser[]> {
-    const users = await this.deps.userRepo.listAll();
-    return users.map(toPublicUser);
-  }
+  async listUsers(): Promise<AuthUser[]> { return (await this.deps.userRepo.listAll()).map(toPublicUser); }
 
   async createUser(input: CreateUserServiceInput): Promise<AuthUser> {
     const username = validateUsername(input.username);
@@ -45,12 +37,8 @@ export class UserManagementService {
     const role = validateRole(input.role);
     const clientSalt = this.deps.passwordService.validateClientSalt(input.clientSalt);
     const clientHash = this.deps.passwordService.validateClientHash(input.passwordHash, clientSalt);
-    if (await this.deps.userRepo.findByLowerUsername(username.toLowerCase())) {
-      throw new AppError('CONFLICT', 'users.usernameTaken');
-    }
-    if (await this.deps.userRepo.findByLowerEmail(email)) {
-      throw new AppError('CONFLICT', 'users.emailTaken');
-    }
+    if (await this.deps.userRepo.findByLowerUsername(username.toLowerCase())) throw new AppError('CONFLICT', 'users.usernameTaken');
+    if (await this.deps.userRepo.findByLowerEmail(email)) throw new AppError('CONFLICT', 'users.emailTaken');
     const passwordHash = await this.deps.passwordService.hashClientHashForStorage(clientHash);
     const created = await this.deps.userRepo.createWithPrimaryLists({ id: randomUUID(), username, email, role, clientSalt, passwordHash });
     logger.info('Admin created user', { targetUserId: created.id, role: created.role });
@@ -59,36 +47,24 @@ export class UserManagementService {
 
   async updateUser(input: UpdateUserServiceInput): Promise<AuthUser> {
     const targetId = validateUuid(input.targetUserId);
-    if (input.role === undefined && input.isActive === undefined) {
-      throw new AppError('VALIDATION_ERROR', 'users.invalidUpdate');
-    }
+    if (input.role === undefined && input.isActive === undefined) throw new AppError('VALIDATION_ERROR', 'users.invalidUpdate');
     const role = input.role === undefined ? undefined : validateRole(input.role);
-    if (input.isActive !== undefined && typeof input.isActive !== 'boolean') {
-      throw new AppError('VALIDATION_ERROR', 'users.invalidUpdate');
-    }
-    if (targetId === input.actorUserId) {
-      throw new AppError('FORBIDDEN', 'users.cannotModifySelf');
-    }
+    if (input.isActive !== undefined && typeof input.isActive !== 'boolean') throw new AppError('VALIDATION_ERROR', 'users.invalidUpdate');
+    if (targetId === input.actorUserId) throw new AppError('FORBIDDEN', 'users.cannotModifySelf');
     const existing = await this.deps.userRepo.findById(targetId);
     if (!existing) throw new AppError('NOT_FOUND', 'users.notFound');
     await this.assertAdminInvariant(existing, role, input.isActive);
     const updated = await this.deps.userRepo.updateAccount(targetId, { role, isActive: input.isActive });
     if (!updated) throw new AppError('NOT_FOUND', 'users.notFound');
-    if (input.isActive === false) {
-      await this.deps.sessionRepo.deleteAllForUser(targetId);
-    }
-    if (role !== undefined && role !== existing.role) {
-      await this.deps.cacheInvalidator?.onUserRoleChanged(targetId);
-    }
+    if (input.isActive === false) await this.deps.sessionRepo.deleteAllForUser(targetId);
+    if (role !== undefined && role !== existing.role) await this.deps.cacheInvalidator?.onUserRoleChanged(targetId);
     logger.info('Admin updated user', { actorUserId: input.actorUserId, targetUserId: targetId });
     return toPublicUser(updated);
   }
 
   async deleteUser(input: DeleteUserServiceInput): Promise<void> {
     const targetId = validateUuid(input.targetUserId);
-    if (targetId === input.actorUserId) {
-      throw new AppError('FORBIDDEN', 'users.cannotModifySelf');
-    }
+    if (targetId === input.actorUserId) throw new AppError('FORBIDDEN', 'users.cannotModifySelf');
     const existing = await this.deps.userRepo.findById(targetId);
     if (!existing) throw new AppError('NOT_FOUND', 'users.notFound');
     await this.assertAdminInvariant(existing, 'USER', false);
@@ -101,8 +77,6 @@ export class UserManagementService {
   private async assertAdminInvariant(existing: StoredUser, nextRole?: string, nextActive?: boolean): Promise<void> {
     const wasActiveAdmin = existing.role === 'ADMIN' && existing.isActive;
     const staysActiveAdmin = (nextRole ?? existing.role) === 'ADMIN' && (nextActive ?? existing.isActive);
-    if (wasActiveAdmin && !staysActiveAdmin && (await this.deps.userRepo.countActiveAdmins()) <= 1) {
-      throw new AppError('FORBIDDEN', 'users.lastAdminProtected');
-    }
+    if (wasActiveAdmin && !staysActiveAdmin && (await this.deps.userRepo.countActiveAdmins()) <= 1) throw new AppError('FORBIDDEN', 'users.lastAdminProtected');
   }
 }

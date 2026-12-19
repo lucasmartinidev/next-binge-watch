@@ -23,10 +23,10 @@ No frontend changes; `react` skill is not applicable.
 
 ## Subtasks
 
-- [ ] 5.1 Update `backend/src/routes/searchRoutes.ts`, `backend/src/routes/seriesRoutes.ts`, and `backend/src/routes/personRoutes.ts` to emit `X-Cache` on every `200 OK` response.
-- [ ] 5.2 Update CORS configuration in `backend/src/app.ts` with `exposedHeaders: ['X-Cache']`.
-- [ ] 5.3 Update `backend/src/data/cacheCleanupScheduler.ts` and `backend/src/index.ts` so periodic sweeps purge expired rows from both `TvmazeCacheRepository` and `UserResponseCacheRepository` with structured logging.
-- [ ] 5.4 Update unit tests for routes and `CacheCleanupScheduler`.
+- [x] 5.1 Update `backend/src/routes/searchRoutes.ts`, `backend/src/routes/seriesRoutes.ts`, and `backend/src/routes/personRoutes.ts` to emit `X-Cache` on every `200 OK` response.
+- [x] 5.2 Update CORS configuration in `backend/src/app.ts` with `exposedHeaders: ['X-Cache']`.
+- [x] 5.3 Update `backend/src/data/cacheCleanupScheduler.ts` and `backend/src/index.ts` so periodic sweeps purge expired rows from both `TvmazeCacheRepository` and `UserResponseCacheRepository` with structured logging.
+- [x] 5.4 Update unit tests for routes and `CacheCleanupScheduler`.
 
 ## Implementation details
 
@@ -42,7 +42,7 @@ Follow "API endpoints" and "Monitoring and observability" in `tasks/prd-user-res
 
 ### Unit tests (if applicable)
 
-- [ ] UT-02 / UT-03 / UT-04 - Verify `X-Cache` header propagation and Layer 2 purge execution in `CacheCleanupScheduler`
+- [x] UT-02 / UT-03 / UT-04 - Verify `X-Cache` header propagation and Layer 2 purge execution in `CacheCleanupScheduler`
 
 ### Integration tests (if applicable)
 

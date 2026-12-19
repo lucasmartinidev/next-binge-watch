@@ -10,24 +10,17 @@ import type { StreamingServiceStore } from '../types/streamingService';
 import { getTodayCalendarDate } from './calendarDate';
 import { canManageAvailability, presentSeriesAvailability, sortSeriesAvailability } from './seriesAvailabilityOrdering';
 import {
-  buildAvailabilityUpdateTuple,
-  hasSeriesAvailabilityUpdateFields,
-  resolveNextAvailabilityServiceId,
-  type CreateSeriesAvailabilityCommand,
-  type DeleteSeriesAvailabilityCommand,
-  type ListSeriesAvailabilityCommand,
-  type UpdateSeriesAvailabilityCommand,
+  buildAvailabilityUpdateTuple, hasSeriesAvailabilityUpdateFields, resolveNextAvailabilityServiceId,
+  type CreateSeriesAvailabilityCommand, type DeleteSeriesAvailabilityCommand,
+  type ListSeriesAvailabilityCommand, type UpdateSeriesAvailabilityCommand,
 } from './seriesAvailabilityUpdateHelper';
 import { validateCountryCode, validateCreateSeriesAvailabilityPayload } from './seriesAvailabilityValidation';
 import { validateUuid } from './userValidation';
 
 export type SeriesAvailabilityServiceDeps = {
-  store: SeriesAvailabilityStore;
-  streamingServiceStore: StreamingServiceStore;
-  tvmaze: Pick<TvmazeClient, 'getShowWithEmbeds'>;
-  cacheInvalidator?: UserCacheInvalidator;
-  now?: () => Date;
-  timeZone?: string;
+  store: SeriesAvailabilityStore; streamingServiceStore: StreamingServiceStore;
+  tvmaze: Pick<TvmazeClient, 'getShowWithEmbeds'>; cacheInvalidator?: UserCacheInvalidator;
+  now?: () => Date; timeZone?: string;
 };
 
 export class SeriesAvailabilityService {
@@ -39,18 +32,12 @@ export class SeriesAvailabilityService {
     this.timeZone = deps.timeZone ?? loadTimezoneConfig();
   }
 
-  private today(): string {
-    return getTodayCalendarDate(this.now(), this.timeZone);
-  }
+  private today(): string { return getTodayCalendarDate(this.now(), this.timeZone); }
 
   private logMutation(message: string, actor: AvailabilityViewer, entry: SeriesStreamingAvailability): void {
     logger.info(message, {
-      actorUserId: actor.id,
-      actorRole: actor.role,
-      seriesId: entry.seriesId,
-      entryId: entry.id,
-      streamingServiceId: entry.streamingServiceId,
-      countryCode: entry.countryCode,
+      actorUserId: actor.id, actorRole: actor.role, seriesId: entry.seriesId,
+      entryId: entry.id, streamingServiceId: entry.streamingServiceId, countryCode: entry.countryCode,
     });
   }
 

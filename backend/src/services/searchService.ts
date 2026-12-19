@@ -3,48 +3,16 @@ import { runWithTvmazeTracker } from '../data/tvmazeCacheContext';
 import type { TvmazeClient } from '../data/tvmazeClient';
 import type { UserResponseCacheRepository } from '../data/userResponseCacheRepository';
 import type { WatchlistRepository } from '../data/watchlistRepository';
-import type { CachedResult } from '../types/cache';
+import { DEFAULT_USER_CACHE_TTL_MS, type CachedResult } from '../types/cache';
 import type { ListBadgeSummary } from '../types/list';
 import type { Locale } from '../types/locale';
 import type { SearchResponse, SearchResultItem, SearchScope } from '../types/search';
-import type { TvmazePersonSearchResult, TvmazeShowSearchResult } from '../types/tvmaze';
 import type { ListMembershipService } from './listMembershipService';
-
-type ScoredResult = { score: number; item: SearchResultItem };
-
-function mapShowResult(entry: TvmazeShowSearchResult, akaBySeriesId: Map<number, string>): ScoredResult {
-  const { show } = entry;
-  const premieredYear = show.premiered ? show.premiered.slice(0, 4) : null;
-  const parts = [show.type, premieredYear].filter(Boolean);
-  return {
-    score: entry.score,
-    item: {
-      id: show.id, contentType: 'series', name: show.name,
-      localizedName: akaBySeriesId.get(show.id) ?? null,
-      imageUrl: show.image?.medium ?? show.image?.original ?? null,
-      subtitle: parts.length > 0 ? parts.join(' · ') : null,
-      status: show.status ?? null, rating: show.rating?.average ?? null,
-      premieredYear, genres: show.genres ?? [], tvmazeUrl: show.url, lists: [],
-    },
-  };
-}
-
-function mapPersonResult(entry: TvmazePersonSearchResult): ScoredResult {
-  const { person } = entry;
-  return {
-    score: entry.score,
-    item: {
-      id: person.id, contentType: 'person', name: person.name, localizedName: null,
-      imageUrl: person.image?.medium ?? person.image?.original ?? null,
-      subtitle: person.country?.name ?? null,
-      status: null, rating: null, premieredYear: null, genres: [], tvmazeUrl: person.url, lists: [],
-    },
-  };
-}
+import { mapPersonResult, mapShowResult, type ScoredSearchResult } from './searchResultMapper';
 
 export class SearchService {
   private userCache?: UserResponseCacheRepository;
-  private userCacheTtlMs = 7 * 24 * 60 * 60 * 1000;
+  private userCacheTtlMs = DEFAULT_USER_CACHE_TTL_MS;
 
   constructor(
     private readonly tvmaze: TvmazeClient,
@@ -86,7 +54,7 @@ export class SearchService {
       includePeople ? this.tvmaze.searchPeople(input.query) : Promise.resolve([]),
       input.locale === 'pt-BR' && includeSeries && input.userId ? this.loadSavedAkas(input.userId) : Promise.resolve(new Map()),
     ]);
-    const combined: ScoredResult[] = [
+    const combined: ScoredSearchResult[] = [
       ...shows.map((entry) => mapShowResult(entry, akaBySeriesId)),
       ...people.map((entry) => mapPersonResult(entry)),
     ];

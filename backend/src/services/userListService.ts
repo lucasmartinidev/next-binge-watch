@@ -23,9 +23,7 @@ export type UpdateListCommand = { userId: string; listId: string; patch: UpdateL
 
 export class UserListService {
   private cacheInvalidator?: UserCacheInvalidator;
-
   constructor(private readonly deps: UserListServiceDeps) {}
-
   withCacheInvalidator(invalidator: UserCacheInvalidator): this { this.cacheInvalidator = invalidator; return this; }
 
   async listAll(input: { userId: string; type?: ListEntityType; tag?: string; locale: Locale }): Promise<UserListsResponse> {
@@ -33,35 +31,26 @@ export class UserListService {
     const primaryLists = all.filter((l) => l.isSystem).map((l) => toUserListSummary(l, input.locale));
     const allCustom = all.filter((l) => !l.isSystem);
     const availableTags = [...new Set(allCustom.flatMap((l) => l.tags))].sort((a, b) => a.localeCompare(b));
-    const normalizedTag = input.tag?.trim().toLowerCase();
-    const customLists = allCustom
-      .filter((l) => !input.type || l.entityType === input.type)
-      .filter((l) => !normalizedTag || l.tags.some((t) => t.toLowerCase() === normalizedTag))
-      .map((l) => toUserListSummary(l, input.locale));
+    const tag = input.tag?.trim().toLowerCase();
+    const customLists = allCustom.filter((l) => (!input.type || l.entityType === input.type) && (!tag || l.tags.some((t) => t.toLowerCase() === tag))).map((l) => toUserListSummary(l, input.locale));
     return { primaryLists, customLists, availableTags };
   }
 
   async getDetail(input: { userId: string; listId: string; locale: Locale }): Promise<ListDetailResponse> {
     const stored = await this.requireList(input.userId, input.listId);
     const summary = toUserListSummary(stored, input.locale);
-    if (stored.isSystem && stored.systemKey) {
-      const watchlist = await this.deps.watchlistService.list({ userId: input.userId, status: stored.systemKey, locale: input.locale });
-      return { list: { ...summary, entityType: 'series' }, items: watchlist.items };
-    }
-    if (stored.entityType === 'series') {
-      return { list: { ...summary, entityType: 'series' }, items: await loadCustomSeriesItems(this.deps, { userId: input.userId, listId: stored.id, locale: input.locale }) };
-    }
+    if (stored.isSystem && stored.systemKey) return { list: { ...summary, entityType: 'series' }, items: (await this.deps.watchlistService.list({ userId: input.userId, status: stored.systemKey, locale: input.locale })).items };
+    if (stored.entityType === 'series') return { list: { ...summary, entityType: 'series' }, items: await loadCustomSeriesItems(this.deps, { userId: input.userId, listId: stored.id, locale: input.locale }) };
     return { list: { ...summary, entityType: 'person' }, items: await loadCustomPeopleItems(this.deps, { userId: input.userId, listId: stored.id }) };
   }
 
   async createCustomList(input: CreateListInput & { userId: string; locale: Locale }): Promise<UserListSummary> {
     const name = validateListName(input.name);
     if (await this.deps.userListRepo.findByLowerName(input.userId, name.toLowerCase())) throw new AppError('CONFLICT', 'lists.nameTaken');
-    const created = await this.deps.userListRepo.create({
+    return toUserListSummary(await this.deps.userListRepo.create({
       id: randomUUID(), userId: input.userId, entityType: validateListEntityType(input.entityType), name,
       description: validateListDescription(input.description), icon: validateListIcon(input.icon), color: validateListColor(input.color), tags: validateListTags(input.tags),
-    });
-    return toUserListSummary(created, input.locale);
+    }), input.locale);
   }
 
   async updateList(input: UpdateListCommand): Promise<UserListSummary> {
@@ -95,9 +84,10 @@ export class UserListService {
 
   private async updatePrimaryList(existing: StoredUserList, input: UpdateListCommand): Promise<UserListSummary> {
     if (input.patch.name !== undefined || input.patch.description !== undefined || input.patch.tags !== undefined) throw new AppError('FORBIDDEN', 'lists.primaryProtected');
-    const icon = input.patch.icon !== undefined ? validateListIcon(input.patch.icon) : undefined;
-    const color = input.patch.color !== undefined ? validateListColor(input.patch.color) : undefined;
-    const updated = toUserListSummary((await this.deps.userListRepo.update(input.userId, existing.id, { icon, color })) ?? existing, input.locale);
+    const updated = toUserListSummary((await this.deps.userListRepo.update(input.userId, existing.id, {
+      icon: input.patch.icon !== undefined ? validateListIcon(input.patch.icon) : undefined,
+      color: input.patch.color !== undefined ? validateListColor(input.patch.color) : undefined,
+    })) ?? existing, input.locale);
     await this.cacheInvalidator?.onUserListMetadataChanged(input.userId);
     return updated;
   }

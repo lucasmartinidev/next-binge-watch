@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { closeDatabase, type DatabaseClient } from './database';
 import { openTestDatabase } from './testDatabase';
 
@@ -43,5 +44,23 @@ describe('User Response Cache Migration (IT-01)', () => {
     await db.query('DELETE FROM users WHERE id = $1', [userId]);
     const countRes = await db.query<{ c: number }>('SELECT COUNT(*)::int AS c FROM user_series_profile_cache');
     expect(countRes.rows[0].c).toBe(0);
+  });
+
+  it('IT-01: migration up creates and down drops all 3 user response cache tables reversibly', async () => {
+    const migrationPath = path.resolve(process.cwd(), 'migrations/1765500000000_user-response-cache.ts');
+    const migration = (await import(migrationPath)) as { up: (pgm: unknown) => void; down: (pgm: unknown) => void };
+    const created: string[] = [];
+    const dropped: string[] = [];
+    const pgm = {
+      func: (sql: string) => sql,
+      createTable: vi.fn((table: string) => { created.push(table); }),
+      addConstraint: vi.fn(),
+      createIndex: vi.fn(),
+      dropTable: vi.fn((table: string) => { dropped.push(table); }),
+    };
+    migration.up(pgm);
+    migration.down(pgm);
+    expect(created).toEqual(EXPECTED_TABLES);
+    expect(dropped).toEqual([...EXPECTED_TABLES].reverse());
   });
 });

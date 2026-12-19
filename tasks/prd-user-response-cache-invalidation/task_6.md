@@ -22,10 +22,10 @@ No frontend application code modified; Playwright E2E lives under `e2e/` per `.a
 
 ## Subtasks
 
-- [ ] 6.1 Create `backend/src/routes/userResponseCacheRoutes.test.ts` verifying `IT-02` (multi-user isolation, `en`/`pt-BR` locale isolation, `X-Cache` transitions, cross-restart persistence, anonymous bypass, and daily `calendar_date` rollover).
-- [ ] 6.2 Create `backend/src/routes/userResponseCacheInvalidation.test.ts` verifying `IT-03` (Watchlist, Episodes same-status vs status-transition, Custom Lists metadata/person membership, Watch Streamings + GIN isolation of unrelated caches) and `IT-04` (Subscriptions, Series Availability cross-user, Admin Streaming Catalog global, Admin User delete `"Former user"` + role change).
-- [ ] 6.3 Create `e2e/user-response-cache.spec.ts` verifying `E2E-01` (live browser flow confirming `X-Cache: HIT-USER` on repeat visits and immediate UI refresh after watchlist, episode, custom list, watch streaming, and availability mutations in `en` and `pt-BR`).
-- [ ] 6.4 Run full backend suite (`npm test && npm run build`) and full Playwright E2E regression suite.
+- [x] 6.1 Create `backend/src/routes/userResponseCacheRoutes.test.ts` verifying `IT-02` (multi-user isolation, `en`/`pt-BR` locale isolation, `X-Cache` transitions, cross-restart persistence, anonymous bypass, and daily `calendar_date` rollover).
+- [x] 6.2 Create `backend/src/routes/userResponseCacheInvalidation.test.ts` verifying `IT-03` (Watchlist, Episodes same-status vs status-transition, Custom Lists metadata/person membership, Watch Streamings + GIN isolation of unrelated caches) and `IT-04` (Subscriptions, Series Availability cross-user, Admin Streaming Catalog global, Admin User delete `"Former user"` + role change).
+- [x] 6.3 Create `e2e/user-response-cache.spec.ts` verifying `E2E-01` (live browser flow confirming `X-Cache: HIT-USER` on repeat visits and immediate UI refresh after watchlist, episode, custom list, watch streaming, and availability mutations in `en` and `pt-BR`).
+- [x] 6.4 Run full backend suite (`npm test && npm run build`) and full Playwright E2E regression suite.
 
 ## Implementation details
 
@@ -48,13 +48,13 @@ Follow `IT-02`, `IT-03`, `IT-04`, and `E2E-01` in `tasks/prd-user-response-cache
 
 ### Integration tests (if applicable)
 
-- [ ] IT-02 - Multi-user isolation, bilingual locale keying, `X-Cache` transitions, and restart persistence
-- [ ] IT-03 - Surgical invalidation on Watchlist, Episodes, Custom Lists, and Watch Streamings
-- [ ] IT-04 - Cross-user/global invalidation on Subscriptions, Series Availability, Admin Streaming Catalog, and Admin User delete/role
+- [x] IT-02 - Multi-user isolation, bilingual locale keying, `X-Cache` transitions, and restart persistence
+- [x] IT-03 - Surgical invalidation on Watchlist, Episodes, Custom Lists, and Watch Streamings
+- [x] IT-04 - Cross-user/global invalidation on Subscriptions, Series Availability, Admin Streaming Catalog, and Admin User delete/role
 
 ### E2E tests (if applicable)
 
-- [ ] E2E-01 - Authenticated Search, Series, and Person flows show `HIT-USER` and refresh immediately after mutations
+- [x] E2E-01 - Authenticated Search, Series, and Person flows show `HIT-USER` and refresh immediately after mutations
 
 ## Relevant files
 

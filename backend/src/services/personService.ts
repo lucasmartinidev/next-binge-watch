@@ -2,49 +2,18 @@ import { logger } from '../config/logger';
 import { runWithTvmazeTracker } from '../data/tvmazeCacheContext';
 import type { TvmazeClient } from '../data/tvmazeClient';
 import type { UserResponseCacheRepository } from '../data/userResponseCacheRepository';
-import type { CachedResult } from '../types/cache';
+import { DEFAULT_USER_CACHE_TTL_MS, type CachedResult } from '../types/cache';
 import { AppError } from '../types/error';
 import type { ListBadgeSummary } from '../types/list';
 import type { Locale } from '../types/locale';
 import type { PersonProfile, PersonSeriesCredit } from '../types/person';
-import type { TvmazeCastCredit, TvmazeCrewCredit, TvmazeShow } from '../types/tvmaze';
+import type { TvmazeCastCredit, TvmazeCrewCredit } from '../types/tvmaze';
 import type { ListMembershipService } from './listMembershipService';
-import { type CreditSortInput, extractPremieredYear, sortPersonCredits } from './personCreditSort';
-
-function buildCredit(show: TvmazeShow, role: string, creditType: 'cast' | 'crew'): PersonSeriesCredit {
-  return {
-    seriesId: show.id, seriesName: show.name,
-    imageUrl: show.image?.medium ?? show.image?.original ?? null,
-    premieredYear: extractPremieredYear(show.premiered),
-    role, creditType, lists: [],
-  };
-}
-
-function mapCastCredits(credits: TvmazeCastCredit[]): PersonSeriesCredit[] {
-  const entries: CreditSortInput[] = [];
-  for (const credit of credits) {
-    const show = credit._embedded?.show;
-    if (show) entries.push({ credit: buildCredit(show, credit._embedded?.character?.name ?? '', 'cast'), premiered: show.premiered });
-  }
-  return sortPersonCredits(entries);
-}
-
-function mapCrewCredits(credits: TvmazeCrewCredit[]): PersonSeriesCredit[] {
-  const entries: CreditSortInput[] = [];
-  for (const credit of credits) {
-    const show = credit._embedded?.show;
-    if (show) entries.push({ credit: buildCredit(show, credit.type, 'crew'), premiered: show.premiered });
-  }
-  return sortPersonCredits(entries);
-}
-
-function attachSeriesBadges(credits: PersonSeriesCredit[] | null, map: Map<number, ListBadgeSummary[]>): PersonSeriesCredit[] | null {
-  return credits ? credits.map((credit) => ({ ...credit, lists: map.get(credit.seriesId) ?? [] })) : null;
-}
+import { attachSeriesBadges, mapCastCredits, mapCrewCredits } from './personCreditSort';
 
 export class PersonService {
   private userCache?: UserResponseCacheRepository;
-  private userCacheTtlMs = 7 * 24 * 60 * 60 * 1000;
+  private userCacheTtlMs = DEFAULT_USER_CACHE_TTL_MS;
 
   constructor(private readonly tvmaze: TvmazeClient, private readonly membershipService?: ListMembershipService) {}
 
@@ -105,18 +74,16 @@ export class PersonService {
   }
 
   private async safeLoadCastCredits(id: number): Promise<{ credits: TvmazeCastCredit[] | null; failed: boolean }> {
-    try {
-      return { credits: await this.tvmaze.getPersonCastCredits(id), failed: false };
-    } catch (error: unknown) {
+    try { return { credits: await this.tvmaze.getPersonCastCredits(id), failed: false }; }
+    catch (error: unknown) {
       logger.warn('Failed to load person cast credits', { personId: id, error: String(error) });
       return { credits: null, failed: true };
     }
   }
 
   private async safeLoadCrewCredits(id: number): Promise<{ credits: TvmazeCrewCredit[] | null; failed: boolean }> {
-    try {
-      return { credits: await this.tvmaze.getPersonCrewCredits(id), failed: false };
-    } catch (error: unknown) {
+    try { return { credits: await this.tvmaze.getPersonCrewCredits(id), failed: false }; }
+    catch (error: unknown) {
       logger.warn('Failed to load person crew credits', { personId: id, error: String(error) });
       return { credits: null, failed: true };
     }

@@ -20,6 +20,7 @@ function makeMockFetch() {
     const url = String(input);
     if (url.includes('/search/shows') && url.includes('breaking')) return jsonRes([{ score: 1, show: show(169, 'Breaking Bad') }]);
     if (url.includes('/search/shows') && url.includes('office')) return jsonRes([{ score: 1, show: show(526, 'The Office') }]);
+    if (url.includes('/search/people') && url.includes('bryan')) return jsonRes([{ score: 1, person: { id: 10, name: 'Bryan', url: 'https://tvmaze.com/people/10' } }]);
     if (url.includes('/shows/169?')) return jsonRes(show(169, 'Breaking Bad'));
     if (url.includes('/shows/526?')) return jsonRes(show(526, 'The Office'));
     if (url.includes('/crew') || url.includes('/akas')) return jsonRes([]);
@@ -76,6 +77,20 @@ describe('User Response Cache Invalidation (IT-03, IT-04)', () => {
     expect((await request(app).get('/api/series/169').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
     expect((await request(app).get('/api/search?q=breaking&type=series').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-USER');
 
+    await request(app).put('/api/watchlist/169/episodes/1692').set('Cookie', admin.cookie).send({ watched: true });
+    expect((await request(app).get('/api/series/169').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+    expect((await request(app).get('/api/search?q=breaking&type=series').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+    expect((await request(app).get('/api/people/10').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+    expect((await request(app).get('/api/search?q=office&type=series').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-USER');
+
+    await request(app).get('/api/search?q=bryan&type=person').set('Cookie', admin.cookie);
+    expect((await request(app).get('/api/search?q=bryan&type=person').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-USER');
+    const personList = await request(app).post('/api/lists').set('Cookie', admin.cookie).send({ name: 'Actors', entityType: 'person', icon: 'star', color: 'cyan' });
+    await request(app).put('/api/people/10/lists').set('Cookie', admin.cookie).send({ customListIds: [personList.body.id] });
+    expect((await request(app).get('/api/people/10').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+    expect((await request(app).get('/api/search?q=bryan&type=person').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+    expect((await request(app).get('/api/search?q=office&type=series').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-USER');
+
     const svcRes = await request(app).get('/api/streaming-services');
     const netflixId = svcRes.body.services.find((s: { name: string }) => s.name === 'Netflix').id as string;
     await request(app).post('/api/series/169/watch-streamings').set('Cookie', admin.cookie).send({ streamingServiceId: netflixId, watchStatus: 'watching', startedAt: '2026-01-10' });
@@ -105,6 +120,11 @@ describe('User Response Cache Invalidation (IT-03, IT-04)', () => {
 
     await request(app).patch(`/api/admin/streaming-services/${netflixId}`).set('Cookie', admin.cookie).send({ name: 'Netflix BR' });
     expect((await request(app).get('/api/series/169').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+
+    await request(app).get('/api/series/169').set('Cookie', contrib.cookie);
+    expect((await request(app).get('/api/series/169').set('Cookie', contrib.cookie)).headers['x-cache']).toBe('HIT-USER');
+    await request(app).patch(`/api/users/${contrib.id}`).set('Cookie', admin.cookie).send({ role: 'ADMIN' });
+    expect((await request(app).get('/api/series/169').set('Cookie', contrib.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
 
     await request(app).delete(`/api/users/${contrib.id}`).set('Cookie', admin.cookie);
     const afterDelete = await request(app).get('/api/series/169').set('Cookie', admin.cookie);

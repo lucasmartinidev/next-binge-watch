@@ -35,18 +35,9 @@ export class WatchStreamingService {
   }
 
   withCacheInvalidator(invalidator: UserCacheInvalidator): this { this.cacheInvalidator = invalidator; return this; }
-
-  private today(): string {
-    return getTodayCalendarDate(this.now(), this.timeZone);
-  }
-
-  listForSeries(userId: string, seriesId: number): Promise<SeriesWatchStreaming[]> {
-    return this.deps.store.listBySeriesForUser(userId, seriesId);
-  }
-
-  getSeriesWatchStreamingsMap(userId: string, seriesIds: number[]): Promise<Map<number, SeriesWatchStreaming[]>> {
-    return this.deps.store.listBySeriesIdsForUser(userId, seriesIds);
-  }
+  private today(): string { return getTodayCalendarDate(this.now(), this.timeZone); }
+  listForSeries(userId: string, seriesId: number): Promise<SeriesWatchStreaming[]> { return this.deps.store.listBySeriesForUser(userId, seriesId); }
+  getSeriesWatchStreamingsMap(userId: string, seriesIds: number[]): Promise<Map<number, SeriesWatchStreaming[]>> { return this.deps.store.listBySeriesIdsForUser(userId, seriesIds); }
 
   async prepareAtomicCreate(command: CreateWatchStreamingCommand): Promise<CreateStoredWatchStreamingInput> {
     const validated = validateCreateWatchStreamingPayload(command.payload, this.today());
@@ -57,15 +48,14 @@ export class WatchStreamingService {
   }
 
   private logMutation(message: string, userId: string, entry: SeriesWatchStreaming): void {
-    logger.info(message, {
-      userId, seriesId: entry.seriesId, entryId: entry.id,
-      streamingServiceId: entry.streamingServiceId, watchStatus: entry.watchStatus,
-    });
+    logger.info(message, { userId, seriesId: entry.seriesId, entryId: entry.id, streamingServiceId: entry.streamingServiceId, watchStatus: entry.watchStatus });
   }
 
   async createInTransaction(input: CreateStoredWatchStreamingInput, dbClient?: PoolClient): Promise<SeriesWatchStreaming> {
     const created = await this.deps.store.create(input, dbClient);
-    await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: input.userId, seriesId: created.seriesId, affectsBadges: false });
+    if (!dbClient) {
+      await this.cacheInvalidator?.onSeriesPersonalStateChanged({ userId: input.userId, seriesId: created.seriesId, affectsBadges: false });
+    }
     this.logMutation('User added series watch streaming', input.userId, created);
     return created;
   }

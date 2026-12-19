@@ -39,7 +39,7 @@ export class ListMembershipService {
       this.deps.userListRepo.listAllWithCounts(userId),
       this.deps.membershipRepo.findSeriesMemberships(userId, seriesIds),
     ]);
-    const systemByKey = new Map(allLists.filter((l) => l.isSystem && l.systemKey).map((l) => [l.systemKey!, l]));
+    const systemByKey = new Map(allLists.flatMap((l) => (l.isSystem && l.systemKey ? [[l.systemKey, l] as const] : [])));
     for (const seriesId of seriesIds) {
       const entry = memberships.get(seriesId);
       const primary = entry?.primaryStatus ? systemByKey.get(entry.primaryStatus) : undefined;
@@ -77,9 +77,7 @@ export class ListMembershipService {
     const person = await this.deps.tvmaze.getPerson(input.personId);
     if (!person) throw new AppError('NOT_FOUND', 'person.notFound');
     const snapshot = { personId: person.id, name: person.name, imageUrl: person.image?.medium ?? person.image?.original ?? null, country: person.country?.name ?? null, tvmazeUrl: person.url };
-    await this.deps.membershipRepo.runTransaction((dbClient) =>
-      this.deps.membershipRepo.replacePersonCustomLists({ userId: input.userId, person: snapshot, listIds: input.customListIds, dbClient }),
-    );
+    await this.deps.membershipRepo.runTransaction((dbClient) => this.deps.membershipRepo.replacePersonCustomLists({ userId: input.userId, person: snapshot, listIds: input.customListIds, dbClient }));
     await this.cacheInvalidator?.onPersonListMembershipChanged(input.userId, input.personId);
     const badgesMap = await this.getPersonBadgesMap(input.userId, [input.personId]);
     return { personId: input.personId, lists: badgesMap.get(input.personId) ?? [] };
