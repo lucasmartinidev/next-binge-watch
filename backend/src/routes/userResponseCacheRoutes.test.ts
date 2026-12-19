@@ -94,7 +94,7 @@ describe('User Response Cache Routes (IT-02)', () => {
     const admin = await signInAsAdmin(app);
     expect((await request(app).get('/api/series/169?lang=en').set('Cookie', admin.cookie)).headers['x-cache']).toBe('MISS');
     expect((await request(app).get('/api/series/169?lang=en').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-USER');
-    await db.query(`UPDATE user_series_profile_cache SET calendar_date = CURRENT_DATE - INTERVAL '1 day'`);
+    await db.query(`UPDATE user_series_profile_cache SET calendar_date = calendar_date - INTERVAL '1 day'`);
     expect((await request(app).get('/api/series/169?lang=en').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
     expect((await request(app).get('/api/series/169?lang=en').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-USER');
   });
