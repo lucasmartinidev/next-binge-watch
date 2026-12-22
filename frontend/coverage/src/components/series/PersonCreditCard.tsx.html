@@ -125,24 +125,12 @@
 <a name='L49'></a><a href='#L49'>49</a>
 <a name='L50'></a><a href='#L50'>50</a>
 <a name='L51'></a><a href='#L51'>51</a>
-<a name='L52'></a><a href='#L52'>52</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">144x</span>
-<span class="cline-any cline-yes">144x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -160,9 +148,29 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">144x</span>
-<span class="cline-any cline-yes">144x</span>
-<span class="cline-any cline-yes">144x</span>
+<span class="cline-any cline-yes">146x</span>
+<span class="cline-any cline-yes">146x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">146x</span>
+<span class="cline-any cline-yes">146x</span>
+<span class="cline-any cline-yes">146x</span>
 <span class="cline-any cline-yes">100x</span>
 <span class="cline-any cline-yes">100x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -170,7 +178,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">44x</span>
+<span class="cline-any cline-yes">46x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -180,18 +188,21 @@
 import { Link } from 'react-router-dom';
 import { MediaImage } from '@/components/common/MediaImage';
 import { useI18n } from '@/hooks/useI18n';
+import type { ListBadgeSummary } from '@/types/list';
+import { PersonListSummaryPill } from './PersonListSummaryPill';
 &nbsp;
 type PersonCreditCardProps = {
   personId: number;
   name: string;
   imageUrl: string | null;
   roleLabel: string;
+  lists?: ListBadgeSummary[];
   isSelecting?: boolean;
   isSelected?: boolean;
   onToggle?: () =&gt; void;
 };
 &nbsp;
-function CreditCardContent({ name, imageUrl, roleLabel, isSelected }: { name: string; imageUrl: string | null; roleLabel: string; isSelected?: boolean }) {
+function CreditCardContent({ name, imageUrl, roleLabel, lists, isSelected }: { name: string; imageUrl: string | null; roleLabel: string; lists?: ListBadgeSummary[]; isSelected?: boolean }) {
   const { t } = useI18n();
   return (
     &lt;&gt;
@@ -199,6 +210,7 @@ function CreditCardContent({ name, imageUrl, roleLabel, isSelected }: { name: st
       &lt;div className="min-w-0 flex-1"&gt;
         &lt;p className="truncate font-display text-sm font-semibold text-ds-text group-hover:text-ds-accent"&gt;{name}&lt;/p&gt;
         &lt;p className="truncate text-xs text-ds-muted"&gt;{roleLabel}&lt;/p&gt;
+        &lt;PersonListSummaryPill lists={lists} /&gt;
       &lt;/div&gt;
       {isSelected ? (
         &lt;span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-ds-accent/60 bg-ds-accent/20 px-2 py-0.5 text-[11px] font-semibold text-ds-accent"&gt;
@@ -210,20 +222,20 @@ function CreditCardContent({ name, imageUrl, roleLabel, isSelected }: { name: st
   );
 }
 &nbsp;
-export function PersonCreditCard({ personId, name, imageUrl, roleLabel, isSelecting = false, isSelected = false, onToggle }: PersonCreditCardProps) {
+export function PersonCreditCard({ personId, name, imageUrl, roleLabel, lists, isSelecting = false, isSelected = false, onToggle }: PersonCreditCardProps) {
   const { t } = useI18n();
   const baseClass = 'ds-hud-panel group flex w-full items-center gap-3 rounded-xl p-2.5 text-left backdrop-blur-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-accent';
   if (isSelecting) {
     const selectedClass = isSelected ? 'border-ds-accent bg-ds-accent/15 shadow-neon' : 'hover:-translate-y-0.5 hover:border-ds-accent/70 hover:shadow-neon';
     return (
       &lt;button type="button" aria-pressed={isSelected} aria-label={t('collaborationsCardSelectLabel').replace('{name}', name)} onClick={onToggle} className={`${baseClass} ${selectedClass}`}&gt;
-        &lt;CreditCardContent name={name} imageUrl={imageUrl} roleLabel={roleLabel} isSelected={isSelected} /&gt;
+        &lt;CreditCardContent name={name} imageUrl={imageUrl} roleLabel={roleLabel} lists={lists} isSelected={isSelected} /&gt;
       &lt;/button&gt;
     );
   }
   return (
     &lt;Link to={`/people/${personId}`} className={`${baseClass} hover:-translate-y-0.5 hover:border-ds-accent/70 hover:shadow-neon`}&gt;
-      &lt;CreditCardContent name={name} imageUrl={imageUrl} roleLabel={roleLabel} /&gt;
+      &lt;CreditCardContent name={name} imageUrl={imageUrl} roleLabel={roleLabel} lists={lists} /&gt;
     &lt;/Link&gt;
   );
 }
@@ -234,7 +246,7 @@ export function PersonCreditCard({ personId, name, imageUrl, roleLabel, isSelect
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-17T22:04:51.356Z
+                at 2026-12-22T20:20:17.173Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
