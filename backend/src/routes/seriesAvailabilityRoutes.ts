@@ -21,6 +21,9 @@ function parseUpdateCommand(req: Request) {
     countryCode: body.countryCode,
     availableFrom: body.availableFrom,
     availableTo: body.availableTo,
+    dubbedLanguages: body.dubbedLanguages,
+    subtitleLanguages: body.subtitleLanguages,
+    subtitledOnly: body.subtitledOnly,
   };
 }
 

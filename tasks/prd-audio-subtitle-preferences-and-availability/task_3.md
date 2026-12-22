@@ -27,10 +27,10 @@ No frontend React skill is needed for this backend-only task.
 
 ## Subtasks
 
-- [ ] 3.1 Update `backend/src/types/seriesAvailability.ts` adding `dubbedLanguages`, `subtitleLanguages`, and `subtitledOnly` to stored, response, create, and update types.
-- [ ] 3.2 Update `backend/src/data/seriesAvailabilityQueries.ts`, `seriesAvailabilityRowMapper.ts`, and `seriesAvailabilityRepository.ts` to select, insert, update, and map the 3 language columns.
-- [ ] 3.3 Update `backend/src/services/seriesAvailabilityValidation.ts`, `seriesAvailabilityUpdateHelper.ts`, and `seriesAvailabilityOrdering.ts` to validate create and partial-update payloads (including merged `subtitledOnly` conflict checks) and present the 3 fields.
-- [ ] 3.4 Add unit tests (`UT-03`) and HTTP integration tests (`IT-02`, `IT-03`) verifying persistence, conflict rejection, legacy row defaults, and Layer 2 series cache invalidation.
+- [x] 3.1 Update `backend/src/types/seriesAvailability.ts` adding `dubbedLanguages`, `subtitleLanguages`, and `subtitledOnly` to stored, response, create, and update types.
+- [x] 3.2 Update `backend/src/data/seriesAvailabilityQueries.ts`, `seriesAvailabilityRowMapper.ts`, and `seriesAvailabilityRepository.ts` to select, insert, update, and map the 3 language columns.
+- [x] 3.3 Update `backend/src/services/seriesAvailabilityValidation.ts`, `seriesAvailabilityUpdateHelper.ts`, and `seriesAvailabilityOrdering.ts` to validate create and partial-update payloads (including merged `subtitledOnly` conflict checks) and present the 3 fields.
+- [x] 3.4 Add unit tests (`UT-03`) and HTTP integration tests (`IT-02`, `IT-03`) verifying persistence, conflict rejection, legacy row defaults, and Layer 2 series cache invalidation.
 
 ## Implementation details
 
@@ -50,12 +50,12 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-03 - `seriesAvailabilityUpdateHelper` validates partial PATCH consistency
+- [x] UT-03 - `seriesAvailabilityUpdateHelper` validates partial PATCH consistency
 
 ### Integration tests
 
-- [ ] IT-02 - `POST/PATCH /api/series/:id/availability` with language metadata & conflict check
-- [ ] IT-03 - Updating availability language metadata invalidates Layer 2 `user_series_profile_cache`
+- [x] IT-02 - `POST/PATCH /api/series/:id/availability` with language metadata & conflict check
+- [x] IT-03 - Updating availability language metadata invalidates Layer 2 `user_series_profile_cache`
 
 ### E2E tests
 

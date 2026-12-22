@@ -1,51 +1,38 @@
 import { AppError } from '../types/error';
 import type {
-  AvailabilityViewer,
-  StoredSeriesAvailability,
-  UpdateStoredSeriesAvailabilityInput,
+  AvailabilityViewer, StoredSeriesAvailability, UpdateStoredSeriesAvailabilityInput,
 } from '../types/seriesAvailability';
 import type { StreamingServiceStore } from '../types/streamingService';
+import { validateLanguageCodeList, validateSubtitledOnlyConsistency } from './audioPreferenceValidation';
 import {
-  parseOptionalAvailabilityDate,
-  validateAvailabilityDateOrder,
-  validateCountryCode,
+  parseOptionalAvailabilityDate, validateAvailabilityDateOrder, validateCountryCode, validateSubtitledOnlyFlag,
 } from './seriesAvailabilityValidation';
 import { validateUuid } from './userValidation';
 
 export type ListSeriesAvailabilityCommand = {
-  seriesId: number;
-  viewer?: AvailabilityViewer;
-  countryCode?: unknown;
+  seriesId: number; viewer?: AvailabilityViewer; countryCode?: unknown;
 };
 
 export type CreateSeriesAvailabilityCommand = {
-  seriesId: number;
-  actor: AvailabilityViewer;
-  payload: unknown;
+  seriesId: number; actor: AvailabilityViewer; payload: unknown;
 };
 
 export type UpdateSeriesAvailabilityCommand = {
-  seriesId: number;
-  entryId: unknown;
-  actor: AvailabilityViewer;
-  streamingServiceId?: unknown;
-  countryCode?: unknown;
-  availableFrom?: unknown;
-  availableTo?: unknown;
+  seriesId: number; entryId: unknown; actor: AvailabilityViewer;
+  streamingServiceId?: unknown; countryCode?: unknown; availableFrom?: unknown; availableTo?: unknown;
+  dubbedLanguages?: unknown; subtitleLanguages?: unknown; subtitledOnly?: unknown;
 };
 
 export type DeleteSeriesAvailabilityCommand = {
-  seriesId: number;
-  entryId: unknown;
-  actor: AvailabilityViewer;
+  seriesId: number; entryId: unknown; actor: AvailabilityViewer;
 };
 
 export function hasSeriesAvailabilityUpdateFields(command: UpdateSeriesAvailabilityCommand): boolean {
   return (
-    command.streamingServiceId !== undefined ||
-    command.countryCode !== undefined ||
-    command.availableFrom !== undefined ||
-    command.availableTo !== undefined
+    command.streamingServiceId !== undefined || command.countryCode !== undefined ||
+    command.availableFrom !== undefined || command.availableTo !== undefined ||
+    command.dubbedLanguages !== undefined || command.subtitleLanguages !== undefined ||
+    command.subtitledOnly !== undefined
   );
 }
 
@@ -78,13 +65,19 @@ export function buildAvailabilityUpdateTuple(
     ? parseOptionalAvailabilityDate(command.availableTo, 'seriesAvailability.invalidAvailableTo')
     : existing.availableTo;
   validateAvailabilityDateOrder(availableFrom, availableTo);
+  const dubbedLanguages = command.dubbedLanguages !== undefined
+    ? (validateLanguageCodeList(command.dubbedLanguages) ?? [])
+    : existing.dubbedLanguages;
+  const subtitleLanguages = command.subtitleLanguages !== undefined
+    ? (validateLanguageCodeList(command.subtitleLanguages) ?? [])
+    : existing.subtitleLanguages;
+  const subtitledOnly = command.subtitledOnly !== undefined
+    ? (validateSubtitledOnlyFlag(command.subtitledOnly) ?? false)
+    : existing.subtitledOnly;
+  validateSubtitledOnlyConsistency(subtitledOnly, dubbedLanguages);
   return {
-    entryId: existing.id,
-    seriesId: command.seriesId,
-    streamingServiceId,
-    countryCode,
-    availableFrom,
-    availableTo,
+    entryId: existing.id, seriesId: command.seriesId, streamingServiceId, countryCode,
+    availableFrom, availableTo, dubbedLanguages, subtitleLanguages, subtitledOnly,
     updatedByUserId: command.actor.id,
   };
 }

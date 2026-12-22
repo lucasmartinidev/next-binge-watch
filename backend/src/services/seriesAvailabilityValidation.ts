@@ -1,4 +1,6 @@
+import type { AudioLanguageCode } from '../types/audioPreference';
 import { AppError } from '../types/error';
+import { validateLanguageCodeList, validateSubtitledOnlyConsistency } from './audioPreferenceValidation';
 import { parseCalendarDate } from './calendarDate';
 import { validateUuid } from './userValidation';
 
@@ -10,6 +12,9 @@ export type ValidatedCreateSeriesAvailability = {
   countryCode: string;
   availableFrom: string | null;
   availableTo: string | null;
+  dubbedLanguages: AudioLanguageCode[];
+  subtitleLanguages: AudioLanguageCode[];
+  subtitledOnly: boolean;
 };
 
 export function validateCountryCode(raw: unknown, allowDefault = true): string {
@@ -43,6 +48,14 @@ export function validateAvailabilityDateOrder(availableFrom: string | null, avai
   }
 }
 
+export function validateSubtitledOnlyFlag(raw: unknown): boolean | undefined {
+  if (raw === undefined) return undefined;
+  if (typeof raw !== 'boolean') {
+    throw new AppError('VALIDATION_ERROR', 'seriesAvailability.invalidUpdate');
+  }
+  return raw;
+}
+
 export function validateCreateSeriesAvailabilityPayload(raw: unknown): ValidatedCreateSeriesAvailability {
   if (typeof raw !== 'object' || raw === null) {
     throw new AppError('VALIDATION_ERROR', 'seriesAvailability.invalidUpdate');
@@ -53,5 +66,9 @@ export function validateCreateSeriesAvailabilityPayload(raw: unknown): Validated
   const availableFrom = parseOptionalAvailabilityDate(obj.availableFrom, 'seriesAvailability.invalidAvailableFrom');
   const availableTo = parseOptionalAvailabilityDate(obj.availableTo, 'seriesAvailability.invalidAvailableTo');
   validateAvailabilityDateOrder(availableFrom, availableTo);
-  return { streamingServiceId, countryCode, availableFrom, availableTo };
+  const dubbedLanguages = validateLanguageCodeList(obj.dubbedLanguages) ?? [];
+  const subtitleLanguages = validateLanguageCodeList(obj.subtitleLanguages) ?? [];
+  const subtitledOnly = validateSubtitledOnlyFlag(obj.subtitledOnly) ?? false;
+  validateSubtitledOnlyConsistency(subtitledOnly, dubbedLanguages);
+  return { streamingServiceId, countryCode, availableFrom, availableTo, dubbedLanguages, subtitleLanguages, subtitledOnly };
 }

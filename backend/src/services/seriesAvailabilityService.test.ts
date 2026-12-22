@@ -17,7 +17,7 @@ function createInMemoryStore(rows: StoredSeriesAvailability[], svcs: Map<string,
         throw new AppError('CONFLICT', 'seriesAvailability.duplicateOpenEntry');
       }
       const svc = svcs.get(input.streamingServiceId)!;
-      const created: StoredSeriesAvailability = { id: input.id, seriesId: input.seriesId, streamingServiceId: input.streamingServiceId, service: { id: svc.id, name: svc.name, websiteUrl: svc.websiteUrl, logoUrl: null, isActive: svc.isActive }, countryCode: input.countryCode, availableFrom: input.availableFrom, availableTo: input.availableTo, isSubscribed: false, createdByUserId: input.createdByUserId, createdByUsername: 'creator', createdAt: '', updatedAt: '' };
+      const created: StoredSeriesAvailability = { id: input.id, seriesId: input.seriesId, streamingServiceId: input.streamingServiceId, service: { id: svc.id, name: svc.name, websiteUrl: svc.websiteUrl, logoUrl: null, isActive: svc.isActive }, countryCode: input.countryCode, availableFrom: input.availableFrom, availableTo: input.availableTo, dubbedLanguages: input.dubbedLanguages, subtitleLanguages: input.subtitleLanguages, subtitledOnly: input.subtitledOnly, isSubscribed: false, createdByUserId: input.createdByUserId, createdByUsername: 'creator', createdAt: '', updatedAt: '' };
       rows.push(created);
       return created;
     },
@@ -25,7 +25,7 @@ function createInMemoryStore(rows: StoredSeriesAvailability[], svcs: Map<string,
       const idx = rows.findIndex((r) => r.id === input.entryId && r.seriesId === input.seriesId);
       if (idx < 0) return null;
       const svc = svcs.get(input.streamingServiceId)!;
-      rows[idx] = { ...rows[idx], streamingServiceId: input.streamingServiceId, service: { id: svc.id, name: svc.name, websiteUrl: svc.websiteUrl, logoUrl: null, isActive: svc.isActive }, countryCode: input.countryCode, availableFrom: input.availableFrom, availableTo: input.availableTo };
+      rows[idx] = { ...rows[idx], streamingServiceId: input.streamingServiceId, service: { id: svc.id, name: svc.name, websiteUrl: svc.websiteUrl, logoUrl: null, isActive: svc.isActive }, countryCode: input.countryCode, availableFrom: input.availableFrom, availableTo: input.availableTo, dubbedLanguages: input.dubbedLanguages, subtitleLanguages: input.subtitleLanguages, subtitledOnly: input.subtitledOnly };
       return rows[idx];
     },
     async deleteById(seriesId, id) {
