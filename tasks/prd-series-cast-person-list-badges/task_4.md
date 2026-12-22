@@ -25,9 +25,9 @@ No React authoring skill is required for Playwright specs, though selectors must
 
 ## Subtasks
 
-- [ ] 4.1 Create `e2e/series-cast-person-list-badges.spec.ts` covering sign-in, creating multiple custom people lists (short, equal-length tie, and >16-character names), assigning cast and crew members, opening `/series/:id`, verifying pill text, truncation, and tooltip attributes.
-- [ ] 4.2 Extend the spec to rename/remove a people list and verify the series profile immediately refreshes its badges (confirming Layer 2 cache invalidation).
-- [ ] 4.3 Run `cd e2e && npx playwright test e2e/series-cast-person-list-badges.spec.ts` and confirm all assertions pass cleanly.
+- [x] 4.1 Create `e2e/series-cast-person-list-badges.spec.ts` covering sign-in, creating multiple custom people lists (short, equal-length tie, and >16-character names), assigning cast and crew members, opening `/series/:id`, verifying pill text, truncation, and tooltip attributes.
+- [x] 4.2 Extend the spec to rename/remove a people list and verify the series profile immediately refreshes its badges (confirming Layer 2 cache invalidation).
+- [x] 4.3 Run `cd e2e && npx playwright test e2e/series-cast-person-list-badges.spec.ts` and confirm all assertions pass cleanly.
 
 ## Implementation details
 
@@ -54,7 +54,7 @@ Not applicable for this task.
 
 ### E2E tests
 
-- [ ] E2E-01 - Series profile displays shortest-name `+N` and truncated pills on cast and crew
+- [x] E2E-01 - Series profile displays shortest-name `+N` and truncated pills on cast and crew
 
 ## Relevant files
 
