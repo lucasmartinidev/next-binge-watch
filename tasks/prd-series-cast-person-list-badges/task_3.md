@@ -29,12 +29,12 @@ Implement the pure shortest-name selection and 16-character truncation utility, 
 
 ## Subtasks
 
-- [ ] 3.1 Add optional `lists?: ListBadgeSummary[]` to `CastMember` and `CrewMember` in `frontend/src/types/series.ts`.
-- [ ] 3.2 Add localized tooltip/accessible label keys in `frontend/src/i18n/en.ts` and `frontend/src/i18n/pt-BR.ts`.
-- [ ] 3.3 Create `frontend/src/components/series/personListBadgeUtils.ts` with `selectPrimaryPersonList`, `formatPersonListBadgeName`, and `buildPersonListBadgeSummary`.
-- [ ] 3.4 Create `frontend/src/components/series/PersonListSummaryPill.tsx` rendering the non-interactive colored `<span>` pill with tooltip and localized `aria-label`.
-- [ ] 3.5 Update `PersonCreditCard.tsx`, `CastGrid.tsx`, and `CrewGrid.tsx` to pass and render `lists` cleanly in both normal navigation mode and collaboration selection mode.
-- [ ] 3.6 Add unit tests (`UT-01`, `UT-02`, `UT-03`, `UT-05`) verifying selection, tie-breaking, truncation, tooltips, color tokens, and card rendering.
+- [x] 3.1 Add optional `lists?: ListBadgeSummary[]` to `CastMember` and `CrewMember` in `frontend/src/types/series.ts`.
+- [x] 3.2 Add localized tooltip/accessible label keys in `frontend/src/i18n/en.ts` and `frontend/src/i18n/pt-BR.ts`.
+- [x] 3.3 Create `frontend/src/components/series/personListBadgeUtils.ts` with `selectPrimaryPersonList`, `formatPersonListBadgeName`, and `buildPersonListBadgeSummary`.
+- [x] 3.4 Create `frontend/src/components/series/PersonListSummaryPill.tsx` rendering the non-interactive colored `<span>` pill with tooltip and localized `aria-label`.
+- [x] 3.5 Update `PersonCreditCard.tsx`, `CastGrid.tsx`, and `CrewGrid.tsx` to pass and render `lists` cleanly in both normal navigation mode and collaboration selection mode.
+- [x] 3.6 Add unit tests (`UT-01`, `UT-02`, `UT-03`, `UT-05`) verifying selection, tie-breaking, truncation, tooltips, color tokens, and card rendering.
 
 ## Implementation details
 
@@ -57,10 +57,10 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-01 - `selectPrimaryPersonList` picks shortest name and breaks ties by first match
-- [ ] UT-02 - `formatPersonListBadgeName` caps at 16 chars (`13` + `...`)
-- [ ] UT-03 - `buildPersonListBadgeSummary` formats single vs multiple lists & comma tooltip
-- [ ] UT-05 - `PersonCreditCard` / `CastGrid` / `CrewGrid` render pill, tooltip, and link
+- [x] UT-01 - `selectPrimaryPersonList` picks shortest name and breaks ties by first match
+- [x] UT-02 - `formatPersonListBadgeName` caps at 16 chars (`13` + `...`)
+- [x] UT-03 - `buildPersonListBadgeSummary` formats single vs multiple lists & comma tooltip
+- [x] UT-05 - `PersonCreditCard` / `CastGrid` / `CrewGrid` render pill, tooltip, and link
 
 ### Integration tests
 

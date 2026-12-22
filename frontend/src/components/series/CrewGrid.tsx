@@ -22,6 +22,7 @@ export function CrewGrid({ crew, selection }: { crew: CrewMember[] | null; selec
                 name={member.name}
                 imageUrl={member.imageUrl}
                 roleLabel={member.role}
+                lists={member.lists}
                 isSelecting={isSelecting}
                 isSelected={selection?.isSelected(member.personId) ?? false}
                 onToggle={() => selection?.togglePerson(toCollaborationPersonSummary({ id: member.personId, name: member.name, imageUrl: member.imageUrl }))}

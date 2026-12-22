@@ -5,6 +5,7 @@ export const LIST_PT_BR_DICTIONARY = {
   listOverflowMoreLabel: '+{count} mais',
   listOverflowClose: 'Fechar listas extras',
   listInListsAria: 'Nas listas',
+  personListsTooltip: 'Listas: {names}',
   listManageAction: 'Gerenciar listas',
   listCreateAction: 'Nova lista',
   listCustomizeAction: 'Personalizar',
