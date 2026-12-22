@@ -27,11 +27,11 @@ Extend frontend Series Streaming Availability types, modal form controls (checkb
 
 ## Subtasks
 
-- [ ] 5.1 Update `frontend/src/types/seriesAvailability.ts` adding `dubbedLanguages`, `subtitleLanguages`, and `subtitledOnly`.
-- [ ] 5.2 Add localized labels for availability language fields, badges, and helper hints in `frontend/src/i18n/en.ts` and `frontend/src/i18n/pt-BR.ts`.
-- [ ] 5.3 Create `frontend/src/components/series/AvailabilityLanguageFields.tsx` (checkbox + `aria-pressed` dubbed/subtitle toggle chips with auto-clear/disable behavior) and `AvailabilityLanguageBadges.tsx`.
-- [ ] 5.4 Update `SeriesAvailabilityFormFields.tsx`, `SeriesAvailabilityModal.tsx`, `SeriesAvailabilityRow.tsx`, and `seriesAvailabilityUtils.ts` to wire language fields into draft state, payload builder, and row display.
-- [ ] 5.5 Add/update component tests (`UT-06`) verifying modal toggling, payload submission, badge rendering, and clean legacy rows with no badges.
+- [x] 5.1 Update `frontend/src/types/seriesAvailability.ts` adding `dubbedLanguages`, `subtitleLanguages`, and `subtitledOnly`.
+- [x] 5.2 Add localized labels for availability language fields, badges, and helper hints in `frontend/src/i18n/en.ts` and `frontend/src/i18n/pt-BR.ts`.
+- [x] 5.3 Create `frontend/src/components/series/AvailabilityLanguageFields.tsx` (checkbox + `aria-pressed` dubbed/subtitle toggle chips with auto-clear/disable behavior) and `AvailabilityLanguageBadges.tsx`.
+- [x] 5.4 Update `SeriesAvailabilityFormFields.tsx`, `SeriesAvailabilityModal.tsx`, `SeriesAvailabilityRow.tsx`, and `seriesAvailabilityUtils.ts` to wire language fields into draft state, payload builder, and row display.
+- [x] 5.5 Add/update component tests (`UT-06`) verifying modal toggling, payload submission, badge rendering, and clean legacy rows with no badges.
 
 ## Implementation details
 
@@ -50,7 +50,7 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-06 - `SeriesAvailabilityModal` & `SeriesAvailabilityRow` handle chips, subtitled-only & badges
+- [x] UT-06 - `SeriesAvailabilityModal` & `SeriesAvailabilityRow` handle chips, subtitled-only & badges
 
 ### Integration tests
 

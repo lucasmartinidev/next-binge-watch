@@ -1,3 +1,4 @@
+import type { AudioLanguageCode } from './audioPreference';
 import type { SubscriptionServiceSummary } from './subscription';
 
 export type AvailabilityStatus = 'current' | 'upcoming' | 'past';
@@ -12,6 +13,9 @@ export type SeriesStreamingAvailability = {
   countryCode: string;
   availableFrom: string | null;
   availableTo: string | null;
+  dubbedLanguages: AudioLanguageCode[];
+  subtitleLanguages: AudioLanguageCode[];
+  subtitledOnly: boolean;
   availabilityStatus: AvailabilityStatus;
   isSubscribed: boolean;
   canManage: boolean;
@@ -25,6 +29,9 @@ export type CreateSeriesAvailabilityInput = {
   countryCode?: string;
   availableFrom?: string | null;
   availableTo?: string | null;
+  dubbedLanguages?: AudioLanguageCode[];
+  subtitleLanguages?: AudioLanguageCode[];
+  subtitledOnly?: boolean;
 };
 
 export type UpdateSeriesAvailabilityInput = {
@@ -32,6 +39,9 @@ export type UpdateSeriesAvailabilityInput = {
   countryCode?: string;
   availableFrom?: string | null;
   availableTo?: string | null;
+  dubbedLanguages?: AudioLanguageCode[];
+  subtitleLanguages?: AudioLanguageCode[];
+  subtitledOnly?: boolean;
 };
 
 export type PartitionedSeriesAvailability = {

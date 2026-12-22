@@ -4,6 +4,7 @@ import { useI18n } from '@/hooks/useI18n';
 import type { TranslationKey } from '@/i18n/en';
 import type { Locale } from '@/types/locale';
 import type { SeriesStreamingAvailability } from '@/types/seriesAvailability';
+import { AvailabilityLanguageBadges } from './AvailabilityLanguageBadges';
 import { formatAvailabilityDate, isLeavingInFuture } from './seriesAvailabilityUtils';
 
 type SeriesAvailabilityRowProps = {
@@ -52,6 +53,11 @@ export function SeriesAvailabilityRow({ entry, busy, onEdit, onDelete }: SeriesA
         <StreamingServiceLogo name={entry.service.name} logoUrl={entry.service.logoUrl} size="sm" />
         <div className="min-w-0 space-y-1">
           <AvailabilityBadges entry={entry} />
+          <AvailabilityLanguageBadges
+            dubbedLanguages={entry.dubbedLanguages}
+            subtitleLanguages={entry.subtitleLanguages}
+            subtitledOnly={entry.subtitledOnly}
+          />
           <p className="text-xs text-ds-muted">{buildAvailabilityMeta(entry, locale, t)}</p>
         </div>
       </div>
