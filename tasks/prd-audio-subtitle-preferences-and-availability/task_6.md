@@ -25,8 +25,8 @@ No React authoring skill is required for Playwright specs, though selectors must
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/audio-preferences-and-availability.spec.ts` covering owner profile audio preference update (`Dubbed only`, `pt-BR`), privacy verification between friend and non-friend/private states, and series availability `subtitledOnly` + subtitle language creation/display.
-- [ ] 6.2 Run `cd e2e && npx playwright test e2e/audio-preferences-and-availability.spec.ts` and confirm all assertions pass.
+- [x] 6.1 Create `e2e/audio-preferences-and-availability.spec.ts` covering owner profile audio preference update (`Dubbed only`, `pt-BR`), privacy verification between friend and non-friend/private states, and series availability `subtitledOnly` + subtitle language creation/display.
+- [x] 6.2 Run `cd e2e && npx playwright test e2e/audio-preferences-and-availability.spec.ts` and confirm all assertions pass.
 
 ## Implementation details
 
@@ -53,7 +53,7 @@ Not applicable for this task.
 
 ### E2E tests
 
-- [ ] E2E-01 - Profile audio preference + privacy visibility and series availability language badges
+- [x] E2E-01 - Profile audio preference + privacy visibility and series availability language badges
 
 ## Relevant files
 
