@@ -8,6 +8,7 @@ export type CastMember = {
   name: string;
   imageUrl: string | null;
   characterName: string;
+  lists: ListBadgeSummary[];
 };
 
 export type CrewMember = {
@@ -15,6 +16,7 @@ export type CrewMember = {
   name: string;
   imageUrl: string | null;
   role: string;
+  lists: ListBadgeSummary[];
 };
 
 export type EpisodeItem = {

@@ -14,6 +14,7 @@ export type SeriesProfileInput = {
   savedStatus: WatchStatus | null;
   watchedIds: Set<number>;
   lists: ListBadgeSummary[];
+  personBadges?: Map<number, ListBadgeSummary[]>;
   watchStreamings?: SeriesWatchStreaming[];
   streamingAvailability?: SeriesStreamingAvailability[];
   partialData: boolean;
@@ -36,8 +37,8 @@ export function buildSeriesProfile(input: SeriesProfileInput): SeriesProfile {
     imageUrl: show.image?.original ?? show.image?.medium ?? null,
     summary: stripHtml(show.summary),
     tvmazeUrl: show.url,
-    cast: mapCast(show._embedded?.cast ?? []),
-    crew: input.crew ? mapCrew(input.crew) : null,
+    cast: mapCast(show._embedded?.cast ?? [], input.personBadges),
+    crew: input.crew ? mapCrew(input.crew, input.personBadges) : null,
     seasons: groupSeasons(episodes, input.watchedIds),
     tracking: buildTrackingState(episodes, input.watchedIds, input.savedStatus),
     lists: input.lists,

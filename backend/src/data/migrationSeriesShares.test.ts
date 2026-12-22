@@ -47,7 +47,8 @@ describe('Series Shares Migration (IT-01)', () => {
   });
 
   it('IT-01: rolls back cleanly with down and restores series_shares on up', async () => {
-    await runTestMigration('down', 3);
+    const appliedRes = await db.query<{ c: number }>(`SELECT COUNT(*)::int AS c FROM pgmigrations WHERE name >= '1765300000000_series-shares'`);
+    await runTestMigration('down', appliedRes.rows[0].c);
     try {
       expect((await db.query("SELECT to_regclass('public.series_shares') AS tbl")).rows[0].tbl).toBeNull();
     } finally {

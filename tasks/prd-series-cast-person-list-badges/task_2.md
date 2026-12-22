@@ -28,11 +28,11 @@ No frontend React skill is needed for this backend-only task.
 
 ## Subtasks
 
-- [ ] 2.1 Add `lists: ListBadgeSummary[]` to `CastMember` and `CrewMember` in `backend/src/types/series.ts`.
-- [ ] 2.2 Create `backend/src/services/seriesPersonIds.ts` with pure helpers `collectSeriesPersonIds` and `collectProfilePersonIds`.
-- [ ] 2.3 Update `mapCast` and `mapCrew` in `backend/src/services/seriesMapper.ts` and `buildSeriesProfile` in `backend/src/services/seriesProfileMapper.ts` to populate `lists` from an optional `Map<number, ListBadgeSummary[]>`.
-- [ ] 2.4 Update `SeriesService` in `backend/src/services/seriesService.ts` to batch-fetch `getPersonBadgesMap` for authenticated viewers and pass `referencedPersonIds` when calling `userCache.upsertSeriesProfile`.
-- [ ] 2.5 Add unit tests (`UT-04`) and HTTP integration tests (`IT-01`) covering authenticated, unauthenticated, multi-role, and cross-user isolation scenarios.
+- [x] 2.1 Add `lists: ListBadgeSummary[]` to `CastMember` and `CrewMember` in `backend/src/types/series.ts`.
+- [x] 2.2 Create `backend/src/services/seriesPersonIds.ts` with pure helpers `collectSeriesPersonIds` and `collectProfilePersonIds`.
+- [x] 2.3 Update `mapCast` and `mapCrew` in `backend/src/services/seriesMapper.ts` and `buildSeriesProfile` in `backend/src/services/seriesProfileMapper.ts` to populate `lists` from an optional `Map<number, ListBadgeSummary[]>`.
+- [x] 2.4 Update `SeriesService` in `backend/src/services/seriesService.ts` to batch-fetch `getPersonBadgesMap` for authenticated viewers and pass `referencedPersonIds` when calling `userCache.upsertSeriesProfile`.
+- [x] 2.5 Add unit tests (`UT-04`) and HTTP integration tests (`IT-01`) covering authenticated, unauthenticated, multi-role, and cross-user isolation scenarios.
 
 ## Implementation details
 
@@ -51,11 +51,11 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-04 - `SeriesService` hydrates cast and crew `lists` in a single batched lookup
+- [x] UT-04 - `SeriesService` hydrates cast and crew `lists` in a single batched lookup
 
 ### Integration tests
 
-- [ ] IT-01 - `GET /api/series/:id` returns hydrated `cast[].lists` and `crew[].lists` for user
+- [x] IT-01 - `GET /api/series/:id` returns hydrated `cast[].lists` and `crew[].lists` for user
 
 ### E2E tests
 
