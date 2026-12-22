@@ -54,6 +54,14 @@ export function ProfileSectionPrivacyFields({ baseId, email, visibility, onChang
       <VisibilitySelect id={`${baseId}-vis-memberSince`} label={t('profileMemberSinceLabel')} value={visibility.memberSince} onChange={(val) => onChangeVisibility('memberSince', val)} />
       <VisibilitySelect id={`${baseId}-vis-stats`} label={t('profileStatsHeading')} value={visibility.stats} onChange={(val) => onChangeVisibility('stats', val)} />
       <VisibilitySelect id={`${baseId}-vis-subscriptions`} label={t('profileSubscriptionsHeading')} value={visibility.subscriptions} onChange={(val) => onChangeVisibility('subscriptions', val)} />
+      <div className="space-y-1">
+        <VisibilitySelect id={`${baseId}-vis-audioPreference`} label={t('profilePrivacyAudioPreferenceLabel')} value={visibility.audioPreference} onChange={(val) => onChangeVisibility('audioPreference', val)} />
+        <p className="text-[11px] text-ds-muted">{t('profilePrivacyAudioPreferenceHint')}</p>
+      </div>
+      <div className="space-y-1">
+        <VisibilitySelect id={`${baseId}-vis-watchingProgress`} label={t('profilePrivacyWatchingProgressLabel')} value={visibility.watchingProgress} onChange={(val) => onChangeVisibility('watchingProgress', val)} />
+        <p className="text-[11px] text-ds-muted">{t('profilePrivacyWatchingProgressHint')}</p>
+      </div>
       <p className="text-xs text-ds-muted">{t('profileFriendsHint')}</p>
     </fieldset>
   );

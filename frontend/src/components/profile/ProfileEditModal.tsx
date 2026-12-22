@@ -6,6 +6,7 @@ import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useI18n } from '@/hooks/useI18n';
 import { useProfileEditForm } from '@/hooks/useProfileEditForm';
 import type { OwnerUserProfile, UpdateUserProfileInput } from '@/types/userProfile';
+import { ProfileAudioPreferenceFields } from './ProfileAudioPreferenceFields';
 import { ProfileIdentityFields } from './ProfileIdentityFields';
 import { ProfileSectionPrivacyFields } from './ProfilePrivacyFields';
 
@@ -51,6 +52,7 @@ export function ProfileEditModal({ profile, saving, onClose, onSave }: ProfileEd
         <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-5">
           {error ? <div ref={alertRef} id={errorId} role="alert" className="rounded-control border border-rose-500/50 bg-rose-500/15 px-3 py-2 text-sm text-rose-200">{error}</div> : null}
           <ProfileIdentityFields baseId={baseId} username={profile.username} displayName={draft.displayName} bio={draft.bio} avatarColor={draft.avatarColor} country={draft.country} visibility={draft.visibility} errorTarget={errorTarget} errorId={errorId} onChangeDisplayName={(v) => setField('displayName', v)} onChangeBio={(v) => setField('bio', v)} onChangeAvatarColor={(v) => setField('avatarColor', v)} onChangeCountry={(v) => setField('country', v)} onChangeVisibility={setVisibility} />
+          <ProfileAudioPreferenceFields baseId={baseId} audioPreference={draft.audioPreference} preferredAudioLanguage={draft.preferredAudioLanguage} onChangeMode={(v) => setField('audioPreference', v)} onChangeLanguage={(v) => setField('preferredAudioLanguage', v)} />
           <ProfileSectionPrivacyFields baseId={baseId} email={profile.email} visibility={draft.visibility} onChangeVisibility={setVisibility} />
           <ProfileEditModalActions saving={saving} onClose={onClose} />
         </form>

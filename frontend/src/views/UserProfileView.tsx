@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { ProfileRelationshipActions } from '@/components/friends/ProfileRelationshipActions';
 import { ListShareModal } from '@/components/lists/ListShareModal';
 import { ProfileAdminCard } from '@/components/profile/ProfileAdminCard';
+import { ProfileAudioPreferenceCard } from '@/components/profile/ProfileAudioPreferenceCard';
 import { ProfileEditModal } from '@/components/profile/ProfileEditModal';
 import { ProfileHeaderCard } from '@/components/profile/ProfileHeaderCard';
 import { ProfileListsSection } from '@/components/profile/ProfileListsSection';
@@ -51,6 +52,7 @@ export function UserProfileView() {
       <ProfileNotices profile={profile} isBlockedByMe={isBlockedByMe} savedNotice={savedNotice} />
       <ProfileHeaderCard profile={profile} onEdit={() => { setSavedNotice(false); setEditing(true); }} actionSlot={actionSlot} />
       {profile.isOwner ? <ProfileOwnerQuickActions /> : null}
+      <ProfileAudioPreferenceCard audioPreference={profile.audioPreference} preferredAudioLanguage={profile.preferredAudioLanguage} visibility={vis?.audioPreference} isOwner={profile.isOwner} />
       {profile.stats ? <ProfileStatsCard stats={profile.stats} visibility={vis?.stats} /> : null}
       {profile.subscriptions ? <ProfileSubscriptionsCard subscriptions={profile.subscriptions} visibility={vis?.subscriptions} isOwner={profile.isOwner} /> : null}
       {!isBlockedByMe ? <ProfileListsSection username={profile.username} isOwner={profile.isOwner} lists={profileLists.lists} loading={profileLists.loading} error={profileLists.error} onRetry={() => void profileLists.reload()} onShareList={profile.isOwner ? setShareList : undefined} /> : null}

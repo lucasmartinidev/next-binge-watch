@@ -21,16 +21,23 @@ const OWNER_PROFILE: OwnerUserProfile = {
   avatarColor: 'cyan',
   bio: null,
   country: null,
+  audioPreference: null,
+  preferredAudioLanguage: null,
   memberSince: '2026-01-10T00:00:00.000Z',
   stats: { totalSeries: 4, wantToWatch: 1, watching: 2, watched: 1, watchedEpisodes: 18 },
   subscriptions: [{ id: 's1', streamingService: { id: 'svc1', name: 'Netflix', websiteUrl: 'https://netflix.com', logoUrl: null, isActive: true } }],
-  visibility: { displayName: 'public', avatar: 'public', bio: 'private', country: 'private', memberSince: 'private', stats: 'private', subscriptions: 'private' },
+  visibility: {
+    displayName: 'public', avatar: 'public', bio: 'private', country: 'private',
+    memberSince: 'private', stats: 'private', subscriptions: 'private',
+    audioPreference: 'friends', watchingProgress: 'friends',
+  },
   updatedAt: '2026-12-01T00:00:00.000Z',
 };
 
 const PRIVATE_PUBLIC_PROFILE: PublicUserProfile = {
   userId: 'u2', username: 'alice', isOwner: false, displayName: null, avatarColor: null,
-  bio: null, country: null, memberSince: null, stats: null, subscriptions: null,
+  bio: null, country: null, audioPreference: null, preferredAudioLanguage: null,
+  memberSince: null, stats: null, subscriptions: null,
   relationship: { status: 'none', requestId: null, message: null, createdAt: null },
 };
 
@@ -135,5 +142,35 @@ describe('UserProfileView (UT-06)', () => {
     expect(screen.queryByTestId('profile-admin-card')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Manage subscriptions' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Change Password/i })).not.toBeInTheDocument();
+  });
+
+  it('UT-05: edits and displays audio preference, preferred language, and new privacy controls', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getUserProfile).mockResolvedValue(OWNER_PROFILE);
+    vi.mocked(updateOwnProfile).mockResolvedValue({
+      ...OWNER_PROFILE,
+      audioPreference: 'dubbed_only',
+      preferredAudioLanguage: 'pt-BR',
+      visibility: { ...OWNER_PROFILE.visibility, audioPreference: 'public', watchingProgress: 'private' },
+    });
+    renderProfileRoute();
+    expect(await screen.findByText('No audio or subtitle preference configured yet.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Edit Profile & Privacy' }));
+    await user.selectOptions(screen.getByLabelText('Watching preference'), 'dubbed_only');
+    await user.selectOptions(screen.getByLabelText('Preferred language (optional)'), 'pt-BR');
+    await user.selectOptions(screen.getByLabelText('Audio/Subtitle Preference'), 'public');
+    await user.selectOptions(screen.getByLabelText('Series Watching Progress'), 'private');
+    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+    await waitFor(() =>
+      expect(updateOwnProfile).toHaveBeenCalledWith(
+        expect.objectContaining({
+          audioPreference: 'dubbed_only',
+          preferredAudioLanguage: 'pt-BR',
+          visibility: expect.objectContaining({ audioPreference: 'public', watchingProgress: 'private' }),
+        }),
+        'en',
+      ),
+    );
+    expect(await screen.findByText('Dubbed only · Portuguese (Brazil)')).toBeInTheDocument();
   });
 });

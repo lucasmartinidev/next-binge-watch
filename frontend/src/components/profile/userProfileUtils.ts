@@ -27,6 +27,8 @@ export function hasVisibleProfileDetails(profile: UserProfile): boolean {
     pub.displayName !== null ||
     pub.bio !== null ||
     pub.country !== null ||
+    pub.audioPreference !== null ||
+    pub.preferredAudioLanguage !== null ||
     pub.memberSince !== null ||
     pub.stats !== null ||
     pub.subscriptions !== null

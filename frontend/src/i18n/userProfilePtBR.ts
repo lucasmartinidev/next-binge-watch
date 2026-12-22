@@ -1,4 +1,7 @@
+import { AUDIO_PREFERENCE_PT_BR_DICTIONARY } from './audioPreferencePtBR';
+
 export const USER_PROFILE_PT_BR_DICTIONARY = {
+  ...AUDIO_PREFERENCE_PT_BR_DICTIONARY,
   navMyProfile: 'Meu Perfil',
   profileEditAction: 'Editar Perfil e Privacidade',
   profileNotFoundTitle: 'Usuário não encontrado',

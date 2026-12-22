@@ -19,10 +19,16 @@ const OWNER_PROFILE: OwnerUserProfile = {
   avatarColor: 'cyan',
   bio: null,
   country: null,
+  audioPreference: null,
+  preferredAudioLanguage: null,
   memberSince: '2026-01-01T00:00:00.000Z',
   stats: { totalSeries: 0, wantToWatch: 0, watching: 0, watched: 0, watchedEpisodes: 0 },
   subscriptions: [],
-  visibility: { displayName: 'public', avatar: 'public', bio: 'private', country: 'private', memberSince: 'private', stats: 'private', subscriptions: 'private' },
+  visibility: {
+    displayName: 'public', avatar: 'public', bio: 'private', country: 'private',
+    memberSince: 'private', stats: 'private', subscriptions: 'private',
+    audioPreference: 'friends', watchingProgress: 'friends',
+  },
   updatedAt: '2026-12-01T00:00:00.000Z',
 };
 

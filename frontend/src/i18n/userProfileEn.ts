@@ -1,4 +1,7 @@
+import { AUDIO_PREFERENCE_EN_DICTIONARY } from './audioPreferenceEn';
+
 export const USER_PROFILE_EN_DICTIONARY = {
+  ...AUDIO_PREFERENCE_EN_DICTIONARY,
   navMyProfile: 'My Profile',
   profileEditAction: 'Edit Profile & Privacy',
   profileNotFoundTitle: 'User not found',

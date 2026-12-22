@@ -26,11 +26,11 @@ Add the curated audio preference & language types and localized copy (`en` / `pt
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/audioPreference.ts` and extend `frontend/src/types/userProfile.ts` with `audioPreference`, `preferredAudioLanguage`, and the 2 new visibility keys.
-- [ ] 4.2 Add localized strings for all 5 preference levels, all 10 language names/short codes, profile audio card, and privacy controls/helpers in `frontend/src/i18n/en.ts` and `frontend/src/i18n/pt-BR.ts`.
-- [ ] 4.3 Create `frontend/src/components/profile/ProfileAudioPreferenceCard.tsx` and `ProfileAudioPreferenceFields.tsx`.
-- [ ] 4.4 Update `ProfilePrivacyFields.tsx`, `ProfileEditModal.tsx`, `hooks/useProfileEditForm.ts`, `components/profile/userProfileUtils.ts`, and `views/UserProfileView.tsx`.
-- [ ] 4.5 Add/update component tests (`UT-05`) verifying rendering for owner vs friend vs hidden viewers and form submission of preferences and privacy keys.
+- [x] 4.1 Create `frontend/src/types/audioPreference.ts` and extend `frontend/src/types/userProfile.ts` with `audioPreference`, `preferredAudioLanguage`, and the 2 new visibility keys.
+- [x] 4.2 Add localized strings for all 5 preference levels, all 10 language names/short codes, profile audio card, and privacy controls/helpers in `frontend/src/i18n/en.ts` and `frontend/src/i18n/pt-BR.ts`.
+- [x] 4.3 Create `frontend/src/components/profile/ProfileAudioPreferenceCard.tsx` and `ProfileAudioPreferenceFields.tsx`.
+- [x] 4.4 Update `ProfilePrivacyFields.tsx`, `ProfileEditModal.tsx`, `hooks/useProfileEditForm.ts`, `components/profile/userProfileUtils.ts`, and `views/UserProfileView.tsx`.
+- [x] 4.5 Add/update component tests (`UT-05`) verifying rendering for owner vs friend vs hidden viewers and form submission of preferences and privacy keys.
 
 ## Implementation details
 
@@ -48,7 +48,7 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-05 - `ProfileEditModal` & `ProfileAudioPreferenceCard` render and submit preferences/privacy
+- [x] UT-05 - `ProfileEditModal` & `ProfileAudioPreferenceCard` render and submit preferences/privacy
 
 ### Integration tests
 
