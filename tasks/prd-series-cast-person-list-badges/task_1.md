@@ -28,10 +28,10 @@ No frontend React skill is needed for this backend-only task.
 
 ## Subtasks
 
-- [ ] 1.1 Create reversible migration `backend/migrations/1765600000000_series-cache-person-ids.ts` adding `referenced_person_ids integer[] NOT NULL DEFAULT '{}'::integer[]`, GIN index `idx_user_series_cache_person_ids`, and truncating pre-existing cached series rows on `up()`.
-- [ ] 1.2 Update `UpsertSeriesCacheInput`, `UPSERT_USER_SERIES_CACHE`, and add `DELETE_SERIES_BY_PERSON_FOR_USER` in `backend/src/data/userResponseCacheQueries.ts`.
-- [ ] 1.3 Update `UserResponseCacheRepository.upsertSeriesProfile` and `deletePersonBadgesForUser` in `backend/src/data/userResponseCacheRepository.ts` to persist and surgically delete `user_series_profile_cache` rows by `referenced_person_ids`.
-- [ ] 1.4 Add migration unit test (`UT-06`) and integration tests (`IT-02`, `IT-03`) verifying surgical user-scoped invalidation on person membership and people-list metadata changes.
+- [x] 1.1 Create reversible migration `backend/migrations/1765600000000_series-cache-person-ids.ts` adding `referenced_person_ids integer[] NOT NULL DEFAULT '{}'::integer[]`, GIN index `idx_user_series_cache_person_ids`, and truncating pre-existing cached series rows on `up()`.
+- [x] 1.2 Update `UpsertSeriesCacheInput`, `UPSERT_USER_SERIES_CACHE`, and add `DELETE_SERIES_BY_PERSON_FOR_USER` in `backend/src/data/userResponseCacheQueries.ts`.
+- [x] 1.3 Update `UserResponseCacheRepository.upsertSeriesProfile` and `deletePersonBadgesForUser` in `backend/src/data/userResponseCacheRepository.ts` to persist and surgically delete `user_series_profile_cache` rows by `referenced_person_ids`.
+- [x] 1.4 Add migration unit test (`UT-06`) and integration tests (`IT-02`, `IT-03`) verifying surgical user-scoped invalidation on person membership and people-list metadata changes.
 
 ## Implementation details
 
@@ -49,12 +49,12 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-06 - Migration `1765600000000_series-cache-person-ids` `up` and `down`
+- [x] UT-06 - Migration `1765600000000_series-cache-person-ids` `up` and `down`
 
 ### Integration tests
 
-- [ ] IT-02 - Person list membership mutation surgically invalidates `user_series_profile_cache`
-- [ ] IT-03 - Renaming, recoloring, or deleting a custom people list refreshes cached series profile
+- [x] IT-02 - Person list membership mutation surgically invalidates `user_series_profile_cache`
+- [x] IT-03 - Renaming, recoloring, or deleting a custom people list refreshes cached series profile
 
 ### E2E tests
 

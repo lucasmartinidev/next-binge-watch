@@ -101,6 +101,12 @@ describe('User Response Cache Invalidation (IT-03, IT-04)', () => {
     await request(app).patch(`/api/lists/${customList.body.id}`).set('Cookie', admin.cookie).send({ name: 'Top Favs' });
     expect((await request(app).get('/api/search?q=office&type=series').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
     expect((await request(app).get('/api/people/20').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+    expect((await request(app).get('/api/series/169').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+
+    await request(app).patch(`/api/lists/${personList.body.id}`).set('Cookie', admin.cookie).send({ name: 'Top Actors', color: 'pink' });
+    expect((await request(app).get('/api/series/169').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
+    await request(app).delete(`/api/lists/${personList.body.id}`).set('Cookie', admin.cookie);
+    expect((await request(app).get('/api/series/169').set('Cookie', admin.cookie)).headers['x-cache']).toBe('HIT-CATALOG');
   });
 
   it('IT-04: invalidates across users for availability, catalog updates, subscriptions, role change, and user deletion', async () => {
