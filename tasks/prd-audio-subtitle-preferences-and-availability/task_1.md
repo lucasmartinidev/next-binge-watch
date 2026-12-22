@@ -30,11 +30,11 @@ No frontend React skill is needed for this backend-only task.
 
 ## Subtasks
 
-- [ ] 1.1 Create reversible migration `backend/migrations/1765700000000_audio-preferences-and-availability-languages.ts` adding the 4 columns on `user_profiles` and 3 columns + consistency CHECK constraint on `series_streaming_availability`.
-- [ ] 1.2 Create `backend/src/types/audioPreference.ts` exporting `AUDIO_PREFERENCE_VALUES`, `SUPPORTED_AUDIO_LANGUAGES`, `AudioPreference`, and `AudioLanguageCode`.
-- [ ] 1.3 Add localized error keys (`profile.invalidAudioPreference`, `profile.invalidPreferredAudioLanguage`, `seriesAvailability.invalidLanguageList`, `seriesAvailability.subtitledOnlyConflict`) to `backend/src/types/error.ts` and backend error messages (`en` + `pt-BR`).
-- [ ] 1.4 Create `backend/src/services/audioPreferenceValidation.ts` implementing `validateAudioPreference`, `validatePreferredAudioLanguage`, `validateLanguageCodeList`, and `validateSubtitledOnlyConsistency`.
-- [ ] 1.5 Add unit tests (`UT-01`, `UT-04`) verifying migration `up`/`down` and all validation/deduplication/conflict edge cases.
+- [x] 1.1 Create reversible migration `backend/migrations/1765700000000_audio-preferences-and-availability-languages.ts` adding the 4 columns on `user_profiles` and 3 columns + consistency CHECK constraint on `series_streaming_availability`.
+- [x] 1.2 Create `backend/src/types/audioPreference.ts` exporting `AUDIO_PREFERENCE_VALUES`, `SUPPORTED_AUDIO_LANGUAGES`, `AudioPreference`, and `AudioLanguageCode`.
+- [x] 1.3 Add localized error keys (`profile.invalidAudioPreference`, `profile.invalidPreferredAudioLanguage`, `seriesAvailability.invalidLanguageList`, `seriesAvailability.subtitledOnlyConflict`) to `backend/src/types/error.ts` and backend error messages (`en` + `pt-BR`).
+- [x] 1.4 Create `backend/src/services/audioPreferenceValidation.ts` implementing `validateAudioPreference`, `validatePreferredAudioLanguage`, `validateLanguageCodeList`, and `validateSubtitledOnlyConsistency`.
+- [x] 1.5 Add unit tests (`UT-01`, `UT-04`) verifying migration `up`/`down` and all validation/deduplication/conflict edge cases.
 
 ## Implementation details
 
@@ -53,8 +53,8 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-01 - `audioPreferenceValidation` validates 5 levels, curated languages, dedup & conflict
-- [ ] UT-04 - Migration `1765700000000_audio-preferences-and-availability-languages` `up`/`down`
+- [x] UT-01 - `audioPreferenceValidation` validates 5 levels, curated languages, dedup & conflict
+- [x] UT-04 - Migration `1765700000000_audio-preferences-and-availability-languages` `up`/`down`
 
 ### Integration tests
 
