@@ -48,6 +48,8 @@ export class UserProfileRepository implements UserProfileStore {
       patch.bio === undefined ? existing.bio : patch.bio,
       patch.avatarColor ?? existing.avatarColor,
       patch.country === undefined ? existing.country : patch.country,
+      patch.audioPreference === undefined ? existing.audioPreference : patch.audioPreference,
+      patch.preferredAudioLanguage === undefined ? existing.preferredAudioLanguage : patch.preferredAudioLanguage,
       nextVis.displayName,
       nextVis.avatar,
       nextVis.bio,
@@ -55,6 +57,8 @@ export class UserProfileRepository implements UserProfileStore {
       nextVis.memberSince,
       nextVis.stats,
       nextVis.subscriptions,
+      nextVis.audioPreference,
+      nextVis.watchingProgress,
       new Date().toISOString(),
       userId,
     ]);

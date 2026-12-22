@@ -1,9 +1,8 @@
+import type { AudioLanguageCode, AudioPreference } from './audioPreference';
 import type { ProfileRelationshipSummary } from './friendship';
 
 export type ProfileVisibility = 'private' | 'friends' | 'public';
-
 export type ProfileAvatarColor = 'cyan' | 'violet' | 'pink' | 'amber' | 'emerald' | 'orange' | 'sky' | 'yellow';
-
 export type ProfileVisibilityKey =
   | 'displayName'
   | 'avatar'
@@ -11,8 +10,9 @@ export type ProfileVisibilityKey =
   | 'country'
   | 'memberSince'
   | 'stats'
-  | 'subscriptions';
-
+  | 'subscriptions'
+  | 'audioPreference'
+  | 'watchingProgress';
 export type ProfileVisibilitySettings = Record<ProfileVisibilityKey, ProfileVisibility>;
 
 export type UserProfileStats = {
@@ -44,6 +44,8 @@ export type StoredUserProfileRecord = {
   bio: string | null;
   avatarColor: ProfileAvatarColor;
   country: string | null;
+  audioPreference: AudioPreference | null;
+  preferredAudioLanguage: AudioLanguageCode | null;
   visibility: ProfileVisibilitySettings;
   updatedAt: string;
 };
@@ -57,6 +59,8 @@ export type OwnerUserProfile = {
   avatarColor: ProfileAvatarColor;
   bio: string | null;
   country: string | null;
+  audioPreference: AudioPreference | null;
+  preferredAudioLanguage: AudioLanguageCode | null;
   memberSince: string;
   stats: UserProfileStats;
   subscriptions: ProfileSubscriptionItem[];
@@ -72,6 +76,8 @@ export type PublicUserProfile = {
   avatarColor: ProfileAvatarColor | null;
   bio: string | null;
   country: string | null;
+  audioPreference: AudioPreference | null;
+  preferredAudioLanguage: AudioLanguageCode | null;
   memberSince: string | null;
   stats: UserProfileStats | null;
   subscriptions: ProfileSubscriptionItem[] | null;
@@ -85,13 +91,12 @@ export type UpdateUserProfileInput = {
   bio?: string | null;
   avatarColor?: ProfileAvatarColor;
   country?: string | null;
+  audioPreference?: AudioPreference | null;
+  preferredAudioLanguage?: AudioLanguageCode | null;
   visibility?: Partial<ProfileVisibilitySettings>;
 };
 
 export type StoredUserProfilePatch = UpdateUserProfileInput;
-
 export type ViewerRelationshipKind = 'owner' | 'friend' | 'authenticated' | 'blocked_by_me' | 'blocked_by_target';
 export type ResolvedViewerRelationship = { kind: ViewerRelationshipKind; relationship: ProfileRelationshipSummary | null };
-export type ViewerRelationshipResolver = {
-  resolve(viewerUserId: string, targetUserId: string): Promise<ResolvedViewerRelationship>;
-};
+export type ViewerRelationshipResolver = { resolve(viewerUserId: string, targetUserId: string): Promise<ResolvedViewerRelationship> };

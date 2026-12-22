@@ -15,6 +15,8 @@ function makeRecord(overrides: Partial<StoredUserProfileRecord> = {}): StoredUse
     bio: 'Sci-fi',
     avatarColor: 'cyan',
     country: 'BR',
+    audioPreference: null,
+    preferredAudioLanguage: null,
     visibility: {
       displayName: 'public',
       avatar: 'public',
@@ -23,6 +25,8 @@ function makeRecord(overrides: Partial<StoredUserProfileRecord> = {}): StoredUse
       memberSince: 'private',
       stats: 'private',
       subscriptions: 'private',
+      audioPreference: 'friends',
+      watchingProgress: 'friends',
     },
     updatedAt: '2026-12-01T00:00:00.000Z',
     ...overrides,

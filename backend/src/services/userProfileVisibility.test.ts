@@ -19,6 +19,8 @@ const SAMPLE_RECORD: StoredUserProfileRecord = {
   bio: 'Mystery fan',
   avatarColor: 'violet',
   country: 'BR',
+  audioPreference: 'dubbed_only',
+  preferredAudioLanguage: 'pt-BR',
   visibility: {
     displayName: 'public',
     avatar: 'public',
@@ -27,6 +29,8 @@ const SAMPLE_RECORD: StoredUserProfileRecord = {
     memberSince: 'private',
     stats: 'public',
     subscriptions: 'friends',
+    audioPreference: 'friends',
+    watchingProgress: 'friends',
   },
   updatedAt: '2026-12-01T00:00:00.000Z',
 };
@@ -71,6 +75,8 @@ describe('userProfileVisibility (UT-02)', () => {
       avatarColor: 'violet',
       bio: null,
       country: null,
+      audioPreference: null,
+      preferredAudioLanguage: null,
       memberSince: null,
       stats: SAMPLE_EXTRAS.stats,
       subscriptions: null,
@@ -82,6 +88,8 @@ describe('userProfileVisibility (UT-02)', () => {
     const forFriend = buildPublicProfile(SAMPLE_RECORD, SAMPLE_EXTRAS, { kind: 'friend', relationship: friendRel });
     expect(forFriend.bio).toBe('Mystery fan');
     expect(forFriend.country).toBe('BR');
+    expect(forFriend.audioPreference).toBe('dubbed_only');
+    expect(forFriend.preferredAudioLanguage).toBe('pt-BR');
     expect(forFriend.subscriptions).toEqual(SAMPLE_EXTRAS.subscriptions);
     expect(forFriend.memberSince).toBeNull();
     expect(forFriend.relationship).toEqual(friendRel);
@@ -104,13 +112,27 @@ describe('userProfileVisibility (UT-02)', () => {
       avatarColor: null,
       bio: null,
       country: null,
+      audioPreference: null,
+      preferredAudioLanguage: null,
       memberSince: null,
       stats: null,
       subscriptions: null,
       relationship: blockedRel,
     });
+    const privateAudioRecord = {
+      ...SAMPLE_RECORD,
+      visibility: { ...SAMPLE_RECORD.visibility, audioPreference: 'private' as const },
+    };
+    const forFriendPrivateAudio = buildPublicProfile(privateAudioRecord, SAMPLE_EXTRAS, {
+      kind: 'friend',
+      relationship: { status: 'friends' as const, requestId: null, message: null, createdAt: '2026-12-01T00:00:00.000Z' },
+    });
+    expect(forFriendPrivateAudio.audioPreference).toBeNull();
+    expect(forFriendPrivateAudio.preferredAudioLanguage).toBeNull();
     const ownerProfile = buildOwnerProfile(SAMPLE_RECORD, SAMPLE_EXTRAS);
     expect(ownerProfile.isOwner).toBe(true);
+    expect(ownerProfile.audioPreference).toBe('dubbed_only');
+    expect(ownerProfile.preferredAudioLanguage).toBe('pt-BR');
     expect(ownerProfile.email).toBe('alice@example.com');
     expect(ownerProfile.visibility).toEqual(SAMPLE_RECORD.visibility);
   });

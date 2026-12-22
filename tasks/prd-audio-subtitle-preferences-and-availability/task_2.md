@@ -27,11 +27,11 @@ No frontend React skill is needed for this backend-only task.
 
 ## Subtasks
 
-- [ ] 2.1 Update `backend/src/types/userProfile.ts` adding `audioPreference` and `preferredAudioLanguage` to profile records/responses/updates and adding `'audioPreference' | 'watchingProgress'` to `ProfileVisibilityKey`.
-- [ ] 2.2 Update `backend/src/data/userProfileQueries.ts`, `userProfileRowMapper.ts`, and `userProfileRepository.ts` to read, map, and update the 4 new columns.
-- [ ] 2.3 Update `backend/src/services/userProfileValidation.ts` to validate `audioPreference`, `preferredAudioLanguage`, and the 2 new visibility keys.
-- [ ] 2.4 Update `backend/src/services/userProfileVisibility.ts` (`buildOwnerProfile`, `buildBlockedPublicProfile`, `buildPublicProfile`) to gate `audioPreference` and `preferredAudioLanguage` via `canViewField(visibility.audioPreference, resolved.kind)`.
-- [ ] 2.5 Update/add unit tests (`UT-02`) and HTTP integration tests (`IT-01`) covering defaults, updates, validation errors, and owner/friend/non-friend/private redaction.
+- [x] 2.1 Update `backend/src/types/userProfile.ts` adding `audioPreference` and `preferredAudioLanguage` to profile records/responses/updates and adding `'audioPreference' | 'watchingProgress'` to `ProfileVisibilityKey`.
+- [x] 2.2 Update `backend/src/data/userProfileQueries.ts`, `userProfileRowMapper.ts`, and `userProfileRepository.ts` to read, map, and update the 4 new columns.
+- [x] 2.3 Update `backend/src/services/userProfileValidation.ts` to validate `audioPreference`, `preferredAudioLanguage`, and the 2 new visibility keys.
+- [x] 2.4 Update `backend/src/services/userProfileVisibility.ts` (`buildOwnerProfile`, `buildBlockedPublicProfile`, `buildPublicProfile`) to gate `audioPreference` and `preferredAudioLanguage` via `canViewField(visibility.audioPreference, resolved.kind)`.
+- [x] 2.5 Update/add unit tests (`UT-02`) and HTTP integration tests (`IT-01`) covering defaults, updates, validation errors, and owner/friend/non-friend/private redaction.
 
 ## Implementation details
 
@@ -50,11 +50,11 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-02 - `userProfileVisibility` enforces `visibility.audioPreference` across relationships
+- [x] UT-02 - `userProfileVisibility` enforces `visibility.audioPreference` across relationships
 
 ### Integration tests
 
-- [ ] IT-01 - `GET/PATCH /api/profiles/me` and `GET /api/profiles/:username` privacy enforcement
+- [x] IT-01 - `GET/PATCH /api/profiles/me` and `GET /api/profiles/:username` privacy enforcement
 
 ### E2E tests
 
