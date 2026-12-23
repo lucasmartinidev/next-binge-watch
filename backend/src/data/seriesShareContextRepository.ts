@@ -22,6 +22,12 @@ export type SeriesShareContextStore = {
   listFriendsActiveSubscriptions(friendIds: string[]): Promise<Map<string, CandidateStreamingSummary[]>>;
 };
 
+function appendToMap<T>(map: Map<string, T[]>, key: string, item: T): void {
+  const list = map.get(key) ?? [];
+  list.push(item);
+  map.set(key, list);
+}
+
 export class SeriesShareContextRepository implements SeriesShareContextStore {
   constructor(private readonly db: DatabaseClient) {}
 
@@ -74,12 +80,7 @@ export class SeriesShareContextRepository implements SeriesShareContextStore {
     const map = new Map<string, string[]>();
     if (friendIds.length === 0) return map;
     const result = await this.db.query(SELECT_FRIENDS_VISIBLE_CUSTOM_LISTS, [friendIds, seriesId, viewerUserId]);
-    for (const row of result.rows) {
-      const uid = String(row.user_id);
-      const names = map.get(uid) ?? [];
-      names.push(String(row.name));
-      map.set(uid, names);
-    }
+    for (const row of result.rows) appendToMap(map, String(row.user_id), String(row.name));
     return map;
   }
 
@@ -88,14 +89,11 @@ export class SeriesShareContextRepository implements SeriesShareContextStore {
     if (friendIds.length === 0) return map;
     const result = await this.db.query(SELECT_FRIENDS_ACTIVE_SUBSCRIPTIONS, [friendIds]);
     for (const row of result.rows) {
-      const uid = String(row.user_id);
-      const subs = map.get(uid) ?? [];
-      subs.push({
+      appendToMap(map, String(row.user_id), {
         streamingServiceId: String(row.streaming_service_id),
         name: String(row.name),
         logoUrl: row.logo_url === null ? null : String(row.logo_url),
       });
-      map.set(uid, subs);
     }
     return map;
   }

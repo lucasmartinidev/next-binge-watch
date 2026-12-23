@@ -30,18 +30,10 @@ import type { SentSeriesRecommendationItem } from '@/types/seriesShareContext';
 const EMPTY_AVAILABILITY: SeriesStreamingAvailability[] = [];
 
 type DialogsProps = {
-  profile: SeriesProfile;
-  lists: UserListSummary[];
-  manageOpen: boolean;
-  untrackOpen: boolean;
-  shareOpen: boolean;
+  profile: SeriesProfile; lists: UserListSummary[]; manageOpen: boolean; untrackOpen: boolean; shareOpen: boolean;
   sharePrefill: { recipientIds: string[]; note: string } | null;
-  onCloseManage: () => void;
-  onCloseUntrack: () => void;
-  onCloseShare: () => void;
-  onShared: (count: number) => void;
-  onSaveLists: (payload: ListMembershipSavePayload) => Promise<void>;
-  onConfirmRemove: () => void;
+  onCloseManage: () => void; onCloseUntrack: () => void; onCloseShare: () => void;
+  onShared: (count: number) => void; onSaveLists: (payload: ListMembershipSavePayload) => Promise<void>; onConfirmRemove: () => void;
 };
 
 function SeriesProfileDialogs(props: DialogsProps) {
@@ -56,41 +48,45 @@ function SeriesProfileDialogs(props: DialogsProps) {
   );
 }
 
+function SeriesProfileBanners({ partialData, shareToast }: { partialData?: boolean; shareToast: string | null }) {
+  const { t } = useI18n();
+  return (
+    <>
+      {partialData ? <p role="status" className="rounded-control border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-200 backdrop-blur-md">{t('seriesPartialWarning')}</p> : null}
+      {shareToast ? <p role="status" className="rounded-control border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-medium text-emerald-200">{shareToast}</p> : null}
+    </>
+  );
+}
+
 export function SeriesProfileView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { locale, t } = useI18n();
   const { isAuthenticated, requireSignIn } = useRequireAuthAction();
   const { profile, loading, error, retry, setWatchStatus, remove, toggleEpisode, toggleSeason } = useSeriesProfile(Number(id));
-  const [manageOpen, setManageOpen] = useState(false);
-  const [untrackOpen, setUntrackOpen] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
+  const [modals, setModals] = useState({ manage: false, untrack: false, share: false });
   const [sharePrefill, setSharePrefill] = useState<{ recipientIds: string[]; note: string } | null>(null);
   const [shareToast, setShareToast] = useState<string | null>(null);
-  const [streamingSyncVersion, setStreamingSyncVersion] = useState(0);
-  const [recsSyncVersion, setRecsSyncVersion] = useState(0);
+  const [sync, setSync] = useState({ streaming: 0, recs: 0 });
   const { lists } = useLists({ enabled: Boolean(profile) && isAuthenticated });
   const selection = useCollaborationSelection(profile ? countDistinctSeriesPeople(profile.cast, profile.crew) : 0, id ?? '');
   usePageGenreTheme(resolveGenreTheme(profile?.genres ?? []));
   if (loading) return <LoadingState />;
   if (error || !profile) return <ErrorState message={error ?? t('genericError')} onRetry={retry} />;
-  const handleSaveLists = async (payload: ListMembershipSavePayload) => { await updateSeriesLists(profile.id, payload, locale); setStreamingSyncVersion((v) => v + 1); retry(); };
-  const handleExplore = () => { const target = buildCollaborationsHandoffTarget(selection.selectedPeople); navigate(target.url, { state: target.state }); };
-  const openShareModal = () => requireSignIn(() => { setShareToast(null); setSharePrefill(null); setShareOpen(true); });
-  const handleResend = (item: SentSeriesRecommendationItem) => requireSignIn(() => { setShareToast(null); setSharePrefill({ recipientIds: [item.recipient.userId], note: item.note ?? '' }); setShareOpen(true); });
+  const openShare = (prefill: { recipientIds: string[]; note: string } | null) => requireSignIn(() => { setShareToast(null); setSharePrefill(prefill); setModals((m) => ({ ...m, share: true })); });
+  const handleSaveLists = async (payload: ListMembershipSavePayload) => { await updateSeriesLists(profile.id, payload, locale); setSync((s) => ({ ...s, streaming: s.streaming + 1 })); retry(); };
   return (
     <div className="space-y-8">
-      {profile.partialData ? <p role="status" className="rounded-control border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-200 backdrop-blur-md">{t('seriesPartialWarning')}</p> : null}
-      {shareToast ? <p role="status" className="rounded-control border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-medium text-emerald-200">{shareToast}</p> : null}
-      <SeriesHeader series={profile} onSelectStatus={(s) => requireSignIn(() => void setWatchStatus(s))} onRemove={() => requireSignIn(() => (profile.lists?.some((l) => !l.isSystem) ? setUntrackOpen(true) : void remove()))} onManageLists={() => requireSignIn(() => setManageOpen(true))} onShare={openShareModal} />
+      <SeriesProfileBanners partialData={profile.partialData} shareToast={shareToast} />
+      <SeriesHeader series={profile} onSelectStatus={(s) => requireSignIn(() => void setWatchStatus(s))} onRemove={() => requireSignIn(() => (profile.lists?.some((l) => !l.isSystem) ? setModals((m) => ({ ...m, untrack: true })) : void remove()))} onManageLists={() => requireSignIn(() => setModals((m) => ({ ...m, manage: true })))} onShare={() => openShare(null)} />
       <SeriesAvailabilitySection seriesId={profile.id} initialEntries={profile.streamingAvailability ?? EMPTY_AVAILABILITY} isAuthenticated={isAuthenticated} />
-      <SeriesWatchStreamingsSection seriesId={profile.id} isAuthenticated={isAuthenticated} inWatchlist={profile.tracking.inWatchlist} syncVersion={streamingSyncVersion} />
-      <SeriesRecommendationsSection seriesId={profile.id} isAuthenticated={isAuthenticated} syncVersion={recsSyncVersion} onOpenShare={openShareModal} onResendFriend={handleResend} />
-      {isAuthenticated ? <CollaborationSelectionBar selection={selection} onExplore={handleExplore} /> : null}
+      <SeriesWatchStreamingsSection seriesId={profile.id} isAuthenticated={isAuthenticated} inWatchlist={profile.tracking.inWatchlist} syncVersion={sync.streaming} />
+      <SeriesRecommendationsSection seriesId={profile.id} isAuthenticated={isAuthenticated} syncVersion={sync.recs} onOpenShare={() => openShare(null)} onResendFriend={(item: SentSeriesRecommendationItem) => openShare({ recipientIds: [item.recipient.userId], note: item.note ?? '' })} />
+      {isAuthenticated ? <CollaborationSelectionBar selection={selection} onExplore={() => { const target = buildCollaborationsHandoffTarget(selection.selectedPeople); navigate(target.url, { state: target.state }); }} /> : null}
       <CastGrid cast={profile.cast} selection={isAuthenticated ? selection : undefined} />
       <CrewGrid crew={profile.crew} selection={isAuthenticated ? selection : undefined} />
       <SeasonEpisodeList seasons={profile.seasons} onToggleEpisode={(epId, w) => requireSignIn(() => void toggleEpisode(epId, w))} onToggleSeason={(sn, w) => requireSignIn(() => void toggleSeason(sn, w))} />
-      <SeriesProfileDialogs profile={profile} lists={lists} manageOpen={manageOpen} untrackOpen={untrackOpen} shareOpen={shareOpen} sharePrefill={sharePrefill} onCloseManage={() => setManageOpen(false)} onCloseUntrack={() => setUntrackOpen(false)} onCloseShare={() => setShareOpen(false)} onShared={(n) => { setShareToast(t('seriesShareSuccess').replace('{count}', String(n))); setRecsSyncVersion((v) => v + 1); }} onSaveLists={handleSaveLists} onConfirmRemove={() => { setUntrackOpen(false); void remove(); }} />
+      <SeriesProfileDialogs profile={profile} lists={lists} manageOpen={modals.manage} untrackOpen={modals.untrack} shareOpen={modals.share} sharePrefill={sharePrefill} onCloseManage={() => setModals((m) => ({ ...m, manage: false }))} onCloseUntrack={() => setModals((m) => ({ ...m, untrack: false }))} onCloseShare={() => setModals((m) => ({ ...m, share: false }))} onShared={(n) => { setShareToast(t('seriesShareSuccess').replace('{count}', String(n))); setSync((s) => ({ ...s, recs: s.recs + 1 })); }} onSaveLists={handleSaveLists} onConfirmRemove={() => { setModals((m) => ({ ...m, untrack: false })); void remove(); }} />
     </div>
   );
 }

@@ -29,11 +29,7 @@ export function ShareSeriesModal({ isOpen, series, initialRecipientIds, initialN
   const [error, setError] = useState<string | null>(null);
   useEscapeKey(isOpen, onClose);
   useEffect(() => {
-    if (isOpen) {
-      setSelectedIds(initialRecipientIds ?? []);
-      setNote(initialNote ?? '');
-      setError(null);
-    }
+    if (isOpen) { setSelectedIds(initialRecipientIds ?? []); setNote(initialNote ?? ''); setError(null); }
   }, [isOpen, initialRecipientIds, initialNote]);
   if (!isOpen) return null;
   const handleSubmit = async () => {
@@ -42,10 +38,7 @@ export function ShareSeriesModal({ isOpen, series, initialRecipientIds, initialN
     setError(null);
     try {
       const res = await createSeriesShares({ seriesId: series.id, recipientUserIds: selectedIds, note: note.trim() || null }, locale);
-      setSelectedIds([]);
-      setNote('');
-      onShared?.(res.deliveredCount);
-      onClose();
+      setSelectedIds([]); setNote(''); onShared?.(res.deliveredCount); onClose();
     } catch (err: unknown) { setError(err instanceof ApiClientError ? err.message : t('genericError')); } finally { setSubmitting(false); }
   };
   return createPortal(

@@ -13,18 +13,36 @@ type Props = {
   onResendFriend: (item: SentSeriesRecommendationItem) => void;
 };
 
-export function SeriesRecommendationsSection({
-  seriesId,
-  isAuthenticated,
-  syncVersion = 0,
-  onOpenShare,
-  onResendFriend,
-}: Props) {
+type BodyProps = {
+  loading: boolean;
+  error: string | null;
+  sent: SentSeriesRecommendationItem[];
+  onResendFriend: (item: SentSeriesRecommendationItem) => void;
+};
+
+function RecommendationsBody({ loading, error, sent, onResendFriend }: BodyProps) {
+  const { t } = useI18n();
+  if (loading) return <p role="status" className="text-xs text-slate-400">{t('loading')}</p>;
+  if (error) return <p role="alert" className="text-xs text-rose-300">{t('seriesRecsLoadError')}</p>;
+  if (sent.length === 0) {
+    return (
+      <div className="rounded-control border border-dashed border-white/15 p-4 text-center">
+        <p className="text-sm font-medium text-slate-200">{t('seriesRecsEmptyTitle')}</p>
+        <p className="mt-1 text-xs text-slate-400">{t('seriesRecsEmptyBody')}</p>
+      </div>
+    );
+  }
+  return (
+    <ul className="space-y-3">
+      {sent.map((item) => <SentRecommendationRow key={item.shareId} item={item} onResend={onResendFriend} />)}
+    </ul>
+  );
+}
+
+export function SeriesRecommendationsSection({ seriesId, isAuthenticated, syncVersion = 0, onOpenShare, onResendFriend }: Props) {
   const { t } = useI18n();
   const { data, loading, error } = useSeriesRecommendations({ seriesId, enabled: isAuthenticated, syncVersion });
   if (!isAuthenticated) return null;
-  const sent = data?.sent ?? [];
-  const received = data?.received ?? [];
   return (
     <section aria-labelledby="series-recs-heading" className="glass-panel space-y-4 rounded-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -38,20 +56,8 @@ export function SeriesRecommendationsSection({
           {t('seriesRecsRecommendCta')}
         </button>
       </div>
-      <ReceivedRecommendationsNotice items={received} />
-      {loading ? <p role="status" className="text-xs text-slate-400">{t('loading')}</p> : null}
-      {error ? <p role="alert" className="text-xs text-rose-300">{t('seriesRecsLoadError')}</p> : null}
-      {!loading && !error && sent.length === 0 ? (
-        <div className="rounded-control border border-dashed border-white/15 p-4 text-center">
-          <p className="text-sm font-medium text-slate-200">{t('seriesRecsEmptyTitle')}</p>
-          <p className="mt-1 text-xs text-slate-400">{t('seriesRecsEmptyBody')}</p>
-        </div>
-      ) : null}
-      {sent.length > 0 ? (
-        <ul className="space-y-3">
-          {sent.map((item) => <SentRecommendationRow key={item.shareId} item={item} onResend={onResendFriend} />)}
-        </ul>
-      ) : null}
+      <ReceivedRecommendationsNotice items={data?.received ?? []} />
+      <RecommendationsBody loading={loading} error={error} sent={data?.sent ?? []} onResendFriend={onResendFriend} />
     </section>
   );
 }

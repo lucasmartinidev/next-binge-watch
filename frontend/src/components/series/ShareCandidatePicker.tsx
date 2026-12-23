@@ -28,6 +28,32 @@ function QuickFilterToggle({ label, pressed, onClick }: { label: string; pressed
   );
 }
 
+function CircleFilterBar({ circles, circleId, onSelect }: { circles: FriendCircleSummary[]; circleId: string | null; onSelect: (id: string | null) => void }) {
+  const { t } = useI18n();
+  if (circles.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      <QuickFilterToggle label={t('circlesFilterAll')} pressed={circleId === null} onClick={() => onSelect(null)} />
+      {circles.map((circle) => <QuickFilterToggle key={circle.id} label={circle.name} pressed={circleId === circle.id} onClick={() => onSelect(circle.id)} />)}
+    </div>
+  );
+}
+
+function CandidateRows({ friends, candidatesById, selectedSet, disabled, onToggle }: {
+  friends: FriendItem[]; candidatesById: Map<string, SeriesRecommendationCandidate>;
+  selectedSet: Set<string>; disabled: boolean; onToggle: (userId: string) => void;
+}) {
+  const { t } = useI18n();
+  if (friends.length === 0) return <p className="py-3 text-center text-xs text-ds-muted">{t('candNoMatchFilters')}</p>;
+  return (
+    <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
+      {friends.map((friend) => (
+        <ShareCandidateRow key={friend.userId} friend={friend} candidate={candidatesById.get(friend.userId)} selected={selectedSet.has(friend.userId)} disabled={disabled} onToggle={onToggle} />
+      ))}
+    </div>
+  );
+}
+
 export function ShareCandidatePicker({ friends, circles, candidates, selectedUserIds, disabled, onChangeSelectedUserIds }: Props) {
   const { t } = useI18n();
   const [circleId, setCircleId] = useState<string | null>(null);
@@ -39,38 +65,16 @@ export function ShareCandidatePicker({ friends, circles, candidates, selectedUse
   const circleMemberIds = useMemo(() => (activeCircle ? new Set(activeCircle.memberUserIds) : null), [activeCircle]);
   const visibleFriends = filterShareCandidates({ friends, candidatesById, circleMemberIds, search, hideAlreadySaved, onlyMatchingStreaming });
   const selectedSet = new Set(selectedUserIds);
-  const toggleFriend = (userId: string) => {
-    onChangeSelectedUserIds(selectedSet.has(userId) ? selectedUserIds.filter((id) => id !== userId) : [...selectedUserIds, userId]);
-  };
+  const toggleFriend = (id: string) => onChangeSelectedUserIds(selectedSet.has(id) ? selectedUserIds.filter((x) => x !== id) : [...selectedUserIds, id]);
   return (
     <div className="space-y-3">
-      {circles.length > 0 ? (
-        <div className="flex flex-wrap gap-1.5">
-          <QuickFilterToggle label={t('circlesFilterAll')} pressed={circleId === null} onClick={() => setCircleId(null)} />
-          {circles.map((circle) => <QuickFilterToggle key={circle.id} label={circle.name} pressed={circleId === circle.id} onClick={() => setCircleId(circle.id)} />)}
-        </div>
-      ) : null}
-      <input
-        type="search"
-        value={search}
-        disabled={disabled}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder={t('circlesPickerSearchPlaceholder')}
-        className="w-full rounded-control border border-ds-border bg-ds-elevated px-3 py-1.5 text-sm text-ds-text focus:border-ds-accent focus:outline-none"
-      />
+      <CircleFilterBar circles={circles} circleId={circleId} onSelect={setCircleId} />
+      <input type="search" value={search} disabled={disabled} onChange={(e) => setSearch(e.target.value)} placeholder={t('circlesPickerSearchPlaceholder')} className="w-full rounded-control border border-ds-border bg-ds-elevated px-3 py-1.5 text-sm text-ds-text focus:border-ds-accent focus:outline-none" />
       <div className="flex flex-wrap gap-1.5">
         <QuickFilterToggle label={t('candFilterHideSaved')} pressed={hideAlreadySaved} onClick={() => setHideAlreadySaved((v) => !v)} />
         <QuickFilterToggle label={t('candFilterMatchingStream')} pressed={onlyMatchingStreaming} onClick={() => setOnlyMatchingStreaming((v) => !v)} />
       </div>
-      {visibleFriends.length === 0 ? (
-        <p className="py-3 text-center text-xs text-ds-muted">{t('candNoMatchFilters')}</p>
-      ) : (
-        <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
-          {visibleFriends.map((friend) => (
-            <ShareCandidateRow key={friend.userId} friend={friend} candidate={candidatesById.get(friend.userId)} selected={selectedSet.has(friend.userId)} disabled={disabled} onToggle={toggleFriend} />
-          ))}
-        </div>
-      )}
+      <CandidateRows friends={visibleFriends} candidatesById={candidatesById} selectedSet={selectedSet} disabled={disabled} onToggle={toggleFriend} />
     </div>
   );
 }
