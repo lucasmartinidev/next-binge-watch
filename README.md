@@ -181,5 +181,6 @@ Playwright migrates and resets `TEST_DATABASE_URL`, launches isolated backend (`
 
 - [`backend/README.md`](backend/README.md) — Backend architecture, API routes, migrations, and caching engine
 - [`frontend/README.md`](frontend/README.md) — Frontend routes, React 19 architecture, i18n, and design system
+- [`e2e/README.md`](e2e/README.md) — Playwright E2E isolated architecture and complete index of all 22 test suites
 - [`AGENTS.md`](AGENTS.md) — Repository standards, coding constraints, and testing rules
 - [`DESIGN.md`](DESIGN.md) — 3-Tier Cyber-Neon Design System specification
