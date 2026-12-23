@@ -27,10 +27,10 @@ No frontend React skill is needed for this backend-only task.
 
 ## Subtasks
 
-- [ ] 2.1 Create `backend/src/data/seriesShareContextQueries.ts` with batched SQL queries for `listLatestSentBySeries` (`DISTINCT ON`), `listReceivedBySeries`, `listFriendContextProfiles`, `listFriendsWatchStateForSeries`, `listFriendsVisibleCustomListsForSeries` (joining `user_lists` + `list_shares`), and `listFriendsActiveSubscriptions`.
-- [ ] 2.2 Create `backend/src/data/seriesShareContextRepository.ts` implementing `SeriesShareContextStore`.
-- [ ] 2.3 Create `backend/src/services/seriesShareContextService.ts` orchestrating `getSeriesTracking` and `getSeriesCandidates` with L1-cached `tvmaze.getShowWithEmbeds`, `SeriesAvailabilityService.listForSeries`, evaluators, and privacy redaction.
-- [ ] 2.4 Add service unit/integration tests verifying dismissal continuity, unfriend exclusion, private progress/subscription/audio redaction, and private custom list hiding.
+- [x] 2.1 Create `backend/src/data/seriesShareContextQueries.ts` with batched SQL queries for `listLatestSentBySeries` (`DISTINCT ON`), `listReceivedBySeries`, `listFriendContextProfiles`, `listFriendsWatchStateForSeries`, `listFriendsVisibleCustomListsForSeries` (joining `user_lists` + `list_shares`), and `listFriendsActiveSubscriptions`.
+- [x] 2.2 Create `backend/src/data/seriesShareContextRepository.ts` implementing `SeriesShareContextStore`.
+- [x] 2.3 Create `backend/src/services/seriesShareContextService.ts` orchestrating `getSeriesTracking` and `getSeriesCandidates` with L1-cached `tvmaze.getShowWithEmbeds`, `SeriesAvailabilityService.listForSeries`, evaluators, and privacy redaction.
+- [x] 2.4 Add service unit/integration tests verifying dismissal continuity, unfriend exclusion, private progress/subscription/audio redaction, and private custom list hiding.
 
 ## Implementation details
 
@@ -59,9 +59,9 @@ Not applicable (pure evaluators tested in Task 1.0; service/repository integrati
 
 ### Integration tests
 
-- [ ] IT-01 - `GET /api/series-shares/series/:seriesId` live tracking, dismissal continuity & unfriend (repository/service coverage)
-- [ ] IT-02 - `GET /api/series-shares/series/:seriesId` & `/candidates` privacy boundary enforcement
-- [ ] IT-03 - `GET /api/series-shares/series/:seriesId/candidates` streaming & audio compatibility matrix
+- [x] IT-01 - `GET /api/series-shares/series/:seriesId` live tracking, dismissal continuity & unfriend (repository/service coverage)
+- [x] IT-02 - `GET /api/series-shares/series/:seriesId` & `/candidates` privacy boundary enforcement
+- [x] IT-03 - `GET /api/series-shares/series/:seriesId/candidates` streaming & audio compatibility matrix
 
 ### E2E tests
 
