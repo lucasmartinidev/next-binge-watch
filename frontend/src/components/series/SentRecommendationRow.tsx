@@ -42,7 +42,7 @@ export function SentRecommendationRow({ item, onResend }: Props) {
   const displayName = formatFriendName(item.recipient.displayName, item.recipient.username);
   return (
     <li className="rounded-control border border-white/10 bg-slate-900/50 p-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <Link to={`/u/${item.recipient.username}`} className="text-sm font-semibold text-white hover:text-cyan-300">

@@ -64,6 +64,9 @@ describe('SeriesRecommendationsSection (UT-05)', () => {
     expect(screen.getByText(/Must watch!/)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: /Update note \/ Resend/i })[0]);
     expect(onResend).toHaveBeenCalledTimes(1);
+    const firstRow = screen.getAllByRole('listitem').find((el) => el.textContent?.includes('Bob'));
+    expect(firstRow?.firstElementChild?.className).toContain('flex-col');
+    expect(firstRow?.firstElementChild?.className).toContain('sm:flex-row');
   });
 
   it('formats milestone as T#E# in pt-BR', async () => {
