@@ -28,12 +28,12 @@ Upgrade the Share/Recommend Series modal to load live enriched friend candidates
 
 ## Subtasks
 
-- [ ] 5.1 Create `frontend/src/hooks/useSeriesRecommendationCandidates.ts` fetching candidates when the modal is open.
-- [ ] 5.2 Create pure filter helper `frontend/src/components/series/shareCandidateFilters.ts` combining circle filter, search query, `hideAlreadySaved`, and `onlyMatchingStreaming`.
-- [ ] 5.3 Add localized strings (`en` and `pt-BR`) for candidate badges, compatibility warnings/matches, and quick-filter toggles.
-- [ ] 5.4 Create `frontend/src/components/series/ShareCandidateRow.tsx` and `ShareCandidatePicker.tsx` rendering scannable context badges, always-enabled checkboxes, and quick-filter toggles.
-- [ ] 5.5 Update `ShareSeriesModal.tsx` and `ShareSeriesModalContent.tsx` to load candidates, support `initialRecipientIds`/`initialNote` prefill (for quick resend/update), and pass candidate picker props.
-- [ ] 5.6 Add unit/component tests (`UT-04`, `UT-06`) covering filter combinations, non-blocking selection, Rakuten Viki warning, neutral unknown metadata, private redaction, and resend prefill.
+- [x] 5.1 Create `frontend/src/hooks/useSeriesRecommendationCandidates.ts` fetching candidates when the modal is open.
+- [x] 5.2 Create pure filter helper `frontend/src/components/series/shareCandidateFilters.ts` combining circle filter, search query, `hideAlreadySaved`, and `onlyMatchingStreaming`.
+- [x] 5.3 Add localized strings (`en` and `pt-BR`) for candidate badges, compatibility warnings/matches, and quick-filter toggles.
+- [x] 5.4 Create `frontend/src/components/series/ShareCandidateRow.tsx` and `ShareCandidatePicker.tsx` rendering scannable context badges, always-enabled checkboxes, and quick-filter toggles.
+- [x] 5.5 Update `ShareSeriesModal.tsx` and `ShareSeriesModalContent.tsx` to load candidates, support `initialRecipientIds`/`initialNote` prefill (for quick resend/update), and pass candidate picker props.
+- [x] 5.6 Add unit/component tests (`UT-04`, `UT-06`) covering filter combinations, non-blocking selection, Rakuten Viki warning, neutral unknown metadata, private redaction, and resend prefill.
 
 ## Implementation details
 
@@ -54,8 +54,8 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-04 - `filterShareCandidates` applies circle, search, hide-watched/saved, and matching-streaming
-- [ ] UT-06 - `ShareSeriesModal` & `ShareCandidatePicker` render badges, warnings, filters & non-blocking
+- [x] UT-04 - `filterShareCandidates` applies circle, search, hide-watched/saved, and matching-streaming
+- [x] UT-06 - `ShareSeriesModal` & `ShareCandidatePicker` render badges, warnings, filters & non-blocking
 
 ### Integration tests
 
