@@ -2,7 +2,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Add `series_shares` tracking indexes migration, backend types, and pure progress & compatibility evaluators
+- [x] 1.0 Add `series_shares` tracking indexes migration, backend types, and pure progress & compatibility evaluators
 - [ ] 2.0 Implement batched `SeriesShareContextRepository` and privacy-enforcing `SeriesShareContextService`
 - [ ] 3.0 Expose live series tracking and candidate context HTTP endpoints in `seriesShareRoutes`
 - [ ] 4.0 Implement frontend Series Recommendations & Anti-Spoiler Tracking section on `SeriesProfileView`

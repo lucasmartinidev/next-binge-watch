@@ -27,11 +27,11 @@ No frontend React skill is needed for this backend-only task.
 
 ## Subtasks
 
-- [ ] 1.1 Create reversible migration `backend/migrations/1765800000000_series-shares-tracking-indexes.ts` adding `idx_series_shares_sender_series` and `idx_series_shares_recipient_series`.
-- [ ] 1.2 Create `backend/src/types/seriesShareContext.ts` with all tracking, candidate, milestone, and compatibility types.
-- [ ] 1.3 Create `backend/src/services/seriesProgressEvaluator.ts` implementing `evaluateFriendSeriesProgress`.
-- [ ] 1.4 Create `backend/src/services/recommendationCompatibility.ts` implementing `matchStreamingSubscriptions` and `evaluateAudioCompatibility`.
-- [ ] 1.5 Add unit tests (`UT-01`, `UT-02`, `UT-03`, `UT-07`) covering 0-episode/partial/100% progress, Rakuten Viki subtitled-only warning, soft vs strict preferences, missing metadata neutrality, and migration `up`/`down`.
+- [x] 1.1 Create reversible migration `backend/migrations/1765800000000_series-shares-tracking-indexes.ts` adding `idx_series_shares_sender_series` and `idx_series_shares_recipient_series`.
+- [x] 1.2 Create `backend/src/types/seriesShareContext.ts` with all tracking, candidate, milestone, and compatibility types.
+- [x] 1.3 Create `backend/src/services/seriesProgressEvaluator.ts` implementing `evaluateFriendSeriesProgress`.
+- [x] 1.4 Create `backend/src/services/recommendationCompatibility.ts` implementing `matchStreamingSubscriptions` and `evaluateAudioCompatibility`.
+- [x] 1.5 Add unit tests (`UT-01`, `UT-02`, `UT-03`, `UT-07`) covering 0-episode/partial/100% progress, Rakuten Viki subtitled-only warning, soft vs strict preferences, missing metadata neutrality, and migration `up`/`down`.
 
 ## Implementation details
 
@@ -50,10 +50,10 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-01 - `evaluateFriendSeriesProgress` computes status, %, episode counts, and furthest milestone
-- [ ] UT-02 - `evaluateAudioCompatibility` covers dubbed_only, prefer_dubbed, subtitled_only & no-metadata
-- [ ] UT-03 - `matchStreamingSubscriptions` intersects active subscriptions with current availability
-- [ ] UT-07 - Migration `1765800000000_series-shares-tracking-indexes` `up` and `down`
+- [x] UT-01 - `evaluateFriendSeriesProgress` computes status, %, episode counts, and furthest milestone
+- [x] UT-02 - `evaluateAudioCompatibility` covers dubbed_only, prefer_dubbed, subtitled_only & no-metadata
+- [x] UT-03 - `matchStreamingSubscriptions` intersects active subscriptions with current availability
+- [x] UT-07 - Migration `1765800000000_series-shares-tracking-indexes` `up` and `down`
 
 ### Integration tests
 
