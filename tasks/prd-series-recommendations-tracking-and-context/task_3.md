@@ -26,9 +26,9 @@ No frontend React skill is needed for this backend-only task.
 
 ## Subtasks
 
-- [ ] 3.1 Update `backend/src/routes/seriesShareRoutes.ts` to accept `SeriesShareContextService` and register `GET /series-shares/series/:seriesId` and `GET /series-shares/series/:seriesId/candidates` with `requireAuth` and positive integer `:seriesId` validation.
-- [ ] 3.2 Update `backend/src/mountSocialRouters.ts` and `backend/src/registerApiRouters.ts` to inject `seriesAvailabilityService` and `SeriesShareContextRepository` into `SeriesShareContextService`.
-- [ ] 3.3 Add full HTTP integration tests (`IT-01`, `IT-02`, `IT-03`, `IT-04`) in `backend/src/routes/seriesShareContextRoutes.test.ts` against PostgreSQL test DB.
+- [x] 3.1 Update `backend/src/routes/seriesShareRoutes.ts` to accept `SeriesShareContextService` and register `GET /series-shares/series/:seriesId` and `GET /series-shares/series/:seriesId/candidates` with `requireAuth` and positive integer `:seriesId` validation.
+- [x] 3.2 Update `backend/src/mountSocialRouters.ts` and `backend/src/registerApiRouters.ts` to inject `seriesAvailabilityService` and `SeriesShareContextRepository` into `SeriesShareContextService`.
+- [x] 3.3 Add full HTTP integration tests (`IT-01`, `IT-02`, `IT-03`, `IT-04`) in `backend/src/routes/seriesShareContextRoutes.test.ts` against PostgreSQL test DB.
 
 ## Implementation details
 
@@ -55,10 +55,10 @@ Not applicable for this task.
 
 ### Integration tests
 
-- [ ] IT-01 - `GET /api/series-shares/series/:seriesId` live tracking, dismissal continuity & unfriend
-- [ ] IT-02 - `GET /api/series-shares/series/:seriesId` & `/candidates` privacy boundary enforcement
-- [ ] IT-03 - `GET /api/series-shares/series/:seriesId/candidates` streaming & audio compatibility matrix
-- [ ] IT-04 - Unauthenticated calls to tracking/candidates endpoints return `401`
+- [x] IT-01 - `GET /api/series-shares/series/:seriesId` live tracking, dismissal continuity & unfriend
+- [x] IT-02 - `GET /api/series-shares/series/:seriesId` & `/candidates` privacy boundary enforcement
+- [x] IT-03 - `GET /api/series-shares/series/:seriesId/candidates` streaming & audio compatibility matrix
+- [x] IT-04 - Unauthenticated calls to tracking/candidates endpoints return `401`
 
 ### E2E tests
 
