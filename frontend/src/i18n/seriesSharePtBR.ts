@@ -1,6 +1,8 @@
+import { SERIES_SHARE_CONTEXT_PT_BR_DICTIONARY } from './seriesShareContextPtBR';
 import type { SERIES_SHARE_EN_DICTIONARY } from './seriesShareEn';
 
 export const SERIES_SHARE_PT_BR_DICTIONARY: typeof SERIES_SHARE_EN_DICTIONARY = {
+  ...SERIES_SHARE_CONTEXT_PT_BR_DICTIONARY,
   navSharedUnreadBadge: 'Compartilhado ({count} não lidas)',
   seriesShareButton: 'Indicar para Amigos',
   seriesShareModalTitle: 'Indicar série para amigos',

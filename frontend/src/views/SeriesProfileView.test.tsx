@@ -13,6 +13,11 @@ vi.mock('@/services/preferencesService', () => ({
   updatePreferences: vi.fn().mockResolvedValue({ locale: 'pt-BR', updatedAt: null }),
 }));
 
+vi.mock('@/services/seriesShareContextApi', () => ({
+  getSeriesRecommendations: vi.fn().mockResolvedValue({ seriesId: 169, sent: [], received: [] }),
+  getSeriesRecommendationCandidates: vi.fn().mockResolvedValue({ seriesId: 169, candidates: [] }),
+}));
+
 const MOCK_AUTH = {
   user: { id: 'u1', username: 'viewer', email: 'v@e.com', role: 'USER' as const, isActive: true, createdAt: '' },
   loading: false,

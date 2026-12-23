@@ -28,12 +28,12 @@ Create frontend types, API client, authenticated-only hook, localized copy (`en`
 
 ## Subtasks
 
-- [ ] 4.1 Create `frontend/src/types/seriesShareContext.ts` and `frontend/src/services/seriesShareContextApi.ts`.
-- [ ] 4.2 Create `frontend/src/hooks/useSeriesRecommendations.ts` gated by `enabled: isAuthenticated`.
-- [ ] 4.3 Add localized strings (`en` and `pt-BR`) for section headings, status labels, milestone format (`up to S{s}E{e}` / `até T{s}E{e}`), `Private progress`, received notice, resend CTA, and empty state.
-- [ ] 4.4 Create `frontend/src/components/series/SentRecommendationRow.tsx` and `SeriesRecommendationsSection.tsx`.
-- [ ] 4.5 Wire `SeriesRecommendationsSection` into `frontend/src/views/SeriesProfileView.tsx` (authenticated only) with resend prefill state and post-share reload callback.
-- [ ] 4.6 Add component tests (`UT-05`) verifying progress display, `S#E#`/`T#E#` formatting, `Private progress`, received notice, resend trigger, and zero calls when unauthenticated.
+- [x] 4.1 Create `frontend/src/types/seriesShareContext.ts` and `frontend/src/services/seriesShareContextApi.ts`.
+- [x] 4.2 Create `frontend/src/hooks/useSeriesRecommendations.ts` gated by `enabled: isAuthenticated`.
+- [x] 4.3 Add localized strings (`en` and `pt-BR`) for section headings, status labels, milestone format (`up to S{s}E{e}` / `até T{s}E{e}`), `Private progress`, received notice, resend CTA, and empty state.
+- [x] 4.4 Create `frontend/src/components/series/SentRecommendationRow.tsx` and `SeriesRecommendationsSection.tsx`.
+- [x] 4.5 Wire `SeriesRecommendationsSection` into `frontend/src/views/SeriesProfileView.tsx` (authenticated only) with resend prefill state and post-share reload callback.
+- [x] 4.6 Add component tests (`UT-05`) verifying progress display, `S#E#`/`T#E#` formatting, `Private progress`, received notice, resend trigger, and zero calls when unauthenticated.
 
 ## Implementation details
 
@@ -54,7 +54,7 @@ See `techspec.md` sections:
 
 ### Unit tests
 
-- [ ] UT-05 - `SeriesRecommendationsSection` & `SentRecommendationRow` render progress, private, received
+- [x] UT-05 - `SeriesRecommendationsSection` & `SentRecommendationRow` render progress, private, received
 
 ### Integration tests
 
