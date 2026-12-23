@@ -4,15 +4,8 @@ import type { ProfileRelationshipSummary } from './friendship';
 export type ProfileVisibility = 'private' | 'friends' | 'public';
 export type ProfileAvatarColor = 'cyan' | 'violet' | 'pink' | 'amber' | 'emerald' | 'orange' | 'sky' | 'yellow';
 export type ProfileVisibilityKey =
-  | 'displayName'
-  | 'avatar'
-  | 'bio'
-  | 'country'
-  | 'memberSince'
-  | 'stats'
-  | 'subscriptions'
-  | 'audioPreference'
-  | 'watchingProgress';
+  | 'displayName' | 'avatar' | 'bio' | 'country' | 'memberSince'
+  | 'stats' | 'subscriptions' | 'audioPreference' | 'watchingProgress';
 export type ProfileVisibilitySettings = Record<ProfileVisibilityKey, ProfileVisibility>;
 
 export type UserProfileStats = {

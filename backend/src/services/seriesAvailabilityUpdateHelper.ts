@@ -50,6 +50,20 @@ export async function resolveNextAvailabilityServiceId(
   return nextId;
 }
 
+function resolveAvailabilityLanguages(command: UpdateSeriesAvailabilityCommand, existing: StoredSeriesAvailability) {
+  const dubbedLanguages = command.dubbedLanguages !== undefined
+    ? (validateLanguageCodeList(command.dubbedLanguages) ?? [])
+    : existing.dubbedLanguages;
+  const subtitleLanguages = command.subtitleLanguages !== undefined
+    ? (validateLanguageCodeList(command.subtitleLanguages) ?? [])
+    : existing.subtitleLanguages;
+  const subtitledOnly = command.subtitledOnly !== undefined
+    ? (validateSubtitledOnlyFlag(command.subtitledOnly) ?? false)
+    : existing.subtitledOnly;
+  validateSubtitledOnlyConsistency(subtitledOnly, dubbedLanguages);
+  return { dubbedLanguages, subtitleLanguages, subtitledOnly };
+}
+
 export function buildAvailabilityUpdateTuple(
   command: UpdateSeriesAvailabilityCommand,
   existing: StoredSeriesAvailability,
@@ -65,19 +79,9 @@ export function buildAvailabilityUpdateTuple(
     ? parseOptionalAvailabilityDate(command.availableTo, 'seriesAvailability.invalidAvailableTo')
     : existing.availableTo;
   validateAvailabilityDateOrder(availableFrom, availableTo);
-  const dubbedLanguages = command.dubbedLanguages !== undefined
-    ? (validateLanguageCodeList(command.dubbedLanguages) ?? [])
-    : existing.dubbedLanguages;
-  const subtitleLanguages = command.subtitleLanguages !== undefined
-    ? (validateLanguageCodeList(command.subtitleLanguages) ?? [])
-    : existing.subtitleLanguages;
-  const subtitledOnly = command.subtitledOnly !== undefined
-    ? (validateSubtitledOnlyFlag(command.subtitledOnly) ?? false)
-    : existing.subtitledOnly;
-  validateSubtitledOnlyConsistency(subtitledOnly, dubbedLanguages);
+  const languages = resolveAvailabilityLanguages(command, existing);
   return {
     entryId: existing.id, seriesId: command.seriesId, streamingServiceId, countryCode,
-    availableFrom, availableTo, dubbedLanguages, subtitleLanguages, subtitledOnly,
-    updatedByUserId: command.actor.id,
+    availableFrom, availableTo, ...languages, updatedByUserId: command.actor.id,
   };
 }
