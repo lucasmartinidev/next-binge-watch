@@ -25,8 +25,8 @@ No React authoring skill is required for Playwright specs, though selectors must
 
 ## Subtasks
 
-- [ ] 6.1 Create `e2e/series-recommendations-tracking.spec.ts` covering multi-user setup (friends with visible vs private settings, Rakuten Viki subtitled-only vs Netflix availability, visible vs private custom lists), modal badges/warnings/filters, non-blocking submission, live anti-spoiler progress tracking, inbox dismissal continuity, resend note, received banner, and unauthenticated zero-401 check.
-- [ ] 6.2 Run `cd e2e && npx playwright test e2e/series-recommendations-tracking.spec.ts` and verify all assertions pass cleanly.
+- [x] 6.1 Create `e2e/series-recommendations-tracking.spec.ts` covering multi-user setup (friends with visible vs private settings, Rakuten Viki subtitled-only vs Netflix availability, visible vs private custom lists), modal badges/warnings/filters, non-blocking submission, live anti-spoiler progress tracking, inbox dismissal continuity, resend note, received banner, and unauthenticated zero-401 check.
+- [x] 6.2 Run `cd e2e && npx playwright test e2e/series-recommendations-tracking.spec.ts` and verify all assertions pass cleanly.
 
 ## Implementation details
 
@@ -57,7 +57,7 @@ Not applicable for this task.
 
 ### E2E tests
 
-- [ ] E2E-01 - Anti-spoiler recommendation tracking on Series Profile + smart context Share Modal flow
+- [x] E2E-01 - Anti-spoiler recommendation tracking on Series Profile + smart context Share Modal flow
 
 ## Relevant files
 
