@@ -3,6 +3,7 @@ import { StreamingServiceSelect } from '@/components/streaming/StreamingServiceS
 import { useI18n } from '@/hooks/useI18n';
 import type { SeriesStreamingAvailability } from '@/types/seriesAvailability';
 import type { StreamingService } from '@/types/streamingService';
+import { AvailabilityLanguageFields } from './AvailabilityLanguageFields';
 import type { AvailabilityErrorTarget, AvailabilityFormValues } from './seriesAvailabilityUtils';
 
 type SeriesAvailabilityFormFieldsProps = {
@@ -61,6 +62,15 @@ export function SeriesAvailabilityFormFields(props: SeriesAvailabilityFormFields
         <p className="mt-1 text-xs text-ds-muted">{t('availabilityCountryHint')}</p>
       </div>
       <DateRangeInputs baseId={baseId} draft={draft} errorId={errorId} errorTarget={errorTarget} onPatchDraft={onPatchDraft} />
+      <AvailabilityLanguageFields
+        baseId={baseId}
+        dubbedLanguages={draft.dubbedLanguages}
+        subtitleLanguages={draft.subtitleLanguages}
+        subtitledOnly={draft.subtitledOnly}
+        onChangeDubbed={(dubbedLanguages) => onPatchDraft({ dubbedLanguages })}
+        onChangeSubtitles={(subtitleLanguages) => onPatchDraft({ subtitleLanguages })}
+        onChangeSubtitledOnly={(subtitledOnly) => onPatchDraft({ subtitledOnly })}
+      />
       <div className="flex justify-end gap-2 pt-2">
         <button type="button" disabled={saving} onClick={onClose} className="rounded-control border border-ds-border px-4 py-2 text-sm font-medium text-ds-text hover:bg-white/10 disabled:opacity-50">{t('availabilityCancel')}</button>
         <button type="submit" disabled={saving} className="rounded-control bg-ds-accent px-4 py-2 text-sm font-semibold text-slate-950 hover:opacity-90 disabled:opacity-50">{saving ? t('availabilitySaving') : t(entry ? 'availabilitySaveEdit' : 'availabilitySaveAdd')}</button>

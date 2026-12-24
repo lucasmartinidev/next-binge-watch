@@ -21,6 +21,7 @@ export function CastGrid({ cast, selection }: { cast: CastMember[]; selection?: 
                 name={member.name}
                 imageUrl={member.imageUrl}
                 roleLabel={member.characterName}
+                lists={member.lists}
                 isSelecting={isSelecting}
                 isSelected={selection?.isSelected(member.personId) ?? false}
                 onToggle={() => selection?.togglePerson(toCollaborationPersonSummary({ id: member.personId, name: member.name, imageUrl: member.imageUrl }))}

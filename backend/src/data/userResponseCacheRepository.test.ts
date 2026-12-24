@@ -51,4 +51,21 @@ describe('UserResponseCacheRepository (IT-01)', () => {
     expect(await repo.purgeExpired()).toBe(1);
     expect(await repo.getSeriesProfile({ userId, seriesId: 169, locale: 'en', calendarDate: '2026-12-17' })).not.toBeNull();
   });
+
+  it('IT-02: surgically invalidates user_series_profile_cache by referenced_person_ids', async () => {
+    const otherRes = await db.query<{ id: string }>(
+      `INSERT INTO users (id, username, email, role, client_salt, password_hash)
+       VALUES (gen_random_uuid(), 'other-cache-user', 'other@example.com', 'USER', 'salt', 'hash') RETURNING id`,
+    );
+    const otherUserId = otherRes.rows[0].id;
+    const payload = { id: 169, name: 'Breaking Bad' } as SeriesProfile;
+    const otherPayload = { id: 526, name: 'The Office' } as SeriesProfile;
+    await repo.upsertSeriesProfile({ userId, seriesId: 169, locale: 'en', calendarDate: '2026-12-18', payload, referencedPersonIds: [14245, 29873], ttlMs: 60_000 });
+    await repo.upsertSeriesProfile({ userId, seriesId: 526, locale: 'en', calendarDate: '2026-12-18', payload: otherPayload, referencedPersonIds: [20], ttlMs: 60_000 });
+    await repo.upsertSeriesProfile({ userId: otherUserId, seriesId: 169, locale: 'en', calendarDate: '2026-12-18', payload, referencedPersonIds: [14245], ttlMs: 60_000 });
+    expect(await repo.deletePersonBadgesForUser(userId, 14245)).toBe(1);
+    expect(await repo.getSeriesProfile({ userId, seriesId: 169, locale: 'en', calendarDate: '2026-12-18' })).toBeNull();
+    expect(await repo.getSeriesProfile({ userId, seriesId: 526, locale: 'en', calendarDate: '2026-12-18' })).not.toBeNull();
+    expect(await repo.getSeriesProfile({ userId: otherUserId, seriesId: 169, locale: 'en', calendarDate: '2026-12-18' })).not.toBeNull();
+  });
 });

@@ -5,7 +5,9 @@ export type UserProfileMessageKey =
   | 'profile.invalidBio'
   | 'profile.invalidAvatarColor'
   | 'profile.invalidCountry'
-  | 'profile.invalidVisibility';
+  | 'profile.invalidVisibility'
+  | 'profile.invalidAudioPreference'
+  | 'profile.invalidPreferredAudioLanguage';
 
 export const EN_USER_PROFILE_MESSAGES: Record<UserProfileMessageKey, string> = {
   'profile.notFound': 'User profile not found.',
@@ -15,6 +17,8 @@ export const EN_USER_PROFILE_MESSAGES: Record<UserProfileMessageKey, string> = {
   'profile.invalidAvatarColor': 'Selected avatar color is not supported.',
   'profile.invalidCountry': 'Country must be a valid 2-letter uppercase ISO code (e.g., BR, US).',
   'profile.invalidVisibility': 'Visibility settings must use valid keys and values (private, friends, or public).',
+  'profile.invalidAudioPreference': 'Audio preference must be a valid watching mode or null.',
+  'profile.invalidPreferredAudioLanguage': 'Preferred audio language must be a supported language code or null.',
 };
 
 export const PT_BR_USER_PROFILE_MESSAGES: Record<UserProfileMessageKey, string> = {
@@ -25,4 +29,6 @@ export const PT_BR_USER_PROFILE_MESSAGES: Record<UserProfileMessageKey, string> 
   'profile.invalidAvatarColor': 'A cor de avatar selecionada não é suportada.',
   'profile.invalidCountry': 'O país deve ser um código ISO de 2 letras (ex.: BR, US).',
   'profile.invalidVisibility': 'As configurações de visibilidade devem usar chaves e valores válidos (private, friends ou public).',
+  'profile.invalidAudioPreference': 'A preferência de áudio deve ser um modo válido ou nulo.',
+  'profile.invalidPreferredAudioLanguage': 'O idioma de áudio preferido deve ser um código de idioma suportado ou nulo.',
 };

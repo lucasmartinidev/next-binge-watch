@@ -34,9 +34,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">93.33% </span>
+                <span class="strong">94.11% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>14/15</span>
+                <span class='fraction'>16/17</span>
             </div>
         
             
@@ -48,16 +48,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">87.5% </span>
+                <span class="strong">90% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>7/8</span>
+                <span class='fraction'>9/10</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>12/12</span>
+                <span class='fraction'>13/13</span>
             </div>
         
             
@@ -135,7 +135,9 @@
 <a name='L59'></a><a href='#L59'>59</a>
 <a name='L60'></a><a href='#L60'>60</a>
 <a name='L61'></a><a href='#L61'>61</a>
-<a name='L62'></a><a href='#L62'>62</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -154,8 +156,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">31x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -166,8 +169,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">31x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -176,18 +179,19 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">31x</span>
+<span class="cline-any cline-yes">31x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -204,6 +208,7 @@ import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useI18n } from '@/hooks/useI18n';
 import { useProfileEditForm } from '@/hooks/useProfileEditForm';
 import type { OwnerUserProfile, UpdateUserProfileInput } from '@/types/userProfile';
+import { ProfileAudioPreferenceFields } from './ProfileAudioPreferenceFields';
 import { ProfileIdentityFields } from './ProfileIdentityFields';
 import { ProfileSectionPrivacyFields } from './ProfilePrivacyFields';
 &nbsp;
@@ -249,6 +254,7 @@ export function ProfileEditModal({ profile, saving, onClose, onSave }: ProfileEd
         &lt;form onSubmit={(e) =&gt; void handleSubmit(e)} noValidate className="space-y-5"&gt;
           {error ? &lt;div ref={alertRef} id={errorId} role="alert" className="rounded-control border border-rose-500/50 bg-rose-500/15 px-3 py-2 text-sm text-rose-200"&gt;{error}&lt;/div&gt; : null}
           &lt;ProfileIdentityFields baseId={baseId} username={profile.username} displayName={draft.displayName} bio={draft.bio} avatarColor={draft.avatarColor} country={draft.country} visibility={draft.visibility} errorTarget={errorTarget} errorId={errorId} onChangeDisplayName={(v) =&gt; setField('displayName', v)} onChangeBio={(v) =&gt; setField('bio', v)} onChangeAvatarColor={<span class="fstat-no" title="function not covered" >(v</span>) =&gt; <span class="cstat-no" title="statement not covered" >setField('avatarColor', v)} o</span>nChangeCountry={(v) =&gt; setField('country', v)} onChangeVisibility={setVisibility} /&gt;
+          &lt;ProfileAudioPreferenceFields baseId={baseId} audioPreference={draft.audioPreference} preferredAudioLanguage={draft.preferredAudioLanguage} onChangeMode={(v) =&gt; setField('audioPreference', v)} onChangeLanguage={(v) =&gt; setField('preferredAudioLanguage', v)} /&gt;
           &lt;ProfileSectionPrivacyFields baseId={baseId} email={profile.email} visibility={draft.visibility} onChangeVisibility={setVisibility} /&gt;
           &lt;ProfileEditModalActions saving={saving} onClose={onClose} /&gt;
         &lt;/form&gt;
@@ -264,7 +270,7 @@ export function ProfileEditModal({ profile, saving, onClose, onSave }: ProfileEd
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-17T22:04:51.356Z
+                at 2026-12-23T02:15:01.931Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

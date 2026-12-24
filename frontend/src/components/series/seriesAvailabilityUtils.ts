@@ -1,4 +1,5 @@
 import type { TranslationKey } from '@/i18n/en';
+import type { AudioLanguageCode } from '@/types/audioPreference';
 import type { Locale } from '@/types/locale';
 import type { PartitionedSeriesAvailability, SeriesStreamingAvailability } from '@/types/seriesAvailability';
 
@@ -11,6 +12,9 @@ export type AvailabilityFormValues = {
   countryCode: string;
   availableFrom: string;
   availableTo: string;
+  dubbedLanguages: AudioLanguageCode[];
+  subtitleLanguages: AudioLanguageCode[];
+  subtitledOnly: boolean;
 };
 
 export function partitionSeriesAvailability(entries: SeriesStreamingAvailability[]): PartitionedSeriesAvailability {

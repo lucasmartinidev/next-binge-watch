@@ -1,11 +1,8 @@
 import { AppError, type MessageKey } from '../types/error';
 import type {
-  ProfileAvatarColor,
-  ProfileVisibility,
-  ProfileVisibilityKey,
-  ProfileVisibilitySettings,
-  StoredUserProfilePatch,
+  ProfileAvatarColor, ProfileVisibility, ProfileVisibilityKey, ProfileVisibilitySettings, StoredUserProfilePatch,
 } from '../types/userProfile';
+import { validateAudioPreference, validatePreferredAudioLanguage } from './audioPreferenceValidation';
 
 const MAX_DISPLAY_NAME_LENGTH = 60;
 const MAX_BIO_LENGTH = 280;
@@ -13,13 +10,7 @@ const ISO_COUNTRY_PATTERN = /^[A-Z]{2}$/;
 const ALLOWED_COLORS = new Set<ProfileAvatarColor>(['cyan', 'violet', 'pink', 'amber', 'emerald', 'orange', 'sky', 'yellow']);
 const ALLOWED_VISIBILITY = new Set<ProfileVisibility>(['private', 'friends', 'public']);
 const ALLOWED_VISIBILITY_KEYS = new Set<ProfileVisibilityKey>([
-  'displayName',
-  'avatar',
-  'bio',
-  'country',
-  'memberSince',
-  'stats',
-  'subscriptions',
+  'displayName', 'avatar', 'bio', 'country', 'memberSince', 'stats', 'subscriptions', 'audioPreference', 'watchingProgress',
 ]);
 
 function validateOptionalText(raw: unknown, maxLength: number, errorKey: MessageKey): string | null | undefined {
@@ -90,10 +81,12 @@ export function validateProfileUpdate(raw: unknown): StoredUserProfilePatch {
   if (avatarColor !== undefined) patch.avatarColor = avatarColor;
   const country = validateCountry(body.country);
   if (country !== undefined) patch.country = country;
+  const audioPreference = validateAudioPreference(body.audioPreference);
+  if (audioPreference !== undefined) patch.audioPreference = audioPreference;
+  const preferredAudioLanguage = validatePreferredAudioLanguage(body.preferredAudioLanguage);
+  if (preferredAudioLanguage !== undefined) patch.preferredAudioLanguage = preferredAudioLanguage;
   const visibility = validateVisibilityPatch(body.visibility);
   if (visibility !== undefined) patch.visibility = visibility;
-  if (Object.keys(patch).length === 0) {
-    throw new AppError('VALIDATION_ERROR', 'profile.invalidUpdate');
-  }
+  if (Object.keys(patch).length === 0) throw new AppError('VALIDATION_ERROR', 'profile.invalidUpdate');
   return patch;
 }

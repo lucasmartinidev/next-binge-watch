@@ -18,6 +18,9 @@ function makeEntry(id: string, availabilityStatus: AvailabilityStatus, available
     countryCode: 'BR',
     availableFrom: null,
     availableTo,
+    dubbedLanguages: [],
+    subtitleLanguages: [],
+    subtitledOnly: false,
     availabilityStatus,
     isSubscribed: false,
     canManage: false,
@@ -44,11 +47,11 @@ describe('seriesAvailabilityUtils (UT-06)', () => {
 
   it('normalizes country codes and validates future dates + error conditions', () => {
     expect(normalizeCountryCodeInput(' br ')).toBe('BR');
-    expect(validateSeriesAvailabilityForm({ streamingServiceId: '', countryCode: 'BR', availableFrom: '', availableTo: '' })).toBe('availabilityErrorServiceRequired');
-    expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'BRA', availableFrom: '', availableTo: '' })).toBe('availabilityErrorCountryInvalid');
-    expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'br', availableFrom: '2099-05-10', availableTo: '2099-05-01' })).toBe('availabilityErrorDateOrder');
-    expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'us', availableFrom: '2099-05-01', availableTo: '2099-08-01' })).toBeNull();
-    expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'BR', availableFrom: '2026-05-01', availableTo: '2026-05-01' })).toBeNull();
+    expect(validateSeriesAvailabilityForm({ streamingServiceId: '', countryCode: 'BR', availableFrom: '', availableTo: '', dubbedLanguages: [], subtitleLanguages: [], subtitledOnly: false })).toBe('availabilityErrorServiceRequired');
+    expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'BRA', availableFrom: '', availableTo: '', dubbedLanguages: [], subtitleLanguages: [], subtitledOnly: false })).toBe('availabilityErrorCountryInvalid');
+    expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'br', availableFrom: '2099-05-10', availableTo: '2099-05-01', dubbedLanguages: [], subtitleLanguages: [], subtitledOnly: false })).toBe('availabilityErrorDateOrder');
+    expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'us', availableFrom: '2099-05-01', availableTo: '2099-08-01', dubbedLanguages: [], subtitleLanguages: [], subtitledOnly: false })).toBeNull();
+    expect(validateSeriesAvailabilityForm({ streamingServiceId: 'svc-1', countryCode: 'BR', availableFrom: '2026-05-01', availableTo: '2026-05-01', dubbedLanguages: [], subtitleLanguages: [], subtitledOnly: false })).toBeNull();
     expect(resolveAvailabilityErrorTarget('availabilityErrorServiceRequired')).toBe('service');
     expect(resolveAvailabilityErrorTarget('availabilityErrorCountryInvalid')).toBe('country');
     expect(resolveAvailabilityErrorTarget('availabilityErrorDateOrder')).toBe('dates');

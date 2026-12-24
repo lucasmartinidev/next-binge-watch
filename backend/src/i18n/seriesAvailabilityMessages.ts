@@ -7,7 +7,9 @@ export type SeriesAvailabilityMessageKey =
   | 'seriesAvailability.invalidAvailableTo'
   | 'seriesAvailability.availableToBeforeFrom'
   | 'seriesAvailability.invalidUpdate'
-  | 'seriesAvailability.duplicateOpenEntry';
+  | 'seriesAvailability.duplicateOpenEntry'
+  | 'seriesAvailability.invalidLanguageList'
+  | 'seriesAvailability.subtitledOnlyConflict';
 
 export const EN_SERIES_AVAILABILITY_MESSAGES: Record<SeriesAvailabilityMessageKey, string> = {
   'seriesAvailability.notFound': 'Series availability entry not found.',
@@ -20,6 +22,10 @@ export const EN_SERIES_AVAILABILITY_MESSAGES: Record<SeriesAvailabilityMessageKe
   'seriesAvailability.invalidUpdate': 'Provide at least one valid availability field to update.',
   'seriesAvailability.duplicateOpenEntry':
     'An open-ended availability entry already exists for this series and streaming service in this country.',
+  'seriesAvailability.invalidLanguageList':
+    'Languages must be a list of supported language codes.',
+  'seriesAvailability.subtitledOnlyConflict':
+    'An entry marked as subtitled only cannot include dubbed audio languages.',
 };
 
 export const PT_BR_SERIES_AVAILABILITY_MESSAGES: Record<SeriesAvailabilityMessageKey, string> = {
@@ -33,4 +39,8 @@ export const PT_BR_SERIES_AVAILABILITY_MESSAGES: Record<SeriesAvailabilityMessag
   'seriesAvailability.invalidUpdate': 'Informe pelo menos um campo válido da disponibilidade para atualizar.',
   'seriesAvailability.duplicateOpenEntry':
     'Já existe um registro de disponibilidade em aberto para esta série e serviço neste país.',
+  'seriesAvailability.invalidLanguageList':
+    'Os idiomas devem ser uma lista de códigos de idioma suportados.',
+  'seriesAvailability.subtitledOnlyConflict':
+    'Um registro marcado como apenas legendado não pode incluir idiomas dublados.',
 };

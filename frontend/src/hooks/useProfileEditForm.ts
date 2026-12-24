@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { toErrorMessage } from '@/hooks/asyncErrors';
 import { useI18n } from '@/hooks/useI18n';
+import type { AudioLanguageCode, AudioPreference } from '@/types/audioPreference';
 import type {
   OwnerUserProfile,
   ProfileAvatarColor,
@@ -26,6 +27,8 @@ export type ProfileFormDraft = {
   bio: string;
   avatarColor: ProfileAvatarColor;
   country: string;
+  audioPreference: AudioPreference | '';
+  preferredAudioLanguage: AudioLanguageCode | '';
   visibility: ProfileVisibilitySettings;
 };
 
@@ -35,6 +38,8 @@ function createInitialDraft(profile: OwnerUserProfile): ProfileFormDraft {
     bio: profile.bio ?? '',
     avatarColor: profile.avatarColor,
     country: profile.country ?? '',
+    audioPreference: profile.audioPreference ?? '',
+    preferredAudioLanguage: profile.preferredAudioLanguage ?? '',
     visibility: profile.visibility,
   };
 }
@@ -45,6 +50,8 @@ function buildUpdatePayload(draft: ProfileFormDraft): UpdateUserProfileInput {
     bio: draft.bio.trim() || null,
     avatarColor: draft.avatarColor,
     country: draft.country.trim().toUpperCase() || null,
+    audioPreference: draft.audioPreference || null,
+    preferredAudioLanguage: draft.preferredAudioLanguage || null,
     visibility: draft.visibility,
   };
 }

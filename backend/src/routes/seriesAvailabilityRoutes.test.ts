@@ -86,4 +86,33 @@ describe('Series Availability Public & Create Routes (IT-01 to IT-03)', () => {
     const reopened = await request(app).post('/api/series/169/streaming-availability').set('Cookie', admin.cookie).send({ streamingServiceId: netflixId, countryCode: 'BR', availableFrom: '2026-07-01' });
     expect(reopened.status).toBe(201);
   });
+
+  it('IT-02/IT-03: persists language metadata, rejects subtitledOnly conflict, and invalidates Layer 2 series cache', async () => {
+    const app = createApp({ db, fetchFn: makeMockFetch(), auth: { bcryptRounds: 4 } });
+    const admin = await signInAsAdmin(app);
+    const { netflixId, primeId } = await getServices(app);
+    const created = await request(app).post('/api/series/169/streaming-availability').set('Cookie', admin.cookie).send({
+      streamingServiceId: netflixId, countryCode: 'BR', dubbedLanguages: ['pt-BR', 'pt-BR'], subtitleLanguages: ['pt-BR', 'en'], subtitledOnly: false,
+    });
+    expect(created.status).toBe(201);
+    expect(created.body.entry).toMatchObject({ dubbedLanguages: ['pt-BR'], subtitleLanguages: ['pt-BR', 'en'], subtitledOnly: false });
+    const legacy = await request(app).post('/api/series/169/streaming-availability').set('Cookie', admin.cookie).send({
+      streamingServiceId: primeId, countryCode: 'BR',
+    });
+    expect(legacy.body.entry).toMatchObject({ dubbedLanguages: [], subtitleLanguages: [], subtitledOnly: false });
+    const conflict = await request(app).patch(`/api/series/169/streaming-availability/${created.body.entry.id}?lang=pt-BR`).set('Cookie', admin.cookie).send({
+      subtitledOnly: true,
+    });
+    expect(conflict.status).toBe(400);
+    expect(conflict.body.error.message).toContain('apenas legendado');
+    const cachedBefore = await request(app).get('/api/series/169').set('Cookie', admin.cookie);
+    expect(cachedBefore.status).toBe(200);
+    const updated = await request(app).patch(`/api/series/169/streaming-availability/${created.body.entry.id}`).set('Cookie', admin.cookie).send({
+      subtitledOnly: true, dubbedLanguages: [], subtitleLanguages: ['pt-BR', 'en'],
+    });
+    expect(updated.status).toBe(200);
+    const afterUpdate = await request(app).get('/api/series/169').set('Cookie', admin.cookie);
+    const netflixEntry = afterUpdate.body.streamingAvailability.find((e: { id: string }) => e.id === created.body.entry.id);
+    expect(netflixEntry).toMatchObject({ subtitledOnly: true, dubbedLanguages: [], subtitleLanguages: ['pt-BR', 'en'] });
+  });
 });

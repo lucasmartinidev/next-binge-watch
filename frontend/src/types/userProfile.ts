@@ -1,3 +1,4 @@
+import type { AudioLanguageCode, AudioPreference } from './audioPreference';
 import type { ProfileRelationshipSummary } from './friendship';
 
 export type ProfileVisibility = 'private' | 'friends' | 'public';
@@ -11,7 +12,9 @@ export type ProfileVisibilityKey =
   | 'country'
   | 'memberSince'
   | 'stats'
-  | 'subscriptions';
+  | 'subscriptions'
+  | 'audioPreference'
+  | 'watchingProgress';
 
 export type ProfileVisibilitySettings = Record<ProfileVisibilityKey, ProfileVisibility>;
 
@@ -43,6 +46,8 @@ export type OwnerUserProfile = {
   avatarColor: ProfileAvatarColor;
   bio: string | null;
   country: string | null;
+  audioPreference: AudioPreference | null;
+  preferredAudioLanguage: AudioLanguageCode | null;
   memberSince: string;
   stats: UserProfileStats;
   subscriptions: ProfileSubscriptionItem[];
@@ -58,6 +63,8 @@ export type PublicUserProfile = {
   avatarColor: ProfileAvatarColor | null;
   bio: string | null;
   country: string | null;
+  audioPreference: AudioPreference | null;
+  preferredAudioLanguage: AudioLanguageCode | null;
   memberSince: string | null;
   stats: UserProfileStats | null;
   subscriptions: ProfileSubscriptionItem[] | null;
@@ -71,5 +78,7 @@ export type UpdateUserProfileInput = {
   bio?: string | null;
   avatarColor?: ProfileAvatarColor;
   country?: string | null;
+  audioPreference?: AudioPreference | null;
+  preferredAudioLanguage?: AudioLanguageCode | null;
   visibility?: Partial<ProfileVisibilitySettings>;
 };

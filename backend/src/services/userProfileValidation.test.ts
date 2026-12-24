@@ -9,14 +9,18 @@ describe('userProfileValidation (UT-01)', () => {
       bio: '  Sci-fi fan  ',
       avatarColor: 'violet',
       country: ' br ',
-      visibility: { bio: 'public', stats: 'friends' },
+      audioPreference: 'dubbed_only',
+      preferredAudioLanguage: 'pt-BR',
+      visibility: { bio: 'public', stats: 'friends', audioPreference: 'friends', watchingProgress: 'private' },
     });
     expect(patch).toEqual({
       displayName: 'Lucas Martini',
       bio: 'Sci-fi fan',
       avatarColor: 'violet',
       country: 'BR',
-      visibility: { bio: 'public', stats: 'friends' },
+      audioPreference: 'dubbed_only',
+      preferredAudioLanguage: 'pt-BR',
+      visibility: { bio: 'public', stats: 'friends', audioPreference: 'friends', watchingProgress: 'private' },
     });
   });
 
@@ -37,6 +41,8 @@ describe('userProfileValidation (UT-01)', () => {
       [{ avatarColor: 'red' }, 'profile.invalidAvatarColor'],
       [{ country: 'BRA' }, 'profile.invalidCountry'],
       [{ country: '1A' }, 'profile.invalidCountry'],
+      [{ audioPreference: 'invalid_mode' }, 'profile.invalidAudioPreference'],
+      [{ preferredAudioLanguage: 'pt-br' }, 'profile.invalidPreferredAudioLanguage'],
       [{ visibility: {} }, 'profile.invalidVisibility'],
       [{ visibility: { unknownKey: 'public' } }, 'profile.invalidVisibility'],
       [{ visibility: { bio: 'everyone' } }, 'profile.invalidVisibility'],

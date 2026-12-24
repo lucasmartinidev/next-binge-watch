@@ -136,7 +136,9 @@
 <a name='L60'></a><a href='#L60'>60</a>
 <a name='L61'></a><a href='#L61'>61</a>
 <a name='L62'></a><a href='#L62'>62</a>
-<a name='L63'></a><a href='#L63'>63</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -157,9 +159,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">20x</span>
-<span class="cline-any cline-yes">20x</span>
-<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">24x</span>
+<span class="cline-any cline-yes">24x</span>
+<span class="cline-any cline-yes">24x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -169,31 +172,32 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">21x</span>
-<span class="cline-any cline-yes">20x</span>
-<span class="cline-any cline-yes">20x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
-<span class="cline-any cline-yes">37x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">24x</span>
+<span class="cline-any cline-yes">24x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
+<span class="cline-any cline-yes">43x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -203,6 +207,7 @@ import { useParams } from 'react-router-dom';
 import { ProfileRelationshipActions } from '@/components/friends/ProfileRelationshipActions';
 import { ListShareModal } from '@/components/lists/ListShareModal';
 import { ProfileAdminCard } from '@/components/profile/ProfileAdminCard';
+import { ProfileAudioPreferenceCard } from '@/components/profile/ProfileAudioPreferenceCard';
 import { ProfileEditModal } from '@/components/profile/ProfileEditModal';
 import { ProfileHeaderCard } from '@/components/profile/ProfileHeaderCard';
 import { ProfileListsSection } from '@/components/profile/ProfileListsSection';
@@ -251,6 +256,7 @@ export function UserProfileView() {
       &lt;ProfileNotices profile={profile} isBlockedByMe={isBlockedByMe} savedNotice={savedNotice} /&gt;
       &lt;ProfileHeaderCard profile={profile} onEdit={() =&gt; { setSavedNotice(false); setEditing(true); }} actionSlot={actionSlot} /&gt;
       {profile.isOwner ? &lt;ProfileOwnerQuickActions /&gt; : null}
+      &lt;ProfileAudioPreferenceCard audioPreference={profile.audioPreference} preferredAudioLanguage={profile.preferredAudioLanguage} visibility={vis?.audioPreference} isOwner={profile.isOwner} /&gt;
       {profile.stats ? &lt;ProfileStatsCard stats={profile.stats} visibility={vis?.stats} /&gt; : null}
       {profile.subscriptions ? &lt;ProfileSubscriptionsCard subscriptions={profile.subscriptions} visibility={vis?.subscriptions} isOwner={profile.isOwner} /&gt; : null}
       {!isBlockedByMe ? &lt;ProfileListsSection username={profile.username} isOwner={profile.isOwner} lists={profileLists.lists} loading={profileLists.loading} error={profileLists.error} onRetry={<span class="fstat-no" title="function not covered" >() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid profileLists.reload()} o</span>nShareList={profile.isOwner ? setShareList : undefined} /&gt; : null}
@@ -267,7 +273,7 @@ export function UserProfileView() {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-17T22:04:51.356Z
+                at 2026-12-23T02:15:01.931Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

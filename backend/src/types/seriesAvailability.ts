@@ -1,3 +1,4 @@
+import type { AudioLanguageCode } from './audioPreference';
 import type { UserRole } from './auth';
 import type { SubscriptionServiceSummary } from './subscription';
 
@@ -16,6 +17,9 @@ export type StoredSeriesAvailability = {
   countryCode: string;
   availableFrom: string | null;
   availableTo: string | null;
+  dubbedLanguages: AudioLanguageCode[];
+  subtitleLanguages: AudioLanguageCode[];
+  subtitledOnly: boolean;
   isSubscribed: boolean;
   createdByUserId: string | null;
   createdByUsername: string | null;
@@ -31,6 +35,9 @@ export type SeriesStreamingAvailability = {
   countryCode: string;
   availableFrom: string | null;
   availableTo: string | null;
+  dubbedLanguages: AudioLanguageCode[];
+  subtitleLanguages: AudioLanguageCode[];
+  subtitledOnly: boolean;
   availabilityStatus: AvailabilityStatus;
   isSubscribed: boolean;
   canManage: boolean;
@@ -44,6 +51,9 @@ export type CreateSeriesAvailabilityInput = {
   countryCode?: string;
   availableFrom?: string | null;
   availableTo?: string | null;
+  dubbedLanguages?: AudioLanguageCode[];
+  subtitleLanguages?: AudioLanguageCode[];
+  subtitledOnly?: boolean;
 };
 
 export type UpdateSeriesAvailabilityInput = {
@@ -51,6 +61,9 @@ export type UpdateSeriesAvailabilityInput = {
   countryCode?: string;
   availableFrom?: string | null;
   availableTo?: string | null;
+  dubbedLanguages?: AudioLanguageCode[];
+  subtitleLanguages?: AudioLanguageCode[];
+  subtitledOnly?: boolean;
 };
 
 export type CreateStoredSeriesAvailabilityInput = {
@@ -60,6 +73,9 @@ export type CreateStoredSeriesAvailabilityInput = {
   countryCode: string;
   availableFrom: string | null;
   availableTo: string | null;
+  dubbedLanguages: AudioLanguageCode[];
+  subtitleLanguages: AudioLanguageCode[];
+  subtitledOnly: boolean;
   createdByUserId: string;
 };
 
@@ -70,5 +86,8 @@ export type UpdateStoredSeriesAvailabilityInput = {
   countryCode: string;
   availableFrom: string | null;
   availableTo: string | null;
+  dubbedLanguages: AudioLanguageCode[];
+  subtitleLanguages: AudioLanguageCode[];
+  subtitledOnly: boolean;
   updatedByUserId: string;
 };

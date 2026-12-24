@@ -25,8 +25,17 @@ type SeriesAvailabilityModalProps = {
 };
 
 function toInitialDraft(entry: SeriesStreamingAvailability | null): AvailabilityFormValues {
-  if (!entry) return { streamingServiceId: '', countryCode: 'BR', availableFrom: '', availableTo: '' };
-  return { streamingServiceId: entry.streamingServiceId, countryCode: entry.countryCode, availableFrom: entry.availableFrom ?? '', availableTo: entry.availableTo ?? '' };
+  if (!entry) {
+    return {
+      streamingServiceId: '', countryCode: 'BR', availableFrom: '', availableTo: '',
+      dubbedLanguages: [], subtitleLanguages: [], subtitledOnly: false,
+    };
+  }
+  return {
+    streamingServiceId: entry.streamingServiceId, countryCode: entry.countryCode,
+    availableFrom: entry.availableFrom ?? '', availableTo: entry.availableTo ?? '',
+    dubbedLanguages: entry.dubbedLanguages, subtitleLanguages: entry.subtitleLanguages, subtitledOnly: entry.subtitledOnly,
+  };
 }
 
 function toPayload(draft: AvailabilityFormValues): CreateSeriesAvailabilityInput {
@@ -35,6 +44,9 @@ function toPayload(draft: AvailabilityFormValues): CreateSeriesAvailabilityInput
     countryCode: normalizeCountryCodeInput(draft.countryCode),
     availableFrom: draft.availableFrom || null,
     availableTo: draft.availableTo || null,
+    dubbedLanguages: draft.subtitledOnly ? [] : draft.dubbedLanguages,
+    subtitleLanguages: draft.subtitleLanguages,
+    subtitledOnly: draft.subtitledOnly,
   };
 }
 

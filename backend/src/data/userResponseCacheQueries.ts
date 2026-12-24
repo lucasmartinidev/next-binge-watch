@@ -8,7 +8,7 @@ export type UpsertSearchCacheInput = SearchCacheKey & {
   normalizedQuery: string; payload: SearchResponse; referencedSeriesIds: number[]; referencedPersonIds: number[]; ttlMs: number;
 };
 export type SeriesCacheKey = { userId: string; seriesId: number; locale: Locale; calendarDate: string };
-export type UpsertSeriesCacheInput = SeriesCacheKey & { payload: SeriesProfile; ttlMs: number };
+export type UpsertSeriesCacheInput = SeriesCacheKey & { payload: SeriesProfile; referencedPersonIds?: number[]; ttlMs: number };
 export type PersonCacheKey = { userId: string; personId: number; locale: Locale };
 export type UpsertPersonCacheInput = PersonCacheKey & { payload: PersonProfile; referencedSeriesIds: number[]; ttlMs: number };
 
@@ -30,10 +30,10 @@ export const SELECT_USER_SERIES_CACHE = `
 `;
 
 export const UPSERT_USER_SERIES_CACHE = `
-  INSERT INTO user_series_profile_cache (user_id, series_id, locale, calendar_date, payload, created_at, expires_at)
-  VALUES ($1, $2, $3, $4::date, $5::jsonb, NOW(), $6)
+  INSERT INTO user_series_profile_cache (user_id, series_id, locale, calendar_date, payload, referenced_person_ids, created_at, expires_at)
+  VALUES ($1, $2, $3, $4::date, $5::jsonb, $6::integer[], NOW(), $7)
   ON CONFLICT (user_id, series_id, locale)
-  DO UPDATE SET calendar_date = EXCLUDED.calendar_date, payload = EXCLUDED.payload, created_at = NOW(), expires_at = EXCLUDED.expires_at
+  DO UPDATE SET calendar_date = EXCLUDED.calendar_date, payload = EXCLUDED.payload, referenced_person_ids = EXCLUDED.referenced_person_ids, created_at = NOW(), expires_at = EXCLUDED.expires_at
 `;
 
 export const SELECT_USER_PERSON_CACHE = `
@@ -58,6 +58,7 @@ export const DELETE_ALL_PERSON_FOR_USER = 'DELETE FROM user_person_profile_cache
 export const DELETE_ALL_SEARCH_FOR_USER = 'DELETE FROM user_search_response_cache WHERE user_id = $1';
 export const DELETE_SEARCH_BY_SERIES_FOR_USER = 'DELETE FROM user_search_response_cache WHERE user_id = $1 AND referenced_series_ids @> ARRAY[$2]::integer[]';
 export const DELETE_SEARCH_BY_PERSON_FOR_USER = 'DELETE FROM user_search_response_cache WHERE user_id = $1 AND referenced_person_ids @> ARRAY[$2]::integer[]';
+export const DELETE_SERIES_BY_PERSON_FOR_USER = 'DELETE FROM user_series_profile_cache WHERE user_id = $1 AND referenced_person_ids @> ARRAY[$2]::integer[]';
 export const DELETE_PERSON_BY_SERIES_FOR_USER = 'DELETE FROM user_person_profile_cache WHERE user_id = $1 AND referenced_series_ids @> ARRAY[$2]::integer[]';
 export const PURGE_EXPIRED_SEARCH = 'DELETE FROM user_search_response_cache WHERE expires_at <= NOW()';
 export const PURGE_EXPIRED_SERIES = 'DELETE FROM user_series_profile_cache WHERE expires_at <= NOW()';

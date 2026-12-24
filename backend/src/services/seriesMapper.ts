@@ -1,3 +1,4 @@
+import type { ListBadgeSummary } from '../types/list';
 import type {
   CastMember,
   CrewMember,
@@ -8,21 +9,23 @@ import type { TvmazeCastMember, TvmazeCrewMember, TvmazeEpisode } from '../types
 import type { EpisodePointer, SeriesTrackingState, WatchStatus } from '../types/watchlist';
 import { stripHtml } from './htmlSanitizer';
 
-export function mapCast(cast: TvmazeCastMember[]): CastMember[] {
+export function mapCast(cast: TvmazeCastMember[], badgesMap?: Map<number, ListBadgeSummary[]>): CastMember[] {
   return cast.map((member) => ({
     personId: member.person.id,
     name: member.person.name,
     imageUrl: member.person.image?.medium ?? member.person.image?.original ?? null,
     characterName: member.character.name,
+    lists: badgesMap?.get(member.person.id) ?? [],
   }));
 }
 
-export function mapCrew(crew: TvmazeCrewMember[]): CrewMember[] {
+export function mapCrew(crew: TvmazeCrewMember[], badgesMap?: Map<number, ListBadgeSummary[]>): CrewMember[] {
   return crew.map((member) => ({
     personId: member.person.id,
     name: member.person.name,
     imageUrl: member.person.image?.medium ?? member.person.image?.original ?? null,
     role: member.type,
+    lists: badgesMap?.get(member.person.id) ?? [],
   }));
 }
 

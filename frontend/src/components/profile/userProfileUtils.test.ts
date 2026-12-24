@@ -17,6 +17,8 @@ function makePublicProfile(overrides: Partial<PublicUserProfile> = {}): PublicUs
     avatarColor: null,
     bio: null,
     country: null,
+    audioPreference: null,
+    preferredAudioLanguage: null,
     memberSince: null,
     stats: null,
     subscriptions: null,

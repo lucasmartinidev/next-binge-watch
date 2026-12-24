@@ -1,26 +1,13 @@
 import type { ProfileRelationshipSummary } from '../types/friendship';
 import type {
-  OwnerUserProfile,
-  ProfileSubscriptionItem,
-  ProfileVisibility,
-  PublicUserProfile,
-  ResolvedViewerRelationship,
-  StoredUserProfileRecord,
-  UserProfileStats,
-  ViewerRelationshipKind,
-  ViewerRelationshipResolver,
+  OwnerUserProfile, ProfileSubscriptionItem, ProfileVisibility, PublicUserProfile,
+  ResolvedViewerRelationship, StoredUserProfileRecord, UserProfileStats, ViewerRelationshipKind, ViewerRelationshipResolver,
 } from '../types/userProfile';
 
-export type ProfileExtras = {
-  stats: UserProfileStats | null;
-  subscriptions: ProfileSubscriptionItem[] | null;
-};
+export type ProfileExtras = { stats: UserProfileStats | null; subscriptions: ProfileSubscriptionItem[] | null };
 
 export const DEFAULT_RELATIONSHIP_SUMMARY: ProfileRelationshipSummary = {
-  status: 'none',
-  requestId: null,
-  message: null,
-  createdAt: null,
+  status: 'none', requestId: null, message: null, createdAt: null,
 };
 
 export const DEFAULT_VIEWER_RELATIONSHIP_RESOLVER: ViewerRelationshipResolver = {
@@ -50,6 +37,8 @@ export function buildOwnerProfile(
     avatarColor: record.avatarColor,
     bio: record.bio,
     country: record.country,
+    audioPreference: record.audioPreference,
+    preferredAudioLanguage: record.preferredAudioLanguage,
     memberSince: record.memberSince,
     stats: extras.stats,
     subscriptions: extras.subscriptions,
@@ -70,6 +59,8 @@ export function buildBlockedPublicProfile(
     avatarColor: null,
     bio: null,
     country: null,
+    audioPreference: null,
+    preferredAudioLanguage: null,
     memberSince: null,
     stats: null,
     subscriptions: null,
@@ -83,6 +74,7 @@ export function buildPublicProfile(
   resolved: { kind: 'friend' | 'authenticated'; relationship: ProfileRelationshipSummary },
 ): PublicUserProfile {
   const { visibility } = record;
+  const showAudio = canViewField(visibility.audioPreference, resolved.kind);
   return {
     userId: record.userId,
     username: record.username,
@@ -91,6 +83,8 @@ export function buildPublicProfile(
     avatarColor: canViewField(visibility.avatar, resolved.kind) ? record.avatarColor : null,
     bio: canViewField(visibility.bio, resolved.kind) ? record.bio : null,
     country: canViewField(visibility.country, resolved.kind) ? record.country : null,
+    audioPreference: showAudio ? record.audioPreference : null,
+    preferredAudioLanguage: showAudio ? record.preferredAudioLanguage : null,
     memberSince: canViewField(visibility.memberSince, resolved.kind) ? record.memberSince : null,
     stats: canViewField(visibility.stats, resolved.kind) ? extras.stats : null,
     subscriptions: canViewField(visibility.subscriptions, resolved.kind) ? extras.subscriptions : null,

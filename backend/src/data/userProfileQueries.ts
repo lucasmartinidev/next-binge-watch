@@ -8,6 +8,8 @@ export const PROFILE_SELECT_COLUMNS = `
   p.bio,
   p.avatar_color,
   p.country,
+  p.audio_preference,
+  p.preferred_audio_language,
   p.visibility_display_name,
   p.visibility_avatar,
   p.visibility_bio,
@@ -15,6 +17,8 @@ export const PROFILE_SELECT_COLUMNS = `
   p.visibility_member_since,
   p.visibility_stats,
   p.visibility_subscriptions,
+  p.visibility_audio_preference,
+  p.visibility_watching_progress,
   p.updated_at
 `;
 
@@ -40,15 +44,19 @@ export const UPDATE_PROFILE_SQL = `
       bio = $2,
       avatar_color = $3,
       country = $4,
-      visibility_display_name = $5,
-      visibility_avatar = $6,
-      visibility_bio = $7,
-      visibility_country = $8,
-      visibility_member_since = $9,
-      visibility_stats = $10,
-      visibility_subscriptions = $11,
-      updated_at = $12
-  WHERE user_id = $13
+      audio_preference = $5,
+      preferred_audio_language = $6,
+      visibility_display_name = $7,
+      visibility_avatar = $8,
+      visibility_bio = $9,
+      visibility_country = $10,
+      visibility_member_since = $11,
+      visibility_stats = $12,
+      visibility_subscriptions = $13,
+      visibility_audio_preference = $14,
+      visibility_watching_progress = $15,
+      updated_at = $16
+  WHERE user_id = $17
 `;
 
 export const GET_WATCHING_STATS_SQL = `

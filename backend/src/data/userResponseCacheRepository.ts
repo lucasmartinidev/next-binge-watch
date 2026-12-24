@@ -39,7 +39,7 @@ export class UserResponseCacheRepository {
   async upsertSeriesProfile(input: q.UpsertSeriesCacheInput): Promise<void> {
     const expiresAt = new Date(Date.now() + input.ttlMs);
     await this.db.query(q.UPSERT_USER_SERIES_CACHE, [
-      input.userId, input.seriesId, input.locale, input.calendarDate, JSON.stringify(input.payload), expiresAt,
+      input.userId, input.seriesId, input.locale, input.calendarDate, JSON.stringify(input.payload), input.referencedPersonIds ?? [], expiresAt,
     ]);
     logger.info('User response cache populated', { scope: 'series', userId: input.userId, seriesId: input.seriesId, locale: input.locale });
   }
@@ -69,8 +69,8 @@ export class UserResponseCacheRepository {
   }
 
   async deletePersonBadgesForUser(userId: string, personId: number): Promise<number> {
-    const [p, s] = await Promise.all([this.db.query(q.DELETE_PERSON_FOR_USER, [userId, personId]), this.db.query(q.DELETE_SEARCH_BY_PERSON_FOR_USER, [userId, personId])]);
-    return (p.rowCount ?? 0) + (s.rowCount ?? 0);
+    const [p, s, se] = await Promise.all([this.db.query(q.DELETE_PERSON_FOR_USER, [userId, personId]), this.db.query(q.DELETE_SEARCH_BY_PERSON_FOR_USER, [userId, personId]), this.db.query(q.DELETE_SERIES_BY_PERSON_FOR_USER, [userId, personId])]);
+    return (p.rowCount ?? 0) + (s.rowCount ?? 0) + (se.rowCount ?? 0);
   }
 
   async deleteAllForUser(userId: string): Promise<number> {

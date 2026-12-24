@@ -5,6 +5,7 @@ export const LIST_EN_DICTIONARY = {
   listOverflowMoreLabel: '+{count} more',
   listOverflowClose: 'Close list overflow',
   listInListsAria: 'In lists',
+  personListsTooltip: 'Lists: {names}',
   listManageAction: 'Manage lists',
   listCreateAction: 'New list',
   listCustomizeAction: 'Customize',

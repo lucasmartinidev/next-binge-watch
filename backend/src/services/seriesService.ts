@@ -15,6 +15,7 @@ import { resolveLocalizedAka } from './akaResolver';
 import { getTodayCalendarDate } from './calendarDate';
 import type { ListMembershipService } from './listMembershipService';
 import type { SeriesAvailabilityService } from './seriesAvailabilityService';
+import { collectProfilePersonIds, collectSeriesPersonIds } from './seriesPersonIds';
 import { buildSeriesProfile } from './seriesProfileMapper';
 import type { WatchStreamingService } from './watchStreamingService';
 
@@ -50,7 +51,7 @@ export class SeriesService {
     const cached = await this.userCache.getSeriesProfile(key);
     if (cached) return { data: cached, cacheStatus: 'HIT-USER' };
     const tracked = await runWithTvmazeTracker(() => this.buildProfile(input, viewerId));
-    if (!tracked.result.partialData) await this.userCache.upsertSeriesProfile({ ...key, payload: tracked.result, ttlMs: this.userCacheTtlMs });
+    if (!tracked.result.partialData) await this.userCache.upsertSeriesProfile({ ...key, payload: tracked.result, referencedPersonIds: collectProfilePersonIds(tracked.result), ttlMs: this.userCacheTtlMs });
     return { data: tracked.result, cacheStatus: tracked.cacheStatus };
   }
 
@@ -70,10 +71,12 @@ export class SeriesService {
       viewerId && this.watchStreamingService ? this.watchStreamingService.getSeriesWatchStreamingsMap(viewerId, [input.id]) : Promise.resolve(new Map()),
       this.availabilityService ? this.availabilityService.listForSeries({ seriesId: input.id, viewer: input.viewer }) : Promise.resolve([]),
     ]);
+    const personIds = collectSeriesPersonIds(show, crewResult.crew);
+    const personBadges = viewerId && this.membershipService && personIds.length > 0 ? await this.membershipService.getPersonBadgesMap(viewerId, personIds) : new Map();
     return buildSeriesProfile({
       show, crew: crewResult.crew, localizedName: akasResult.akas ? resolveLocalizedAka(akasResult.akas, input.locale) : null,
       savedStatus: savedItem?.status ?? null, watchedIds: new Set(watchedList.map((row) => row.episodeId)),
-      lists: badgesMap.get(input.id) ?? [], watchStreamings: streamingsMap.get(input.id) ?? [],
+      lists: badgesMap.get(input.id) ?? [], personBadges, watchStreamings: streamingsMap.get(input.id) ?? [],
       streamingAvailability, partialData: crewResult.failed || akasResult.failed,
     });
   }

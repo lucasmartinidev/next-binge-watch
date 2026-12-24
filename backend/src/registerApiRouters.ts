@@ -85,7 +85,7 @@ export function registerApiRouters(app: Express, deps: AppDependencies): void {
   const { watchStreamingService, seriesAvailabilityService, availabilityRepo } = mountStreamingRouters(app, deps, { watchlistRepo, tvmaze, cacheInvalidator });
   app.use('/api', createAuthRouter({ authService, sessionTtlDays, isProduction: deps.auth?.isProduction ?? false }));
   app.use('/api', createUserRouter(new UserManagementService({ userRepo, sessionRepo, passwordService, cacheInvalidator, listContributedSeriesIds: (uid) => availabilityRepo.listContributedSeriesIds(uid) })));
-  mountSocialRouters(app, deps.db, tvmaze);
+  mountSocialRouters(app, { db: deps.db, tvmaze, availabilityService: seriesAvailabilityService });
   mountCatalogRouters(app, {
     db: deps.db, tvmaze, watchlistRepo, watchedEpisodeRepo: new WatchedEpisodeRepository(deps.db),
     userListRepo: new UserListRepository(deps.db), membershipRepo: new ListMembershipRepository(deps.db),

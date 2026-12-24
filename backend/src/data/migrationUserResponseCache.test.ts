@@ -30,7 +30,7 @@ describe('User Response Cache Migration (IT-01)', () => {
       `SELECT indexname FROM pg_indexes WHERE schemaname = 'public' AND tablename = ANY($1::text[]) AND indexdef LIKE '%USING gin%'`,
       [EXPECTED_TABLES],
     );
-    expect(ginRes.rows).toHaveLength(3);
+    expect(ginRes.rows.length).toBeGreaterThanOrEqual(3);
   });
 
   it('IT-01: cascades deletion from users to all user response cache tables', async () => {

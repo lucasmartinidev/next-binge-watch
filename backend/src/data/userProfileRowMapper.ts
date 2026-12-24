@@ -1,3 +1,4 @@
+import type { AudioLanguageCode, AudioPreference } from '../types/audioPreference';
 import type {
   ProfileAvatarColor,
   ProfileSubscriptionItem,
@@ -18,6 +19,9 @@ export function mapUserProfileRow(row: Record<string, unknown>): StoredUserProfi
     bio: row.bio === null ? null : String(row.bio),
     avatarColor: String(row.avatar_color) as ProfileAvatarColor,
     country: row.country === null ? null : String(row.country),
+    audioPreference: row.audio_preference === null ? null : (String(row.audio_preference) as AudioPreference),
+    preferredAudioLanguage:
+      row.preferred_audio_language === null ? null : (String(row.preferred_audio_language) as AudioLanguageCode),
     visibility: {
       displayName: String(row.visibility_display_name) as ProfileVisibility,
       avatar: String(row.visibility_avatar) as ProfileVisibility,
@@ -26,6 +30,8 @@ export function mapUserProfileRow(row: Record<string, unknown>): StoredUserProfi
       memberSince: String(row.visibility_member_since) as ProfileVisibility,
       stats: String(row.visibility_stats) as ProfileVisibility,
       subscriptions: String(row.visibility_subscriptions) as ProfileVisibility,
+      audioPreference: String(row.visibility_audio_preference) as ProfileVisibility,
+      watchingProgress: String(row.visibility_watching_progress) as ProfileVisibility,
     },
     updatedAt: toIsoTimestamp(row.updated_at),
   };

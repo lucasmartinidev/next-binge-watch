@@ -1,4 +1,7 @@
+import { SERIES_SHARE_CONTEXT_EN_DICTIONARY } from './seriesShareContextEn';
+
 export const SERIES_SHARE_EN_DICTIONARY = {
+  ...SERIES_SHARE_CONTEXT_EN_DICTIONARY,
   navSharedUnreadBadge: 'Shared ({count} unread)',
   seriesShareButton: 'Share with Friends',
   seriesShareModalTitle: 'Share series with friends',

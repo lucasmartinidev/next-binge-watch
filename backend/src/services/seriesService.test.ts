@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { TvmazeClient } from '../data/tvmazeClient';
 import type { WatchedEpisodeRepository } from '../data/watchedEpisodeRepository';
 import type { WatchlistRepository } from '../data/watchlistRepository';
+import type { ListMembershipService } from './listMembershipService';
 import { SeriesService } from './seriesService';
 
 const USER_A = '11111111-1111-1111-1111-111111111111';
@@ -52,5 +53,32 @@ describe('SeriesService (UT-04)', () => {
     expect(profile.lists).toEqual([]);
     expect(watchlistRepo.findBySeriesId).not.toHaveBeenCalled();
     expect(profile.partialData).toBe(true);
+    expect(profile.cast[0].lists).toEqual([]);
+  });
+
+  it('hydrates cast and crew lists in a single batched lookup and skips call when unauthenticated', async () => {
+    const tvmaze = {
+      getShowWithEmbeds: vi.fn().mockResolvedValue(sampleShow),
+      getShowCrew: vi.fn().mockResolvedValue([{ type: 'Creator', person: { id: 14229, name: 'Bryan Cranston', url: 'https://tvmaze.com/p/14229' } }]),
+      getShowAkas: vi.fn().mockResolvedValue([]),
+    } as unknown as TvmazeClient;
+    const watchlistRepo = { findBySeriesId: vi.fn().mockResolvedValue(null) } as unknown as WatchlistRepository;
+    const episodeRepo = { listBySeriesId: vi.fn().mockResolvedValue([]) } as unknown as WatchedEpisodeRepository;
+    const badge = { id: 'l1', name: 'Emmy', icon: 'trophy' as const, color: 'amber' as const, isSystem: false, systemKey: null };
+    const getPersonBadgesMap = vi.fn().mockResolvedValue(new Map([[14229, [badge]]]));
+    const membershipService = { getSeriesBadgesMap: vi.fn().mockResolvedValue(new Map()), getPersonBadgesMap } as unknown as ListMembershipService;
+    const service = new SeriesService(tvmaze, watchlistRepo, episodeRepo).withMembershipService(membershipService);
+
+    const authProfile = await service.getSeriesProfile({ id: 169, locale: 'en', userId: USER_A });
+    expect(getPersonBadgesMap).toHaveBeenCalledTimes(1);
+    expect(getPersonBadgesMap).toHaveBeenCalledWith(USER_A, [14229]);
+    expect(authProfile.cast[0].lists).toEqual([badge]);
+    expect(authProfile.crew?.[0].lists).toEqual([badge]);
+
+    getPersonBadgesMap.mockClear();
+    const anonProfile = await service.getSeriesProfile({ id: 169, locale: 'en' });
+    expect(getPersonBadgesMap).not.toHaveBeenCalled();
+    expect(anonProfile.cast[0].lists).toEqual([]);
+    expect(anonProfile.crew?.[0].lists).toEqual([]);
   });
 });

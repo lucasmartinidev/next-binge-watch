@@ -1,9 +1,10 @@
 import { Send, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CircleFriendPicker } from '@/components/friends/CircleFriendPicker';
 import { useI18n } from '@/hooks/useI18n';
 import type { FriendCircleSummary } from '@/types/friendCircle';
 import type { FriendItem } from '@/types/friendship';
+import type { SeriesRecommendationCandidate } from '@/types/seriesShareContext';
+import { ShareCandidatePicker } from './ShareCandidatePicker';
 
 function NoteField({ note, disabled, onChange }: { note: string; disabled: boolean; onChange: (v: string) => void }) {
   const { t } = useI18n();
@@ -43,6 +44,7 @@ export type ShareSeriesDialogProps = {
   loading: boolean;
   friends: FriendItem[];
   circles: FriendCircleSummary[];
+  candidates: SeriesRecommendationCandidate[];
   selectedIds: string[];
   note: string;
   submitting: boolean;
@@ -64,7 +66,7 @@ export function ShareSeriesDialog(props: ShareSeriesDialogProps) {
         </div>
         {props.loading ? <p role="status" className="py-4 text-sm text-ds-muted">{t('loading')}</p> : props.friends.length === 0 ? <ZeroFriendsNotice onClose={props.onClose} /> : (
           <div className="space-y-4">
-            <CircleFriendPicker friends={props.friends} circles={props.circles} selectedUserIds={props.selectedIds} onChangeSelectedUserIds={props.onSelectIds} disabled={props.submitting} />
+            <ShareCandidatePicker friends={props.friends} circles={props.circles} candidates={props.candidates} selectedUserIds={props.selectedIds} onChangeSelectedUserIds={props.onSelectIds} disabled={props.submitting} />
             <NoteField note={props.note} disabled={props.submitting} onChange={props.onChangeNote} />
           </div>
         )}

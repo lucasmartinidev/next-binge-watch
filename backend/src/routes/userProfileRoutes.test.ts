@@ -44,16 +44,38 @@ describe('User Profile Routes (IT-03, IT-04)', () => {
     const { cookie } = await signInAsAdmin(app);
     const initial = await request(app).get('/api/profile').set('Cookie', cookie);
     expect(initial.status).toBe(200);
-    expect(initial.body.profile).toMatchObject({ isOwner: true, avatarColor: 'cyan', visibility: { displayName: 'public', avatar: 'public', bio: 'private', stats: 'private', subscriptions: 'private' } });
+    expect(initial.body.profile).toMatchObject({
+      isOwner: true,
+      avatarColor: 'cyan',
+      audioPreference: null,
+      preferredAudioLanguage: null,
+      visibility: {
+        displayName: 'public',
+        avatar: 'public',
+        bio: 'private',
+        stats: 'private',
+        subscriptions: 'private',
+        audioPreference: 'friends',
+        watchingProgress: 'friends',
+      },
+    });
+    const badAudio = await request(app).patch('/api/profile?lang=pt-BR').set('Cookie', cookie).send({ audioPreference: 'nope' });
+    expect(badAudio.status).toBe(400);
+    expect(badAudio.body.error.message).toContain('preferência');
     const invalid = await request(app).patch('/api/profile?lang=pt-BR').set('Cookie', cookie).send({ country: 'BRA' });
     expect(invalid.status).toBe(400);
     expect(invalid.body.error.message).toContain('ISO');
     const updated = await request(app).patch('/api/profile').set('Cookie', cookie).send({
       displayName: 'Admin One', bio: 'Binge watcher', avatarColor: 'violet', country: 'br',
-      visibility: { bio: 'public', stats: 'public', subscriptions: 'friends' },
+      audioPreference: 'dubbed_only', preferredAudioLanguage: 'pt-BR',
+      visibility: { bio: 'public', stats: 'public', subscriptions: 'friends', audioPreference: 'friends', watchingProgress: 'private' },
     });
     expect(updated.status).toBe(200);
-    expect(updated.body.profile).toMatchObject({ displayName: 'Admin One', bio: 'Binge watcher', avatarColor: 'violet', country: 'BR' });
+    expect(updated.body.profile).toMatchObject({
+      displayName: 'Admin One', bio: 'Binge watcher', avatarColor: 'violet', country: 'BR',
+      audioPreference: 'dubbed_only', preferredAudioLanguage: 'pt-BR',
+      visibility: { audioPreference: 'friends', watchingProgress: 'private' },
+    });
   });
 
   it('IT-04: filters cross-user lookups and projects active non-billing subscriptions without private leakage', async () => {
@@ -66,11 +88,24 @@ describe('User Profile Routes (IT-03, IT-04)', () => {
     await seedAliceActivity(app, db, alice.userId, aliceAuth.cookie);
     await request(app).patch('/api/profile').set('Cookie', aliceAuth.cookie).send({
       displayName: 'Alice P.', bio: 'Public bio', country: 'BR',
-      visibility: { bio: 'public', stats: 'public', subscriptions: 'public', country: 'friends' },
+      audioPreference: 'dubbed_only', preferredAudioLanguage: 'pt-BR',
+      visibility: { bio: 'public', stats: 'public', subscriptions: 'public', country: 'friends', audioPreference: 'friends' },
     });
     const res = await request(app).get('/api/profiles/ALICE-PROF').set('Cookie', bobAuth.cookie);
     expect(res.status).toBe(200);
-    expect(res.body.profile).toMatchObject({ username: 'alice-prof', isOwner: false, displayName: 'Alice P.', bio: 'Public bio', country: null, memberSince: null, stats: { totalSeries: 1, watching: 1, watchedEpisodes: 1 } });
+    expect(res.body.profile).toMatchObject({
+      username: 'alice-prof', isOwner: false, displayName: 'Alice P.', bio: 'Public bio',
+      country: null, audioPreference: null, preferredAudioLanguage: null, memberSince: null,
+      stats: { totalSeries: 1, watching: 1, watchedEpisodes: 1 },
+    });
+    const reqRes = await request(app).post('/api/friend-requests').set('Cookie', aliceAuth.cookie).send({ targetUserId: bob.userId });
+    await request(app).post(`/api/friend-requests/${reqRes.body.request.id}/accept`).set('Cookie', bobAuth.cookie);
+    const friendRes = await request(app).get('/api/profiles/ALICE-PROF').set('Cookie', bobAuth.cookie);
+    expect(friendRes.status).toBe(200);
+    expect(friendRes.body.profile).toMatchObject({ audioPreference: 'dubbed_only', preferredAudioLanguage: 'pt-BR' });
+    await request(app).patch('/api/profile').set('Cookie', aliceAuth.cookie).send({ visibility: { audioPreference: 'private' } });
+    const privateRes = await request(app).get('/api/profiles/ALICE-PROF').set('Cookie', bobAuth.cookie);
+    expect(privateRes.body.profile).toMatchObject({ audioPreference: null, preferredAudioLanguage: null });
     expect(res.body.profile.subscriptions).toHaveLength(1);
     expect(res.body.profile.subscriptions[0]).toEqual({ id: expect.any(String), streamingService: expect.objectContaining({ name: 'Netflix' }) });
     expect(res.body.profile.email).toBeUndefined();
